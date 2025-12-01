@@ -1,0 +1,504 @@
+[
+  {
+    "id": "96d6cc8cee05cc3591b79b7d51701136",
+    "source": "CafeF Doanh nghiệp",
+    "title": "OCBS VÀ FPT ký kết hợp tác, kiến tạo hệ sinh thái tài chính số hiện đại với AI",
+    "summary": "OCBS và FPT ký kết hợp tác về hệ sinh thái tài chính số",
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company",
+    "published_at": "2025-11-21T14:30:00Z",
+    "published_ts": 1763735400,
+    "score_eff": 0.7448649752922049,
+    "url": "https://cafef.vn/ocbs-va-fpt-ky-ket-hop-tac-kien-tao-he-sinh-thai-tai-chinh-so-hien-dai-voi-ai-188251121212649064.chn"
+  },
+  {
+    "id": "44677921397400a361c9f843fc856d02",
+    "published_at": "2025-11-21T09:05:06Z",
+    "published_ts": 1763715906,
+    "source": "VnExpress Kinh doanh",
+    "title": "Chứng khoán chốt tuần trong sắc đỏ",
+    "url": "https://vnexpress.net/chung-khoan-hom-nay-21-11-vn-index-chot-tuan-trong-sac-do-4972191.html",
+    "summary": [
+      "VN-Index đóng cửa giảm nhẹ, mất hơn 1 điểm, thị trường nghiêng về sắc đỏ với hơn 57% cổ phiếu giảm giá.",
+      "Ngành chứng khoán có hiệu suất thấp nhất, VIX giảm 5,1% với thanh khoản cao nhất thị trường.",
+      "Ngân hàng phân hóa nhưng đa số cổ phiếu giảm, trong khi bộ ba 'họ Vin' hỗ trợ thị trường tăng điểm.",
+      "Khối ngoại bán ròng mạnh VIX, mua ròng FPT và VPB.",
+      "VN-Index tăng gần 19,5 điểm trong tuần, thanh khoản vẫn thấp, dòng tiền tập trung vào cổ phiếu có câu chuyện riêng."
+    ],
+    "sentiment": {
+      "label": "neg",
+      "score": 0.7
+    },
+    "score_eff": -0.6816719018220199,
+    "tickers": [
+      "FPT",
+      "VIX",
+      "VCB",
+      "TCB",
+      "BID",
+      "HDB",
+      "LPB",
+      "VHM",
+      "VIC",
+      "VPL",
+      "STB",
+      "VJC",
+      "MBB",
+      "MWG",
+      "VPB",
+      "SSI",
+      "VCI",
+      "SHS",
+      "VND",
+      "MBS",
+      "EVF",
+      "FTS",
+      "EIB",
+      "VIB"
+    ],
+    "category": "macro"
+  },
+  {
+    "id": "772a610cf0fcefba4d40f473b2d455b1",
+    "source": "CafeF Doanh nghiệp",
+    "title": "Nhóm kỹ sư FPT thức trắng đêm làm phần mềm miễn phí giúp dự báo mưa lũ, theo dõi ngập và gửi tín hiệu kêu cứu",
+    "summary": [
+      "FPT phát triển phần mềm miễn phí dự báo mưa lũ",
+      "Theo dõi ngập và gửi tín hiệu kêu cứu",
+      "Dự báo tốt cho khu vực Gia Lai"
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company",
+    "published_at": "2025-11-20T13:43:00Z",
+    "published_ts": 1763646180,
+    "score_eff": 0.6724642431179975,
+    "url": "https://cafef.vn/nhom-ky-su-fpt-thuc-trang-dem-lam-phan-mem-mien-phi-giup-du-bao-mua-lu-theo-doi-ngap-va-gui-tin-hieu-keu-cuu-18825112020432926.chn"
+  },
+  {
+    "id": "702bc8ecc48c030806c9dba2ce26df04",
+    "published_at": "2025-11-20T08:44:48Z",
+    "published_ts": 1763628288,
+    "source": "VnExpress Kinh doanh",
+    "title": "Cổ phiếu Vietjet Air tăng trần",
+    "url": "https://vnexpress.net/co-phieu-vietjet-air-tang-tran-4969323.html",
+    "summary": [
+      "Cổ phiếu Vietjet Air (VJC) tăng trần lên 190.400 đồng, tiệm cận vùng đỉnh tháng 10.",
+      "VJC là mã hỗ trợ tích cực thứ hai cho VN-Index hôm nay.",
+      "VN-Index tăng gần 7 điểm, đóng cửa ở 1.656 điểm với diễn biến tích cực nhưng thanh khoản giảm.",
+      "Cổ phiếu VIC của Vingroup cũng góp sức lớn cho nhịp tăng VN-Index.",
+      "Nhà đầu tư được khuyến nghị quan sát và cơ cấu danh mục dựa trên tín hiệu dòng tiền."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.7486616014129913,
+    "tickers": [
+      "VJC",
+      "VIC",
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "8677687ee0d5358a829322e56527a195",
+    "published_at": "2025-11-20T06:00:00Z",
+    "published_ts": 1763618400,
+    "source": "Tuoi Tre Kinh doanh",
+    "title": "Tin tức sáng 20-11: Đã sắp xếp hơn 7.400 trụ sở dôi dư; Đất nền TP.HCM tăng giá mạnh nhất",
+    "url": "https://tuoitre.vn/tin-tuc-sang-20-11-da-sap-xep-hon-7-400-tru-so-doi-du-dat-nen-tp-hcm-tang-gia-manh-nhat-20251119212800758.htm",
+    "summary": [
+      "Đã sắp xếp hơn 7.400 trụ sở dôi dư cho giáo dục, y tế, văn hóa tại các địa phương.",
+      "Đất nền TP.HCM tăng giá mạnh nhất trong 10 năm qua, tăng 384%.",
+      "Tín dụng ngân hàng tăng trưởng cao, nhiều ngân hàng đẩy mạnh cho vay bất động sản.",
+      "Sở Y tế TP.HCM kiểm tra toàn diện Bệnh viện Đa khoa Bà Rịa và Trung tâm Y tế khu vực Nhiêu Lộc.",
+      "Bệnh viện Đại học Y dược TP.HCM hợp tác với Novartis mở rộng ứng dụng liệu pháp điều trị mới."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.7402227208256046,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "a3ca17157e4443dfc994c89c32854054",
+    "published_at": "2025-11-19T09:26:58Z",
+    "published_ts": 1763544418,
+    "source": "Tuoi Tre Kinh doanh",
+    "title": "Tạo môi trường cho doanh nghiệp bứt phá",
+    "url": "https://tuoitre.vn/tao-moi-truong-cho-doanh-nghiep-but-pha-20251118225453259.htm",
+    "summary": [
+      "TP.HCM tập trung tạo môi trường thuận lợi cho doanh nghiệp công nghệ phát triển, trở thành trung tâm đổi mới sáng tạo quốc tế.",
+      "Chính quyền thúc đẩy mô hình sandbox thử nghiệm công nghệ thực tế, mở rộng ứng dụng AI, drone, IoT trong quản lý đô thị.",
+      "TP.HCM thu hút nhân tài và đầu tư mạo hiểm, hợp tác với Liên minh Kinh tế tầm thấp do FPT và VinaCapital khởi xướng.",
+      "FPT đóng vai trò tiên phong trong sáng kiến đổi mới sáng tạo, góp phần phát triển kinh tế số và công nghệ tại TP.HCM.",
+      "Chính sách thuế và môi trường sống được đề xuất cải thiện để giữ chân chuyên gia và doanh nghiệp công nghệ."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.7524034320088125,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "b74f5f63f1b5d27ba9a0089c4e316ed6",
+    "published_at": "2025-11-16T04:26:00Z",
+    "published_ts": 1763267160,
+    "source": "Tuoi Tre Kinh doanh",
+    "title": "Tin tức sáng 16-11: Lãi suất huy động rục rịch tăng cuối năm; FPT Telecom họp cổ đông bất thường",
+    "url": "https://tuoitre.vn/tin-tuc-sang-16-11-lai-suat-huy-dong-ruc-rich-tang-cuoi-nam-fpt-telecom-hop-co-dong-bat-thuong-20251115190002834.htm",
+    "summary": "0 Trở lại chủ đề Kinh doanh 16/11/2025 04:26 GMT+7 Tin tức sáng 16-11: Lãi suất huy động rục rịch tăng cuối năm; FPT Telecom họp cổ đông bất thường BÌNH KHÁNH Một số tin tức đáng chú ý: FPT Telecom họp cổ đông bất thường; Lãi suất huy động rục rịch tăng cuối năm; 'Ông lớn' ngành xây dựng chậm trả tr",
+    "sentiment": {
+      "label": "neu",
+      "score": 0.5
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "38c12092e3ac4f3959bbd9626200a570",
+    "source": "CafeF Thị trường",
+    "title": "Loạt cổ phiếu ngân hàng và chứng khoán gây áp lực lên danh mục, Pyn Elite Fund chi tiền \"gom mạnh\" FPT",
+    "summary": [
+      "Pyn Elite Fund chi tiền \"gom mạnh\" FPT",
+      "Quy mô danh mục quản lý lên đến 940 triệu EUR"
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company",
+    "published_at": "2025-11-11T03:17:00Z",
+    "published_ts": 1762831020,
+    "score_eff": 0.26420530170311607,
+    "url": "https://cafef.vn/loat-co-phieu-ngan-hang-va-chung-khoan-gay-ap-luc-len-danh-muc-pyn-elite-fund-chi-tien-gom-manh-fpt-18825111110152013.chn"
+  },
+  {
+    "id": "41826bf218020169cb45e7d5f786c8eb",
+    "published_at": "2025-11-10T13:37:06Z",
+    "published_ts": 1762781826,
+    "source": "Tuoi Tre Kinh doanh",
+    "title": "Doanh nghiệp công nghệ Việt được cấp bằng sáng chế tại Mỹ",
+    "url": "https://tuoitre.vn/doanh-nghiep-cong-nghe-viet-duoc-cap-bang-sang-che-tai-my-20251110112819944.htm",
+    "summary": "0 Công nghệ 10/11/2025 13:37 GMT+7 Doanh nghiệp công nghệ Việt được cấp bằng sáng chế tại Mỹ ĐỨC THIỆN Công nghệ phát hiện âm thanh bất thường của một doanh nghiệp Việt vừa được cấp bằng sáng chế tại Mỹ, góp phần nâng cao vị thế của Việt Nam trên bản đồ AI toàn cầu. FPT được cấp bằng sáng chế tại Mỹ",
+    "sentiment": {
+      "label": "neu",
+      "score": 0.5
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "efbaa27aa06974bf75ff9da4ea6428b8",
+    "published_at": "2025-11-10T04:30:00Z",
+    "published_ts": 1762749000,
+    "source": "Thanh Nien Doanh nghiep",
+    "title": "FPT được cấp bằng sáng chế tại Mỹ cho công nghệ phát hiện âm thanh bất thường",
+    "url": "https://thanhnien.vn/fpt-duoc-cap-bang-sang-che-tai-my-cho-cong-nghe-phat-hien-am-thanh-bat-thuong-185251110111410468.htm",
+    "summary": [
+      "FPT được cấp bằng sáng chế tại Mỹ cho công nghệ phát hiện âm thanh bất thường.",
+      "Công nghệ có tính mới và khả năng ứng dụng cao.",
+      "Việc cấp bằng sáng chế giúp nâng cao uy tín và vị thế công nghệ của FPT trên thị trường quốc tế."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.9
+    },
+    "score_eff": 0.2893640443833526,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "4aefdd7d78a7eefd25758306dd2c88d5",
+    "source": "Thanh Niên Doanh nghiệp",
+    "title": "FPT được cấp bằng sáng chế tại Mỹ cho công nghệ phát hiện âm thanh bất thường",
+    "summary": "FPT được cấp bằng sáng chế tại Mỹ",
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company",
+    "published_at": "2025-11-10T04:30:00Z",
+    "published_ts": 1762749000,
+    "score_eff": 0.24050798589944808,
+    "url": "https://thanhnien.vn/fpt-duoc-cap-bang-sang-che-tai-my-cho-cong-nghe-phat-hien-am-thanh-bat-thuong-185251110111410468.htm"
+  },
+  {
+    "id": "cb9af57f7604c3dba8e388c04dc1e635",
+    "published_at": "2025-11-07T08:53:49Z",
+    "published_ts": 1762505629,
+    "source": "VnExpress Kinh doanh",
+    "title": "VN-Index thủng mốc 1.600 điểm",
+    "url": "https://vnexpress.net/chung-khoan-hom-nay-7-11-vn-index-thung-moc-1-600-diem-4961303.html",
+    "summary": "VN-Index giảm mạnh, thủng mốc hỗ trợ tâm lý 1.600 điểm, đóng cửa ở 1.599 điểm, giảm hơn 43,5 điểm so với hôm qua. Các nhóm cổ phiếu ngân hàng, bất động sản, chứng khoán đồng loạt giảm, trong khi GAS và FPT giữ sắc xanh. Thanh khoản tăng 38% nhưng vẫn ở mức thấp, nhà đầu tư nước ngoài bán ròng mạnh. Thị trường điều chỉnh tuần thứ 4 liên tiếp với tâm lý thận trọng chiếm ưu thế.",
+    "sentiment": {
+      "label": "neg",
+      "score": 0.85
+    },
+    "score_eff": -0.8389407950803986,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "84999817f5657435c1e12a54b96bbaf0",
+    "source": "CafeF Thị trường",
+    "title": "FPT mở văn phòng mới tại Frankfurt (Đức), thúc đẩy chuyển đổi số lĩnh vực tài chính ngân hàng",
+    "summary": "FPT mở văn phòng mới tại Đức",
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company",
+    "published_at": "2025-11-05T03:21:00Z",
+    "published_ts": 1762312860,
+    "score_eff": 0.14589255242617913,
+    "url": "https://cafef.vn/fpt-mo-van-phong-moi-tai-frankfurt-duc-thuc-day-chuyen-doi-so-linh-vuc-tai-chinh-ngan-hang-188251105102152891.chn"
+  },
+  {
+    "id": "a2cd0ca1a7246046566f00d4d13164bc",
+    "published_at": "2025-10-10T07:35:00Z",
+    "published_ts": 1760081700,
+    "source": "Thanh Nien Doanh nghiep",
+    "title": "Internet FPT, FPT Camera và F-Safe được vinh danh tại Vietnam Top 10 Tech and Map 2025",
+    "url": "https://thanhnien.vn/internet-fpt-fpt-camera-va-f-safe-duoc-vinh-danh-tai-vietnam-top-10-tech-and-map-2025-185251010144448883.htm",
+    "summary": [
+      "FPT được vinh danh tại Vietnam Top 10 Tech & Map 2025.",
+      "Các sản phẩm Internet FPT, FPT Camera và F-Safe được công nhận.",
+      "Giải pháp AIoT giám sát thông minh cho bán lẻ và bảo mật F-Safe nổi bật.",
+      "Sự kiện diễn ra ngày 9.10 với nhiều hạng mục quan trọng."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.9
+    },
+    "score_eff": 0.013609236673220379,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "879202b8567963c7613252a580561156",
+    "source": "Thanh Niên Doanh nghiệp",
+    "title": "Internet FPT, FPT Camera và F-Safe được vinh danh tại Vietnam Top 10 Tech and Map 2025",
+    "summary": "FPT được vinh danh tại Vietnam Top 10 Tech and Map 2025",
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company",
+    "published_at": "2025-10-10T07:35:00Z",
+    "published_ts": 1760081700,
+    "score_eff": 0.011311458633466952,
+    "url": "https://thanhnien.vn/internet-fpt-fpt-camera-va-f-safe-duoc-vinh-danh-tai-vietnam-top-10-tech-and-map-2025-185251010144448883.htm"
+  },
+  {
+    "id": "34f6d5c0f164cbaa6919408eb3293057",
+    "published_at": "2025-09-26T11:17:00Z",
+    "published_ts": 1758885420,
+    "source": "Thanh Nien Doanh nghiep",
+    "title": "CEO FPT kêu gọi tiếp cận AI theo hướng nâng tầm con người",
+    "url": "https://thanhnien.vn/ceo-fpt-keu-goi-tiep-can-ai-theo-huong-nang-tam-con-nguoi-185250926170901614.htm",
+    "summary": [
+      "CEO FPT Nguyễn Văn Khoa nhấn mạnh AI cần được triển khai có trách nhiệm và nhân văn.",
+      "FPT kêu gọi tiếp cận AI nhằm nâng tầm con người.",
+      "Quan điểm này thể hiện tầm nhìn tích cực về công nghệ AI trong doanh nghiệp."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "score_eff": 0.0030707883509618213,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "5fa9ca9ac7d3584ea3184d7a43baef6c",
+    "source": "Thanh Niên Doanh nghiệp",
+    "title": "CEO FPT kêu gọi tiếp cận AI theo hướng nâng tầm con người",
+    "summary": [
+      "CEO FPT kêu gọi tiếp cận AI",
+      "nâng tầm con người",
+      "triển khai AI bằng trách nhiệm"
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company",
+    "published_at": "2025-09-26T11:17:00Z",
+    "published_ts": 1758885420,
+    "score_eff": 0.002871362274820694,
+    "url": "https://thanhnien.vn/ceo-fpt-keu-goi-tiep-can-ai-theo-huong-nang-tam-con-nguoi-185250926170901614.htm"
+  },
+  {
+    "id": "9bc5191552ee3c5bb4771b0777a2dd87",
+    "source": "Thanh Niên Doanh nghiệp",
+    "title": "FPT ký hợp đồng giá trị kỷ lục với tập đoàn năng lượng hàng đầu châu Á",
+    "summary": [
+      "FPT ký hợp đồng giá trị kỷ lục",
+      "Tập đoàn năng lượng hàng đầu châu Á",
+      "Giá trị hợp đồng: 256 triệu USD"
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.9
+    },
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company",
+    "published_at": "2025-09-16T03:32:00Z",
+    "published_ts": 1757993520,
+    "score_eff": 0.0011622778267365251,
+    "url": "https://thanhnien.vn/fpt-ky-hop-dong-gia-tri-ky-luc-voi-tap-doan-nang-luong-hang-dau-chau-a-185250916095800997.htm"
+  },
+  {
+    "id": "78567f8e1c6ca63cb7df01bd6955a8d7",
+    "source": "Thanh Niên Doanh nghiệp",
+    "title": "FPT ký kết hợp đồng chuyển đổi số 100 triệu USD với khách hàng Mỹ",
+    "summary": [
+      "FPT ký kết hợp đồng chuyển đổi số",
+      "Giá trị hợp đồng: 100 triệu USD",
+      "Khách hàng đến từ Mỹ"
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company",
+    "published_at": "2025-08-29T04:30:00Z",
+    "published_ts": 1756441800,
+    "score_eff": 0.00017450664698147645,
+    "url": "https://thanhnien.vn/fpt-ky-ket-hop-dong-chuyen-doi-so-100-trieu-usd-voi-khach-hang-my-185250829111844838.htm"
+  },
+  {
+    "id": "70e2cf9dfdc94d96ff156b9c1b2d8e0d",
+    "source": "Thanh Niên Doanh nghiệp",
+    "title": "FPT giành Giải Vàng Stevie Award - Khẳng định vị thế Nhà tuyển dụng xuất sắc",
+    "summary": [
+      "FPT giành Giải Vàng Stevie Award",
+      "Khẳng định vị thế Nhà tuyển dụng xuất sắc"
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.9
+    },
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company",
+    "published_at": "2025-08-19T03:00:00Z",
+    "published_ts": 1755572400,
+    "score_eff": 7.248239324968408e-05,
+    "url": "https://thanhnien.vn/fpt-gianh-giai-vang-stevie-award-khang-dinh-vi-the-nha-tuyen-dung-xuat-sac-185250818160942174.htm"
+  },
+  {
+    "id": "27e1f06ef2d7aa6f879a452634e97c88",
+    "source": "Thanh Niên Chứng khoán",
+    "title": "Ngân hàng Lộc Phát muốn chi gần 10.000 tỉ đồng mua cổ phiếu FPT",
+    "summary": [
+      "Ngân hàng Lộc Phát muốn mua cổ phiếu FPT",
+      "Số tiền gần 10.000 tỉ đồng"
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company",
+    "published_at": "2024-09-22T08:52:00Z",
+    "published_ts": 1726995120,
+    "score_eff": 3.8475391027389564e-19,
+    "url": "https://thanhnien.vn/ngan-hang-loc-phat-muon-chi-gan-10000-ti-dong-mua-co-phieu-fpt-185240922094847817.htm"
+  },
+  {
+    "id": "a5ba442127261e6ccb6a1849555e9d52",
+    "source": "Thanh Niên Chứng khoán",
+    "title": "FPT ghi nhận 15 đơn hàng trên 5 triệu USD từ thị trường nước ngoài",
+    "summary": "FPT ghi nhận 15 đơn hàng trên 5 triệu USD",
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company",
+    "published_at": "2024-04-22T10:27:00Z",
+    "published_ts": 1713781620,
+    "score_eff": 1.0194445167247112e-25,
+    "url": "https://thanhnien.vn/fpt-ghi-nhan-15-don-hang-tren-5-trieu-usd-tu-thi-truong-nuoc-ngoai-185240422161514271.htm"
+  },
+  {
+    "id": "fef80c6cb6a0ed3675bfb9516ac48f5a",
+    "source": "Thanh Niên Chứng khoán",
+    "title": "Cổ phiếu Thế Giới Di Động, chứng khoán FPT, Vietcap... kéo nhau nằm sàn",
+    "summary": "Cổ phiếu MWG, FPT giảm mạnh",
+    "sentiment": {
+      "label": "neg",
+      "score": 0.8
+    },
+    "tickers": [
+      "MWG",
+      "FPT"
+    ],
+    "category": "company",
+    "published_at": "2023-10-31T11:17:00Z",
+    "published_ts": 1698751020,
+    "score_eff": -3.365973545990572e-33,
+    "url": "https://thanhnien.vn/co-phieu-the-gioi-di-dong-chung-khoan-fpt-vietcap-keo-nhau-nam-san-185231031151540329.htm"
+  }
+]

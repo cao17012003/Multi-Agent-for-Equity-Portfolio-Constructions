@@ -1,0 +1,215 @@
+[
+  {
+    "id": "395b53de1c7559e6eeeff7af4882a9ea",
+    "published_at": "2025-11-21T13:55:47Z",
+    "published_ts": 1763733347,
+    "source": "VnExpress Kinh doanh",
+    "title": "Thủ tướng kêu gọi doanh nghiệp Việt Nam - Nam Phi 'kết nối - ra sản phẩm'",
+    "url": "https://vnexpress.net/thu-tuong-keu-goi-doanh-nghiep-viet-nam-nam-phi-ket-noi-ra-san-pham-4973086.html",
+    "summary": [
+      "Thủ tướng Phạm Minh Chính kêu gọi doanh nghiệp Việt Nam và Nam Phi tăng cường hợp tác, đầu tư.",
+      "Tập trung vào các lĩnh vực năng lượng, nông nghiệp công nghệ cao, kinh tế số và chuyển giao công nghệ.",
+      "Nam Phi là đối tác thương mại lớn nhất của Việt Nam tại châu Phi với kim ngạch thương mại song phương 1,72 tỷ USD năm 2024.",
+      "Hợp tác đầu tư hiện còn khiêm tốn, với Việt Nam có 4 dự án tại Nam Phi tổng vốn 8,865 triệu USD.",
+      "Hai bên cam kết thúc đẩy các hiệp định mới và thành lập tổ công tác để tăng cường hợp tác."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.8444565028194925,
+    "tickers": [
+      "PET"
+    ],
+    "category": "macro"
+  },
+  {
+    "id": "5e0cd375cc59ce611d669fa740da96ff",
+    "source": "CafeF Thị trường",
+    "title": "Petrovietnam chốt thời gian và giá khởi điểm thoái vốn khỏi Petrosetco (PET)",
+    "summary": [
+      "Petrovietnam thoái vốn khỏi Petrosetco",
+      "Thời gian và giá khởi điểm đã được chốt"
+    ],
+    "sentiment": {
+      "label": "neu",
+      "score": 0.5
+    },
+    "tickers": [
+      "PET"
+    ],
+    "category": "company",
+    "published_at": "2025-11-21T04:02:00Z",
+    "published_ts": 1763697720,
+    "score_eff": 0.0,
+    "url": "https://cafef.vn/petrovietnam-chot-thoi-gian-va-gia-khoi-diem-thoai-von-khoi-petrosetco-pet-188251121110134766.chn"
+  },
+  {
+    "id": "a5fe3356412e211ee593679c38d6d5e8",
+    "published_at": "2025-11-20T21:30:12Z",
+    "published_ts": 1763674212,
+    "source": "Tuoi Tre Kinh doanh",
+    "title": "Dân Đà Lạt đổ xô mua xăng vì sợ nguồn cung thiếu hụt do đường sá",
+    "url": "https://tuoitre.vn/dan-da-lat-do-xo-mua-xang-vi-so-nguon-cung-thieu-hut-do-duong-sa-20251120210419582.htm",
+    "summary": [
+      "Người dân Đà Lạt đổ xô mua xăng do lo ngại nguồn cung thiếu hụt vì hạn chế xe tải qua đèo Tà Nung.",
+      "Petrolimex Lâm Đồng khẳng định đủ nguồn cung và xe bồn vẫn vào Đà Lạt bình thường.",
+      "Sở Xây dựng Lâm Đồng điều chỉnh quy định, không cấm xe tải trên 3,5 tấn qua đèo Tà Nung mà chỉ khuyến cáo hạn chế lưu thông.",
+      "Tâm lý lo ngại vẫn khiến nhiều người tích trữ xăng, gây quá tải cục bộ tại các điểm bán."
+    ],
+    "sentiment": {
+      "label": "neu",
+      "score": 0.5
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "PET"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "fad811b024ba648236842b0173b18b4d",
+    "published_at": "2025-11-18T22:06:04Z",
+    "published_ts": 1763503564,
+    "source": "Tuoi Tre Kinh doanh",
+    "title": "Hàng loạt trang báo điện tử, web quốc tế và Việt Nam 'sập' do lỗi Cloudflare",
+    "url": "https://tuoitre.vn/hang-loat-trang-bao-dien-tu-web-quoc-te-va-viet-nam-sap-do-loi-cloudflare-20251118215640017.htm",
+    "summary": "- Hàng loạt trang báo điện tử và web quốc tế, Việt Nam bị sập do lỗi máy chủ của Cloudflare.\n- Sự cố gây gián đoạn truy cập nhiều nền tảng lớn như ChatGPT, X, Canva, PayPal.\n- Cloudflare xác nhận lỗi và đã áp dụng bản vá, tiếp tục theo dõi.\n- Sự cố phản ánh sự phụ thuộc lớn của hạ tầng Internet toàn cầu vào một số tập đoàn công nghệ.\n- Không có dấu hiệu tấn công mạng, nguyên nhân do lưu lượng truy cập bất thường tăng đột ngột.",
+    "sentiment": {
+      "label": "neg",
+      "score": 0.85
+    },
+    "score_eff": -0.7209521502837258,
+    "tickers": [
+      "PET"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "3339b797916a7b11a990aae7807db8b1",
+    "published_at": "2025-11-17T09:05:37Z",
+    "published_ts": 1763370337,
+    "source": "VnExpress Kinh doanh",
+    "title": "Xăng sinh học E10 được bán trên cả nước từ tháng 6/2026",
+    "url": "https://vnexpress.net/xang-sinh-hoc-e10-duoc-ban-tren-ca-nuoc-tu-thang-6-2026-4965015.html",
+    "summary": [
+      "Xăng sinh học E10 sẽ được bán rộng rãi trên cả nước từ 1/6/2026 theo Thông tư 50/2025 của Bộ Công Thương.",
+      "Xăng E10 pha 10% ethanol giúp giảm khí thải nhà kính, bảo vệ môi trường và có giá thấp hơn xăng khoáng RON 95-III.",
+      "Petrolimex và PVOIL đã thí điểm bán xăng E10 tại Hà Nội, TP HCM và Hải Phòng từ 1/8.",
+      "Việt Nam có 6 nhà máy sản xuất ethanol, đáp ứng khoảng 40% nhu cầu, phần còn lại nhập khẩu từ Mỹ và Brazil.",
+      "Các doanh nghiệp lớn như Petrolimex, PVOIL, BSR, Sài Gòn Petro đã chuẩn bị hạ tầng phối trộn xăng E10."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.6163195354726123,
+    "tickers": [
+      "PET"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "2584057ef5bd82ed6a8161b9d8e54924",
+    "published_at": "2025-11-16T03:00:00Z",
+    "published_ts": 1763262000,
+    "source": "Thanh Nien Doanh nghiep",
+    "title": "Petrovietnam đồng hành cùng Quảng Trị, TP.Huế khắc phục hậu quả thiên tai",
+    "url": "https://thanhnien.vn/petrovietnam-dong-hanh-cung-quang-tri-tphue-khac-phuc-hau-qua-thien-tai-185251116132520499.htm",
+    "summary": [
+      "Petrovietnam hỗ trợ Quảng Trị và TP.Huế khắc phục hậu quả thiên tai.",
+      "Đoàn công tác của Petrovietnam đã đến thăm hỏi và trao hỗ trợ.",
+      "Hành động thể hiện trách nhiệm xã hội của tập đoàn năng lượng quốc gia."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "score_eff": 0.4630527277767922,
+    "tickers": [
+      "PET"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "4dbc05275070a41bb70dd9b2c7a56e54",
+    "source": "CafeF Doanh nghiệp",
+    "title": "Cổ phiếu PET tăng kịch trần sau thông tin PVN thoái vốn",
+    "summary": "PET tăng kịch trần sau thông tin PVN thoái vốn",
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "tickers": [
+      "PET"
+    ],
+    "category": "company",
+    "published_at": "2025-11-10T06:41:00Z",
+    "published_ts": 1762756860,
+    "score_eff": 0.24267117857461576,
+    "url": "https://cafef.vn/co-phieu-pet-tang-kich-tran-sau-thong-tin-pvn-thoai-von-188251110133640953.chn"
+  },
+  {
+    "id": "4c535d8612f3f97dd02dc3a8fd960c95",
+    "source": "CafeF Doanh nghiệp",
+    "title": "PVN thoái hết vốn khỏi Petrosetco (PET), chào giá cao hơn thị trường 21%, dự thu tối thiểu 909 tỷ đồng",
+    "summary": "PVN thoái vốn khỏi PET, chào giá cao hơn thị trường 21%",
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "tickers": [
+      "PET"
+    ],
+    "category": "company",
+    "published_at": "2025-11-08T07:57:00Z",
+    "published_ts": 1762588620,
+    "score_eff": 0.2001143643982938,
+    "url": "https://cafef.vn/pvn-thoai-het-von-khoi-petrosetco-pet-chao-gia-cao-hon-thi-truong-21-du-thu-toi-thieu-909-ty-dong-188251108145443371.chn"
+  },
+  {
+    "id": "69074971bdc8985709b019f5b8dd4fc5",
+    "published_at": "2025-10-29T08:00:00Z",
+    "published_ts": 1761724800,
+    "source": "Thanh Nien Doanh nghiep",
+    "title": "Petrovietnam sẵn sàng hợp tác, thúc đẩy kết nối xây dựng lưới điện ASEAN",
+    "url": "https://thanhnien.vn/petrovietnam-san-sang-hop-tac-thuc-day-ket-noi-xay-dung-luoi-dien-asean-185251029150923948.htm",
+    "summary": [
+      "Petrovietnam cam kết hợp tác thúc đẩy xây dựng lưới điện ASEAN.",
+      "Tập trung phát triển điện năng lượng tái tạo, đặc biệt điện gió ngoài khơi.",
+      "Hợp tác với TNB, ADB và các đối tác khu vực để hiện thực hóa chiến lược APG.",
+      "Định hướng chuyển dịch năng lượng bền vững và tăng cường kết nối khu vực."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.08449676382979657,
+    "tickers": [
+      "PET"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "c5d3337edc18fa06e1f3cb5d7ce2d322",
+    "published_at": "2025-10-28T03:40:00Z",
+    "published_ts": 1761622800,
+    "source": "Thanh Nien Doanh nghiep",
+    "title": "Petrovietnam hợp tác với Bulgaria phát triển năng lượng sạch, điện hạt nhân",
+    "url": "https://thanhnien.vn/petrovietnam-hop-tac-voi-bulgaria-phat-trien-nang-luong-sach-dien-hat-nhan-185251028104739001.htm",
+    "summary": [
+      "Petrovietnam hợp tác với Bulgaria phát triển năng lượng sạch và điện hạt nhân.",
+      "Mở rộng hợp tác trong các ngành công nghiệp phụ trợ, chế tạo thiết bị, sản xuất phân bón và hydrogen xanh.",
+      "Phù hợp với định hướng phát triển ba trụ cột chiến lược: năng lượng, công nghiệp, dịch vụ."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.07517457649956902,
+    "tickers": [
+      "PET"
+    ],
+    "category": "company"
+  }
+]

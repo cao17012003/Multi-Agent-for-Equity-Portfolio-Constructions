@@ -1,0 +1,121 @@
+[
+  {
+    "id": "44677921397400a361c9f843fc856d02",
+    "published_at": "2025-11-21T09:05:06Z",
+    "published_ts": 1763715906,
+    "source": "VnExpress Kinh doanh",
+    "title": "Chứng khoán chốt tuần trong sắc đỏ",
+    "url": "https://vnexpress.net/chung-khoan-hom-nay-21-11-vn-index-chot-tuan-trong-sac-do-4972191.html",
+    "summary": [
+      "VN-Index đóng cửa giảm nhẹ, mất hơn 1 điểm, thị trường nghiêng về sắc đỏ với hơn 57% cổ phiếu giảm giá.",
+      "Ngành chứng khoán có hiệu suất thấp nhất, VIX giảm 5,1% với thanh khoản cao nhất thị trường.",
+      "Ngân hàng phân hóa nhưng đa số cổ phiếu giảm, trong khi bộ ba 'họ Vin' hỗ trợ thị trường tăng điểm.",
+      "Khối ngoại bán ròng mạnh VIX, mua ròng FPT và VPB.",
+      "VN-Index tăng gần 19,5 điểm trong tuần, thanh khoản vẫn thấp, dòng tiền tập trung vào cổ phiếu có câu chuyện riêng."
+    ],
+    "sentiment": {
+      "label": "neg",
+      "score": 0.7
+    },
+    "score_eff": -0.6816719018220199,
+    "tickers": [
+      "FPT",
+      "VIX",
+      "VCB",
+      "TCB",
+      "BID",
+      "HDB",
+      "LPB",
+      "VHM",
+      "VIC",
+      "VPL",
+      "STB",
+      "VJC",
+      "MBB",
+      "MWG",
+      "VPB",
+      "SSI",
+      "VCI",
+      "SHS",
+      "VND",
+      "MBS",
+      "EVF",
+      "FTS",
+      "EIB",
+      "VIB"
+    ],
+    "category": "macro"
+  },
+  {
+    "id": "2e029e46d0b2d11d26162f3bc1d96f7e",
+    "published_at": "2025-11-06T09:44:13Z",
+    "published_ts": 1762422253,
+    "source": "Tuoi Tre Kinh doanh",
+    "title": "Tín dụng tăng tốc, ba 'ông lớn' ngân hàng nào chiếm hơn 40% tổng dư nợ cho vay cả ngành?",
+    "url": "https://tuoitre.vn/tin-dung-tang-toc-ba-ong-lon-ngan-hang-nao-chiem-hon-40-tong-du-no-cho-vay-ca-nganh-20251104181857343.htm",
+    "summary": "Tín dụng tại 28 ngân hàng tăng 15% lên hơn 13,6 triệu tỉ đồng, ba ngân hàng quốc doanh BIDV, VietinBank, Vietcombank chiếm 43% tổng dư nợ. Nợ xấu tăng 19% lên hơn 274.000 tỉ đồng nhưng nhiều ngân hàng kiểm soát tốt, tỉ lệ nợ xấu giảm. Yuanta dự báo chất lượng tài sản cải thiện nhờ phục hồi bất động sản, luật xử lý nợ xấu và đầu tư công. Rủi ro tín dụng được kỳ vọng giảm trong năm 2026.",
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.7665796818541452,
+    "tickers": [
+      "VCB"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "d8097d9e7f1187eabe7c8ed66a02cf81",
+    "published_at": "2025-11-05T08:54:46Z",
+    "published_ts": 1762332886,
+    "source": "VnExpress Kinh doanh",
+    "title": "VN-Index tăng phiên thứ hai liên tiếp",
+    "url": "https://vnexpress.net/vn-index-tang-phien-thu-hai-lien-tiep-4960362.html",
+    "summary": "VN-Index tăng phiên thứ hai liên tiếp dù áp lực xả hàng mạnh đầu phiên. VN30 giảm do nhiều mã vốn hóa lớn giảm, trong khi cổ phiếu nhà nước như GAS, PLX, CTG, BID, VCB tăng mạnh. Nhóm dầu khí và phân bón tích lũy tốt, chứng khoán và bất động sản chịu áp lực bán. Ngân hàng phân hóa, thanh khoản giảm mạnh, nhà đầu tư nước ngoài bán ròng trở lại.",
+    "sentiment": {
+      "label": "neu",
+      "score": 0.55
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "VCB"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "920701416e437ee5b1d83eaddd0e4e32",
+    "published_at": "2025-11-04T18:43:52Z",
+    "published_ts": 1762281832,
+    "source": "Tuoi Tre Kinh doanh",
+    "title": "Đằng sau khoản lãi nghìn tỉ của loạt 'đại gia' ngân hàng, chứng khoán, bất động sản",
+    "url": "https://tuoitre.vn/dang-sau-khoan-lai-nghin-ti-cua-loat-dai-gia-ngan-hang-chung-khoan-bat-dong-san-20251104164124503.htm",
+    "summary": "Quý 3-2025, 36 doanh nghiệp lãi nghìn tỉ đồng, trong đó ngân hàng chiếm 44% nhờ tăng trưởng cho vay và đầu tư chứng khoán. Vietcombank, VietinBank, VPBank và SHB báo lãi lớn với thu nhập lãi thuần và lãi chứng khoán tăng mạnh. Thị trường chứng khoán bùng nổ giúp các công ty chứng khoán như VIX, Techcombank, SSI lãi đột biến từ tự doanh và cho vay margin. Bất động sản và công nghiệp cũng có lợi nhuận cao nhưng chiếm tỉ trọng nhỏ hơn.",
+    "sentiment": {
+      "label": "pos",
+      "score": 0.9
+    },
+    "score_eff": 0.7637968905341265,
+    "tickers": [
+      "VCB"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "fc5ae14841ae667d6962693584c98020",
+    "published_at": "2025-11-03T02:30:00Z",
+    "published_ts": 1762137000,
+    "source": "VnExpress Kinh doanh",
+    "title": "Những doanh nghiệp lãi lớn nhất trên sàn chứng khoán quý III",
+    "url": "https://vnexpress.net/nhung-doanh-nghiep-lai-lon-nhat-tren-san-chung-khoan-quy-iii-4958814.html",
+    "summary": "Vietcombank trở lại vị trí doanh nghiệp lãi cao nhất trên sàn chứng khoán quý III, trong khi các đơn vị phi tài chính vắng bóng trong top 5.",
+    "sentiment": {
+      "label": "neu",
+      "score": 0.5
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "VCB"
+    ],
+    "category": "company"
+  }
+]

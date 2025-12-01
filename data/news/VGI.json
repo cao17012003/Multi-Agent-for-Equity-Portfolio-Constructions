@@ -1,0 +1,20 @@
+[
+  {
+    "id": "aa6196cfac4ff410ca299a724381fcaa",
+    "source": "CafeF Doanh nghiệp",
+    "title": "Viettel Global báo lãi kỷ lục Quý 3/2025, doanh thu tăng trưởng trên 20% suốt 8 quý liên tiếp",
+    "summary": "Viettel Global lãi kỷ lục Quý 3/2025",
+    "sentiment": {
+      "label": "pos",
+      "score": 0.9
+    },
+    "tickers": [
+      "VGI"
+    ],
+    "category": "company",
+    "published_at": "2025-10-30T01:07:00Z",
+    "published_ts": 1761786420,
+    "score_eff": 0.08977266877693148,
+    "url": "https://cafef.vn/viettel-global-bao-lai-ky-luc-quy-3-2025-doanh-thu-tang-truong-tren-20-suot-8-quy-lien-tiep-188251030080746356.chn"
+  }
+]

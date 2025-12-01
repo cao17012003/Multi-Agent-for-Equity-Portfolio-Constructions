@@ -1,0 +1,29 @@
+# AutoGen Alpha Agents Scheduler
+# Collector: chạy mỗi 30 phút trong giờ giao dịch (T2–T6, 9:00–15:00)
+*/30 9-15 * * 1-5 root curl -X POST http://news-collector:8002/collect -H "Content-Type: application/json" -d '{"force":false,"max_items":100}' >> /var/log/cron.log 2>&1
+
+# Collector: tuỳ chọn mỗi 60 phút (bật thay cho dòng trên nếu muốn giãn tải)
+# 0 9-15 * * 1-5 root curl -X POST http://news-collector:8002/collect -H "Content-Type: application/json" -d '{"force":false,"max_items":100}' >> /var/log/cron.log 2>&1
+
+# Price: cập nhật giá ngày hôm nay mỗi ngày lúc 16:05 (sau khi đóng cửa)
+# Chạy hàng ngày (kể cả cuối tuần) để đảm bảo không bỏ sót dữ liệu
+# Endpoint này chỉ lấy giá của ngày hiện tại và merge vào database
+5 16 * * * root curl -X POST http://price-fetcher:8003/fetch-today >> /var/log/cron.log 2>&1
+
+# Price: backup chạy lúc 17:00 hàng ngày để đảm bảo có dữ liệu
+# Nếu job 16:05 fail hoặc thiếu dữ liệu, job này sẽ bổ sung
+0 17 * * * root curl -X POST http://price-fetcher:8003/fetch-today >> /var/log/cron.log 2>&1
+
+# Price intraday: cập nhật giá ngày hôm nay giữa phiên 10:30 và 14:30
+# Chỉ chạy trong ngày giao dịch (T2-T6) để có dữ liệu real-time
+30 10 * * 1-5 root curl -X POST http://price-fetcher:8003/fetch-today >> /var/log/cron.log 2>&1
+30 14 * * 1-5 root curl -X POST http://price-fetcher:8003/fetch-today >> /var/log/cron.log 2>&1
+
+# Price: cập nhật toàn bộ watchlist (backup, chạy vào cuối tuần để đồng bộ)
+# Chạy vào Chủ nhật 02:00 để đồng bộ toàn bộ dữ liệu lịch sử
+0 2 * * 0 root curl -X POST http://price-fetcher:8003/fetch-watchlist >> /var/log/cron.log 2>&1
+
+# Cleanup weekly (Chủ nhật 02:00)
+0 2 * * 0 root /usr/local/bin/python -c "import psycopg2; conn = psycopg2.connect('postgresql://autogen_user:autogen_pass@postgres:5432/autogen_db'); cur=conn.cursor(); cur.execute('VACUUM'); conn.commit(); conn.close()" >> /var/log/cron.log 2>&1
+
+# Empty line at the end

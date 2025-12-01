@@ -1,0 +1,26 @@
+[
+  {
+    "id": "b9e67992c37a73e91a612ec67691bcf7",
+    "published_at": "2025-11-18T15:56:56Z",
+    "published_ts": 1763481416,
+    "source": "Tuoi Tre Kinh doanh",
+    "title": "Chứng khoán LPBank bị phạt vì nhiều vi phạm, có lỗi liên quan hồ sơ trái phiếu của LPBank",
+    "url": "https://tuoitre.vn/chung-khoan-lpbank-bi-phat-vi-nhieu-vi-pham-co-loi-lien-quan-ho-so-trai-phieu-cua-lpbank-20251118145553668.htm",
+    "summary": [
+      "Chứng khoán LPBank bị phạt tổng cộng 887,5 triệu đồng do nhiều vi phạm liên quan giao dịch ký quỹ, hồ sơ trái phiếu và báo cáo.",
+      "Công ty bị phạt nặng nhất 250 triệu đồng vì không báo cáo đúng quy định về dịch vụ phong tỏa tài khoản và theo dõi tài sản đảm bảo.",
+      "Doanh thu quý 3-2025 tăng 68%, lợi nhuận trước thuế tăng 33% so với cùng kỳ, chủ yếu nhờ lãi tài sản tài chính tăng đột biến.",
+      "LPBS tăng vốn điều lệ lên 12.668 tỉ đồng, vay ngắn hạn lớn, trong đó LPBank cấp tín dụng 3.536 tỉ đồng.",
+      "Ông Phạm Phú Khôi từ nhiệm chủ tịch LPBS, được bổ nhiệm phó chủ tịch LPBank."
+    ],
+    "sentiment": {
+      "label": "neg",
+      "score": 0.75
+    },
+    "score_eff": -0.6819189554438982,
+    "tickers": [
+      "VTP"
+    ],
+    "category": "company"
+  }
+]

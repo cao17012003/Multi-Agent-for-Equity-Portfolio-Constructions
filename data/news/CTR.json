@@ -1,0 +1,26 @@
+[
+  {
+    "id": "3a9ecd4520c232954f1e98c11a543cb5",
+    "published_at": "2025-11-19T22:05:52Z",
+    "published_ts": 1763589952,
+    "source": "Tuoi Tre Kinh doanh",
+    "title": "Người đi làm 'cạn pin' trong cuộc đua AI và chuyển đổi tinh gọn",
+    "url": "https://tuoitre.vn/nguoi-di-lam-can-pin-trong-cuoc-dua-ai-va-chuyen-doi-tinh-gon-20251119201149121.htm",
+    "summary": [
+      "AI và chuyển đổi tinh gọn là xu hướng chính trong doanh nghiệp Việt Nam năm 2025-2026.",
+      "76% doanh nghiệp thực hiện chuyển đổi tinh gọn nhưng chỉ 31% đạt hiệu quả kỳ vọng.",
+      "Người lao động chịu áp lực lớn, 47% cảm thấy kiệt sức do khối lượng công việc tăng và thiếu công cụ hỗ trợ AI hiệu quả.",
+      "Chuyển đổi tinh gọn được xem là ưu tiên sống còn nhưng nhiều doanh nghiệp chưa có nền tảng công nghệ và văn hóa phù hợp.",
+      "Khảo sát dựa trên 73.000 người đi làm từ hơn 650 doanh nghiệp thuộc 18 ngành."
+    ],
+    "sentiment": {
+      "label": "neg",
+      "score": 0.75
+    },
+    "score_eff": -0.6321863096590981,
+    "tickers": [
+      "CTR"
+    ],
+    "category": "company"
+  }
+]

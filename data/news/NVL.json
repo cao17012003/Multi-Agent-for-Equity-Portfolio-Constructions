@@ -1,0 +1,26 @@
+[
+  {
+    "id": "905743115f9ef5542d79cb6c639e999b",
+    "published_at": "2025-11-19T05:43:56Z",
+    "published_ts": 1763531036,
+    "source": "Tuoi Tre Kinh doanh",
+    "title": "Tin tức sáng 19-11: Vingroup chốt phương án tăng vốn lịch sử; Novaland lại khất nợ trái phiếu",
+    "url": "https://tuoitre.vn/tin-tuc-sang-19-11-vingroup-chot-phuong-an-tang-von-lich-su-novaland-lai-khat-no-trai-phieu-20251118210013679.htm",
+    "summary": [
+      "Vingroup chốt phương án tăng vốn lịch sử, dự kiến phát hành 3,853 tỉ cổ phiếu trong quý 4/2025.",
+      "Novaland tiếp tục khất nợ trái phiếu, mới thanh toán hơn 6,8 tỉ đồng trong khi phải trả gần 645 tỉ đồng.",
+      "Quốc hội thảo luận sửa đổi Luật Quản lý thuế và Luật Thuế thu nhập cá nhân nhằm minh bạch và tạo thuận lợi cho doanh nghiệp.",
+      "Sắp tổ chức hội chợ hàng Việt phục vụ công nhân với nhiều ưu đãi giảm giá.",
+      "Một doanh nghiệp bị phạt do giao dịch 'chui' cổ phiếu Vietcap."
+    ],
+    "sentiment": {
+      "label": "neu",
+      "score": 0.55
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "NVL"
+    ],
+    "category": "macro"
+  }
+]

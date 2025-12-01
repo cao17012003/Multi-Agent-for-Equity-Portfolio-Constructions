@@ -1,0 +1,49 @@
+[
+  {
+    "id": "44677921397400a361c9f843fc856d02",
+    "published_at": "2025-11-21T09:05:06Z",
+    "published_ts": 1763715906,
+    "source": "VnExpress Kinh doanh",
+    "title": "Chứng khoán chốt tuần trong sắc đỏ",
+    "url": "https://vnexpress.net/chung-khoan-hom-nay-21-11-vn-index-chot-tuan-trong-sac-do-4972191.html",
+    "summary": [
+      "VN-Index đóng cửa giảm nhẹ, mất hơn 1 điểm, thị trường nghiêng về sắc đỏ với hơn 57% cổ phiếu giảm giá.",
+      "Ngành chứng khoán có hiệu suất thấp nhất, VIX giảm 5,1% với thanh khoản cao nhất thị trường.",
+      "Ngân hàng phân hóa nhưng đa số cổ phiếu giảm, trong khi bộ ba 'họ Vin' hỗ trợ thị trường tăng điểm.",
+      "Khối ngoại bán ròng mạnh VIX, mua ròng FPT và VPB.",
+      "VN-Index tăng gần 19,5 điểm trong tuần, thanh khoản vẫn thấp, dòng tiền tập trung vào cổ phiếu có câu chuyện riêng."
+    ],
+    "sentiment": {
+      "label": "neg",
+      "score": 0.7
+    },
+    "score_eff": -0.6816719018220199,
+    "tickers": [
+      "FPT",
+      "VIX",
+      "VCB",
+      "TCB",
+      "BID",
+      "HDB",
+      "LPB",
+      "VHM",
+      "VIC",
+      "VPL",
+      "STB",
+      "VJC",
+      "MBB",
+      "MWG",
+      "VPB",
+      "SSI",
+      "VCI",
+      "SHS",
+      "VND",
+      "MBS",
+      "EVF",
+      "FTS",
+      "EIB",
+      "VIB"
+    ],
+    "category": "macro"
+  }
+]

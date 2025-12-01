@@ -1,0 +1,75 @@
+[
+  {
+    "id": "7b3d6250f1c90e8358036d94914b3cf0",
+    "published_at": "2025-11-13T11:07:00Z",
+    "published_ts": 1763032020,
+    "source": "Thanh Nien Doanh nghiep",
+    "title": "Hòa Phát cung cấp hơn 1.800 tấn ống thép cho Trung tâm Hội nghị APEC 2027",
+    "url": "https://thanhnien.vn/hoa-phat-cung-cap-hon-1800-tan-ong-thep-cho-trung-tam-hoi-nghi-apec-2027-185251113160543603.htm",
+    "summary": "Ống thép Hòa Phát vừa ký hợp đồng cung ứng hơn 1.800 tấn sản phẩm cho Công ty CP Cơ khí Xây dựng Thương mại Đại Dũng (DDC), phục vụ thi công dự án Trung tâm Hội nghị & Dịch vụ Cộng đồng APEC 2027 tại Phú Quốc.",
+    "sentiment": {
+      "label": "neu",
+      "score": 0.5
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "HPG"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "c1f4a9486988242be4c1ef9490a21c08",
+    "published_at": "2025-11-12T14:52:04Z",
+    "published_ts": 1762959124,
+    "source": "Tuoi Tre Kinh doanh",
+    "title": "Đại gia buôn thép Việt Nam: Nơi lãi tăng cao, chỗ 'đau đầu' lợi nhuận suy giảm",
+    "url": "https://tuoitre.vn/dai-gia-buon-thep-viet-nam-noi-lai-tang-cao-cho-dau-dau-loi-nhuan-suy-giam-20251112101343397.htm",
+    "summary": "0 Kinh doanh 12/11/2025 14:52 GMT+7 Đại gia buôn thép Việt Nam: Nơi lãi tăng cao, chỗ 'đau đầu' lợi nhuận suy giảm LINH NGUYỄN Ngành thép trong quý 3-2025 ghi nhận kết quả kinh doanh trái chiều, khi Hòa Phát, Hoa Sen và Tôn Đông Á ghi nhận đà tăng trưởng tích cực, ngược lại Thép Nam Kim lại sụt giảm",
+    "sentiment": {
+      "label": "neu",
+      "score": 0.5
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "HPG"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "dc9f5dc30b21414a075cfbfb21a4a874",
+    "published_at": "2025-11-09T23:38:00Z",
+    "published_ts": 1762731480,
+    "source": "Tuoi Tre Kinh doanh",
+    "title": "Từ Hòa Phát, Thế Giới Di Động đến PV Gas, vì sao đầy tiền mặt vẫn vay nợ ngân hàng?",
+    "url": "https://tuoitre.vn/tu-hoa-phat-the-gioi-di-dong-den-pv-gas-vi-sao-day-tien-mat-van-vay-no-ngan-hang-20251109101107168.htm",
+    "summary": "0 Kinh doanh 09/11/2025 23:38 GMT+7 Từ Hòa Phát, Thế Giới Di Động đến PV Gas, vì sao đầy tiền mặt vẫn vay nợ ngân hàng? Nhật Quang Từ Hòa Phát, Thế Giới Di Động đến PV Gas - loạt đại gia sàn chứng khoán dù dư tiền mặt vẫn tiếp tục vay hàng chục nghìn tỉ đồng. Nghe tưởng có vẻ nghịch lý, song đây lại",
+    "sentiment": {
+      "label": "neu",
+      "score": 0.5
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "HPG",
+      "MWG"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "a34f009be331affdf7124f4ed553ca92",
+    "published_at": "2025-11-05T17:21:00Z",
+    "published_ts": 1762363260,
+    "source": "Tuoi Tre Kinh doanh",
+    "title": "So tài kiếm tiền giữa các doanh nghiệp của 5 tỉ phú USD Việt Nam",
+    "url": "https://tuoitre.vn/so-tai-kiem-tien-giua-cac-doanh-nghiep-cua-5-ti-phu-usd-viet-nam-20251105155713081.htm",
+    "summary": "Quý 3-2025, lợi nhuận ròng của 5 doanh nghiệp do các tỉ phú USD Việt Nam làm chủ biến động trái chiều. Masan tăng 72,4%, Hòa Phát tăng 31,9%, Techcombank tăng 11,9%, HDBank tăng 6,5%, trong khi Vingroup giảm gần 88% và VietJet giảm 44%. Lợi nhuận tăng chủ yếu nhờ kiểm soát chi phí và tăng trưởng doanh thu, ngoại trừ Vingroup chịu ảnh hưởng lớn từ doanh thu bất động sản giảm mạnh.",
+    "sentiment": {
+      "label": "neu",
+      "score": 0.6
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "HPG"
+    ],
+    "category": "company"
+  }
+]

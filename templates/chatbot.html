@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Chatbot - AutoGen Alpha Agents</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="/static/css/chatbot.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="/">
+          <i class="bi bi-robot"></i> Agent Chatbot
+        </a>
+        <div class="navbar-nav ms-auto">
+          <a href="/" class="btn btn-outline-light btn-sm">
+            <i class="bi bi-speedometer2"></i> Dashboard
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid h-100">
+      <div class="row h-100">
+        <!-- Main Chat Area -->
+        <div class="col-md-8 chat-container">
+          <div class="chat-header">
+            <h4><i class="bi bi-chat-dots-fill"></i> Hỏi đáp với AI Agents</h4>
+            <p class="mb-0 text-muted">Hỏi về phân tích mã chứng khoán</p>
+          </div>
+
+          <div class="chat-messages" id="chat-messages">
+            <!-- Welcome message -->
+            <div class="message bot-message">
+              <div class="message-avatar">
+                <i class="bi bi-robot"></i>
+              </div>
+              <div class="message-content">
+                <div class="message-header">
+                  <strong>Agent Bot</strong>
+                  <span class="message-time">Bây giờ</span>
+                </div>
+                <div class="message-text">
+                  👋 Xin chào! Tôi là hệ thống phân tích đầu tư đa agent. Bạn có
+                  thể hỏi tôi về phân tích mã chứng khoán.<br /><br />
+                  <strong>Ví dụ:</strong><br />
+                  • "Phân tích mã FPT"<br />
+                  • "Tôi nên mua VCB không?"<br />
+                  • "So sánh HPG và FPT"
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-input-container">
+            <form id="chat-form" class="chat-input-form">
+              <div class="input-group">
+                <input
+                  type="text"
+                  class="form-control"
+                  id="user-input"
+                  placeholder="Nhập câu hỏi của bạn về mã chứng khoán..."
+                  autocomplete="off"
+                  required
+                />
+                <button class="btn btn-primary" type="submit" id="send-btn">
+                  <i class="bi bi-send-fill"></i> Gửi
+                </button>
+              </div>
+            </form>
+            <div class="quick-actions mt-2">
+              <span class="text-muted small">Gợi ý:</span>
+              <button
+                class="btn btn-sm btn-outline-secondary quick-btn"
+                onclick="quickAsk('Phân tích mã FPT')"
+              >
+                Phân tích FPT
+              </button>
+              <button
+                class="btn btn-sm btn-outline-secondary quick-btn"
+                onclick="quickAsk('Phân tích mã VCB')"
+              >
+                Phân tích VCB
+              </button>
+              <button
+                class="btn btn-sm btn-outline-secondary quick-btn"
+                onclick="quickAsk('Phân tích mã HPG')"
+              >
+                Phân tích HPG
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Agent Details Sidebar -->
+        <div class="col-md-4 agents-sidebar">
+          <div class="sidebar-header">
+            <h5><i class="bi bi-people-fill"></i> Hệ thống Agents</h5>
+          </div>
+
+          <div class="agent-card">
+            <div class="agent-card-header">
+              <i class="bi bi-star-fill text-warning"></i>
+              <strong>Orchestrator Agent</strong>
+            </div>
+            <p class="agent-description">
+              Agent tổng điều phối, tổng hợp kết quả từ các agent con và đưa ra
+              khuyến nghị cuối cùng.
+            </p>
+            <div class="agent-status">
+              <span class="status-badge status-active" id="orchestrator-status">
+                <i class="bi bi-circle-fill"></i> Sẵn sàng
+              </span>
+            </div>
+          </div>
+
+          <div class="agent-card">
+            <div class="agent-card-header">
+              <i class="bi bi-chat-dots-fill text-success"></i>
+              <strong>Sentiment Agent</strong>
+            </div>
+            <p class="agent-description">
+              Phân tích tin tức và sentiment từ các nguồn để đánh giá tâm lý thị
+              trường về mã chứng khoán.
+            </p>
+            <div class="agent-status">
+              <span class="status-badge status-active" id="sentiment-status">
+                <i class="bi bi-circle-fill"></i> Sẵn sàng
+              </span>
+            </div>
+          </div>
+
+          <div class="agent-card">
+            <div class="agent-card-header">
+              <i class="bi bi-calculator-fill text-info"></i>
+              <strong>Valuation Agent</strong>
+            </div>
+            <p class="agent-description">
+              Phân tích định lượng dựa trên các chỉ số tài chính như Sharpe
+              Ratio, volatility, và drawdown.
+            </p>
+            <div class="agent-status">
+              <span class="status-badge status-active" id="valuation-status">
+                <i class="bi bi-circle-fill"></i> Sẵn sàng
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-4 p-3 info-box">
+            <h6><i class="bi bi-info-circle"></i> Thông tin</h6>
+            <ul class="small mb-0">
+              <li>Hệ thống sử dụng 3 agents để phân tích</li>
+              <li>Mỗi agent có chuyên môn riêng</li>
+              <li>Kết quả được tổng hợp tự động</li>
+              <li>Phân tích dựa trên dữ liệu thực</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const chatMessages = document.getElementById("chat-messages");
+      const chatForm = document.getElementById("chat-form");
+      const userInput = document.getElementById("user-input");
+      const sendBtn = document.getElementById("send-btn");
+
+      // API base URL
+      const apiBase = window.location.origin;
+
+      // Extract ticker from user message
+      function extractTicker(message) {
+        // Tìm các mã chứng khoán (3-4 ký tự viết hoa)
+        const matches = message.match(/\b[A-Z]{3,4}\b/g);
+        if (matches && matches.length > 0) {
+          return matches[0];
+        }
+        // Tìm "mã XXX"
+        const codeMatch = message.match(/mã\s+([A-Za-z]{3,4})/i);
+        if (codeMatch) {
+          return codeMatch[1].toUpperCase();
+        }
+        return null;
+      }
+
+      // Add user message to chat
+      function addUserMessage(message) {
+        const messageDiv = document.createElement("div");
+        messageDiv.className = "message user-message";
+        messageDiv.innerHTML = `
+                <div class="message-content">
+                    <div class="message-header">
+                        <strong>Bạn</strong>
+                        <span class="message-time">${new Date().toLocaleTimeString(
+                          "vi-VN"
+                        )}</span>
+                    </div>
+                    <div class="message-text">${escapeHtml(message)}</div>
+                </div>
+                <div class="message-avatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+            `;
+        chatMessages.appendChild(messageDiv);
+        scrollToBottom();
+      }
+
+      // Add bot message (loading state)
+      function addBotMessageLoading() {
+        const messageDiv = document.createElement("div");
+        messageDiv.className = "message bot-message";
+        messageDiv.id = "loading-message";
+        messageDiv.innerHTML = `
+                <div class="message-avatar">
+                    <i class="bi bi-robot"></i>
+                </div>
+                <div class="message-content">
+                    <div class="message-header">
+                        <strong>Agent Bot</strong>
+                        <span class="message-time">${new Date().toLocaleTimeString(
+                          "vi-VN"
+                        )}</span>
+                    </div>
+                    <div class="message-text">
+                        <div class="typing-indicator">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <span class="ms-2">Đang phân tích...</span>
+                    </div>
+                </div>
+            `;
+        chatMessages.appendChild(messageDiv);
+        scrollToBottom();
+        return messageDiv;
+      }
+
+      // Add bot message with agent results
+      function addBotMessageWithAgents(analysis) {
+        const loadingMsg = document.getElementById("loading-message");
+        if (loadingMsg) {
+          loadingMsg.remove();
+        }
+
+        const finalRec = analysis.final_recommendation || {};
+        const agentContribs = analysis.agent_contributions || [];
+        const sentimentAgent = agentContribs.find(
+          (a) => a.agent_name === "sentiment_agent"
+        );
+        const valuationAgent = agentContribs.find(
+          (a) => a.agent_name === "valuation_agent"
+        );
+
+        // Action badge class
+        const getActionClass = (action) => {
+          if (action === "BUY") return "badge-buy";
+          if (action === "SELL") return "badge-sell";
+          return "badge-hold";
+        };
+
+        const messageDiv = document.createElement("div");
+        messageDiv.className = "message bot-message";
+        messageDiv.innerHTML = `
+                <div class="message-avatar">
+                    <i class="bi bi-robot"></i>
+                </div>
+                <div class="message-content" style="max-width: 100%;">
+                    <div class="message-header">
+                        <strong>Agent Bot</strong>
+                        <span class="message-time">${new Date().toLocaleTimeString(
+                          "vi-VN"
+                        )}</span>
+                    </div>
+                    
+                    <!-- Orchestrator Response -->
+                    <div class="agent-response orchestrator-response">
+                        <div class="agent-response-header">
+                            <span>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <strong>Orchestrator - Khuyến nghị cuối cùng</strong>
+                            </span>
+                            <span class="action-badge ${getActionClass(
+                              finalRec.action
+                            )}">${finalRec.action || "HOLD"}</span>
+                        </div>
+                        <div class="agent-response-body">
+                            <div class="metric-row">
+                                <span class="metric-label">Mã:</span>
+                                <span class="metric-value"><strong>${
+                                  analysis.ticker
+                                }</strong></span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Độ tin cậy:</span>
+                                <span class="metric-value"><strong>${(
+                                  (finalRec.confidence || 0) * 100
+                                ).toFixed(1)}%</strong></span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Trọng số đề xuất:</span>
+                                <span class="metric-value"><strong>${(
+                                  (finalRec.target_weight || 0) * 100
+                                ).toFixed(1)}%</strong></span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Mức rủi ro:</span>
+                                <span class="metric-value"><strong>${
+                                  finalRec.risk_level || "MEDIUM"
+                                }</strong></span>
+                            </div>
+                            <div class="mt-2">
+                                <strong>📝 Lý do:</strong>
+                                <p class="mb-0 mt-1">${escapeHtml(
+                                  finalRec.reasoning || "Không có lý do"
+                                )}</p>
+                            </div>
+                            ${
+                              analysis.debate_summary &&
+                              analysis.debate_summary !== "Không có tóm tắt"
+                                ? `
+                                <div class="mt-2">
+                                    <strong>💬 Tóm tắt tranh luận:</strong>
+                                    <p class="mb-0 mt-1">${escapeHtml(
+                                      analysis.debate_summary
+                                    )}</p>
+                                </div>
+                            `
+                                : ""
+                            }
+                            <div class="metric-row mt-2">
+                                <span class="metric-label">Điểm đồng thuận:</span>
+                                <span class="metric-value"><strong>${(
+                                  (analysis.confidence_score || 0) * 100
+                                ).toFixed(1)}%</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sentiment Agent Response -->
+                    ${
+                      sentimentAgent
+                        ? `
+                        <div class="agent-response sentiment-response">
+                            <div class="agent-response-header">
+                                <span>
+                                    <i class="bi bi-chat-dots-fill text-success"></i>
+                                    <strong>Sentiment Agent</strong>
+                                </span>
+                                <span class="action-badge ${getActionClass(
+                                  sentimentAgent.recommendation?.action
+                                )}">${
+                            sentimentAgent.recommendation?.action || "HOLD"
+                          }</span>
+                            </div>
+                            <div class="agent-response-body">
+                                <div class="metric-row">
+                                    <span class="metric-label">Độ tin cậy:</span>
+                                    <span class="metric-value">${(
+                                      (sentimentAgent.recommendation
+                                        ?.confidence || 0) * 100
+                                    ).toFixed(1)}%</span>
+                                </div>
+                                <div class="metric-row">
+                                    <span class="metric-label">Trọng số đề xuất:</span>
+                                    <span class="metric-value">${(
+                                      (sentimentAgent.recommendation
+                                        ?.target_weight || 0) * 100
+                                    ).toFixed(1)}%</span>
+                                </div>
+                                <div class="metric-row">
+                                    <span class="metric-label">Mức rủi ro:</span>
+                                    <span class="metric-value">${
+                                      sentimentAgent.recommendation
+                                        ?.risk_level || "MEDIUM"
+                                    }</span>
+                                </div>
+                                <div class="mt-2">
+                                    <strong>📝 Lý do:</strong>
+                                    <p class="mb-0 mt-1">${escapeHtml(
+                                      sentimentAgent.recommendation
+                                        ?.reasoning || "Không có lý do"
+                                    )}</p>
+                                </div>
+                                ${
+                                  sentimentAgent.supporting_data?.news_count !==
+                                  undefined
+                                    ? `
+                                    <div class="mt-2">
+                                        <strong>📊 Dữ liệu hỗ trợ:</strong>
+                                        <div class="metric-row mt-1">
+                                            <span class="metric-label">Số tin tức:</span>
+                                            <span class="metric-value">${
+                                              sentimentAgent.supporting_data
+                                                .news_count || 0
+                                            }</span>
+                                        </div>
+                                        ${
+                                          sentimentAgent.supporting_data
+                                            .avg_sentiment !== undefined
+                                            ? `
+                                            <div class="metric-row">
+                                                <span class="metric-label">Sentiment TB:</span>
+                                                <span class="metric-value">${(
+                                                  sentimentAgent.supporting_data
+                                                    .avg_sentiment || 0
+                                                ).toFixed(3)}</span>
+                                            </div>
+                                        `
+                                            : ""
+                                        }
+                                        ${
+                                          sentimentAgent.supporting_data
+                                            .weighted_sentiment !== undefined
+                                            ? `
+                                            <div class="metric-row">
+                                                <span class="metric-label">Sentiment trọng số:</span>
+                                                <span class="metric-value">${(
+                                                  sentimentAgent.supporting_data
+                                                    .weighted_sentiment || 0
+                                                ).toFixed(3)}</span>
+                                            </div>
+                                        `
+                                            : ""
+                                        }
+                                        ${
+                                          sentimentAgent.supporting_data
+                                            .recent_trend
+                                            ? `
+                                            <div class="metric-row">
+                                                <span class="metric-label">Xu hướng:</span>
+                                                <span class="metric-value">${sentimentAgent.supporting_data.recent_trend}</span>
+                                            </div>
+                                        `
+                                            : ""
+                                        }
+                                        ${
+                                          sentimentAgent.supporting_data
+                                            .data_reliability !== undefined
+                                            ? `
+                                            <div class="metric-row">
+                                                <span class="metric-label">Độ tin cậy dữ liệu:</span>
+                                                <span class="metric-value">${(
+                                                  (sentimentAgent
+                                                    .supporting_data
+                                                    .data_reliability || 0) *
+                                                  100
+                                                ).toFixed(1)}%</span>
+                                            </div>
+                                        `
+                                            : ""
+                                        }
+                                    </div>
+                                `
+                                    : ""
+                                }
+                            </div>
+                        </div>
+                    `
+                        : ""
+                    }
+
+                    <!-- Valuation Agent Response -->
+                    ${
+                      valuationAgent
+                        ? `
+                        <div class="agent-response valuation-response">
+                            <div class="agent-response-header">
+                                <span>
+                                    <i class="bi bi-calculator-fill text-info"></i>
+                                    <strong>Valuation Agent</strong>
+                                </span>
+                                <span class="action-badge ${getActionClass(
+                                  valuationAgent.recommendation?.action
+                                )}">${
+                            valuationAgent.recommendation?.action || "HOLD"
+                          }</span>
+                            </div>
+                            <div class="agent-response-body">
+                                <div class="metric-row">
+                                    <span class="metric-label">Độ tin cậy:</span>
+                                    <span class="metric-value">${(
+                                      (valuationAgent.recommendation
+                                        ?.confidence || 0) * 100
+                                    ).toFixed(1)}%</span>
+                                </div>
+                                <div class="metric-row">
+                                    <span class="metric-label">Trọng số đề xuất:</span>
+                                    <span class="metric-value">${(
+                                      (valuationAgent.recommendation
+                                        ?.target_weight || 0) * 100
+                                    ).toFixed(1)}%</span>
+                                </div>
+                                <div class="metric-row">
+                                    <span class="metric-label">Mức rủi ro:</span>
+                                    <span class="metric-value">${
+                                      valuationAgent.recommendation
+                                        ?.risk_level || "MEDIUM"
+                                    }</span>
+                                </div>
+                                <div class="mt-2">
+                                    <strong>📝 Lý do:</strong>
+                                    <p class="mb-0 mt-1">${escapeHtml(
+                                      valuationAgent.recommendation
+                                        ?.reasoning || "Không có lý do"
+                                    )}</p>
+                                </div>
+                                ${
+                                  valuationAgent.supporting_data
+                                    ? `
+                                    <div class="mt-2">
+                                        <strong>📊 Metrics tài chính:</strong>
+                                        ${
+                                          valuationAgent.supporting_data
+                                            .current_price !== undefined
+                                            ? `
+                                            <div class="metric-row mt-1">
+                                                <span class="metric-label">Giá hiện tại:</span>
+                                                <span class="metric-value">${(
+                                                  valuationAgent.supporting_data
+                                                    .current_price || 0
+                                                ).toLocaleString(
+                                                  "vi-VN"
+                                                )} VND</span>
+                                            </div>
+                                        `
+                                            : ""
+                                        }
+                                        ${
+                                          valuationAgent.supporting_data
+                                            .ann_return !== undefined
+                                            ? `
+                                            <div class="metric-row">
+                                                <span class="metric-label">Lợi suất năm:</span>
+                                                <span class="metric-value ${
+                                                  (valuationAgent
+                                                    .supporting_data
+                                                    .ann_return || 0) >= 0
+                                                    ? "text-success"
+                                                    : "text-danger"
+                                                }">
+                                                    ${(
+                                                      (valuationAgent
+                                                        .supporting_data
+                                                        .ann_return || 0) * 100
+                                                    ).toFixed(2)}%
+                                                </span>
+                                            </div>
+                                        `
+                                            : ""
+                                        }
+                                        ${
+                                          valuationAgent.supporting_data
+                                            .ann_vol !== undefined
+                                            ? `
+                                            <div class="metric-row">
+                                                <span class="metric-label">Độ biến động:</span>
+                                                <span class="metric-value">${(
+                                                  (valuationAgent
+                                                    .supporting_data.ann_vol ||
+                                                    0) * 100
+                                                ).toFixed(2)}%</span>
+                                            </div>
+                                        `
+                                            : ""
+                                        }
+                                        ${
+                                          valuationAgent.supporting_data
+                                            .sharpe !== undefined
+                                            ? `
+                                            <div class="metric-row">
+                                                <span class="metric-label">Sharpe Ratio:</span>
+                                                <span class="metric-value ${
+                                                  (valuationAgent
+                                                    .supporting_data.sharpe ||
+                                                    0) >= 1
+                                                    ? "text-success"
+                                                    : (valuationAgent
+                                                        .supporting_data
+                                                        .sharpe || 0) >= 0
+                                                    ? "text-warning"
+                                                    : "text-danger"
+                                                }">
+                                                    ${(
+                                                      valuationAgent
+                                                        .supporting_data
+                                                        .sharpe || 0
+                                                    ).toFixed(3)}
+                                                </span>
+                                            </div>
+                                        `
+                                            : ""
+                                        }
+                                        ${
+                                          valuationAgent.supporting_data
+                                            .max_drawdown !== undefined
+                                            ? `
+                                            <div class="metric-row">
+                                                <span class="metric-label">Max Drawdown:</span>
+                                                <span class="metric-value text-danger">
+                                                    ${(
+                                                      (valuationAgent
+                                                        .supporting_data
+                                                        .max_drawdown || 0) *
+                                                      100
+                                                    ).toFixed(2)}%
+                                                </span>
+                                            </div>
+                                        `
+                                            : ""
+                                        }
+                                        ${
+                                          valuationAgent.supporting_data
+                                            .avg_volume !== undefined
+                                            ? `
+                                            <div class="metric-row">
+                                                <span class="metric-label">KL trung bình:</span>
+                                                <span class="metric-value">${(
+                                                  valuationAgent.supporting_data
+                                                    .avg_volume || 0
+                                                ).toLocaleString(
+                                                  "vi-VN"
+                                                )}</span>
+                                            </div>
+                                        `
+                                            : ""
+                                        }
+                                        ${
+                                          valuationAgent.supporting_data
+                                            .data_reliability !== undefined
+                                            ? `
+                                            <div class="metric-row">
+                                                <span class="metric-label">Độ tin cậy dữ liệu:</span>
+                                                <span class="metric-value">${(
+                                                  (valuationAgent
+                                                    .supporting_data
+                                                    .data_reliability || 0) *
+                                                  100
+                                                ).toFixed(1)}%</span>
+                                            </div>
+                                        `
+                                            : ""
+                                        }
+                                    </div>
+                                `
+                                    : ""
+                                }
+                            </div>
+                        </div>
+                    `
+                        : ""
+                    }
+                </div>
+            `;
+        chatMessages.appendChild(messageDiv);
+        scrollToBottom();
+      }
+
+      // Add error message
+      function addErrorMessage(error) {
+        const loadingMsg = document.getElementById("loading-message");
+        if (loadingMsg) {
+          loadingMsg.remove();
+        }
+
+        const messageDiv = document.createElement("div");
+        messageDiv.className = "message bot-message";
+        messageDiv.innerHTML = `
+                <div class="message-avatar">
+                    <i class="bi bi-exclamation-triangle-fill text-danger"></i>
+                </div>
+                <div class="message-content">
+                    <div class="message-header">
+                        <strong>Agent Bot</strong>
+                        <span class="message-time">${new Date().toLocaleTimeString(
+                          "vi-VN"
+                        )}</span>
+                    </div>
+                    <div class="message-text">
+                        <div class="alert alert-danger mb-0">
+                            <strong>Lỗi:</strong> ${escapeHtml(error)}
+                        </div>
+                    </div>
+                </div>
+            `;
+        chatMessages.appendChild(messageDiv);
+        scrollToBottom();
+      }
+
+      // Scroll to bottom of chat
+      function scrollToBottom() {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      // Escape HTML
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      // Quick ask function
+      function quickAsk(question) {
+        userInput.value = question;
+        chatForm.dispatchEvent(new Event("submit"));
+      }
+
+      // Handle form submit
+      chatForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const message = userInput.value.trim();
+        if (!message) return;
+
+        // Extract ticker
+        const ticker = extractTicker(message);
+        if (!ticker) {
+          addUserMessage(message);
+          addErrorMessage(
+            "Không tìm thấy mã chứng khoán trong câu hỏi. Vui lòng nhập mã chứng khoán (ví dụ: FPT, VCB, HPG)."
+          );
+          return;
+        }
+
+        // Add user message
+        addUserMessage(message);
+        userInput.value = "";
+        sendBtn.disabled = true;
+
+        // Add loading message
+        addBotMessageLoading();
+
+        // Update agent status
+        document.getElementById("orchestrator-status").innerHTML =
+          '<i class="bi bi-circle-fill"></i> Đang xử lý...';
+        document.getElementById("sentiment-status").innerHTML =
+          '<i class="bi bi-circle-fill"></i> Đang phân tích...';
+        document.getElementById("valuation-status").innerHTML =
+          '<i class="bi bi-circle-fill"></i> Đang phân tích...';
+
+        try {
+          // Call API
+          const response = await fetch(`${apiBase}/api/chat/analyze`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              message: message,
+              ticker: ticker,
+            }),
+          });
+
+          if (!response.ok) {
+            throw new Error(`Lỗi API: ${response.status}`);
+          }
+
+          const data = await response.json();
+
+          // Add bot message with agent results
+          addBotMessageWithAgents(data);
+
+          // Reset agent status
+          document.getElementById("orchestrator-status").innerHTML =
+            '<i class="bi bi-circle-fill"></i> Sẵn sàng';
+          document.getElementById("sentiment-status").innerHTML =
+            '<i class="bi bi-circle-fill"></i> Sẵn sàng';
+          document.getElementById("valuation-status").innerHTML =
+            '<i class="bi bi-circle-fill"></i> Sẵn sàng';
+        } catch (error) {
+          console.error("Error:", error);
+          addErrorMessage(
+            error.message || "Có lỗi xảy ra khi phân tích. Vui lòng thử lại."
+          );
+
+          // Reset agent status
+          document.getElementById("orchestrator-status").innerHTML =
+            '<i class="bi bi-circle-fill"></i> Lỗi';
+          document.getElementById("sentiment-status").innerHTML =
+            '<i class="bi bi-circle-fill"></i> Lỗi';
+          document.getElementById("valuation-status").innerHTML =
+            '<i class="bi bi-circle-fill"></i> Lỗi';
+        } finally {
+          sendBtn.disabled = false;
+          userInput.focus();
+        }
+      });
+
+      // Auto focus on input
+      userInput.focus();
+    </script>
+  </body>
+</html>

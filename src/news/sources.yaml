@@ -1,0 +1,72 @@
+rss:
+  # Tier 1: Báo chính thống (Official newspapers)
+  - name: VnExpress Kinh doanh
+    url: https://vnexpress.net/rss/kinh-doanh.rss
+    
+  - name: VnExpress Doanh nghiệp
+    url: https://vnexpress.net/rss/kinh-doanh-doanh-nghiep.rss
+    
+  - name: Tuổi Trẻ Kinh doanh
+    url: https://tuoitre.vn/rss/kinh-doanh.rss
+    
+  - name: Tuổi Trẻ Chứng khoán
+    url: https://tuoitre.vn/rss/kinh-doanh/chung-khoan.rss
+    
+  - name: Thanh Niên Chứng khoán
+    url: https://thanhnien.vn/rss/kinh-te/chung-khoan.rss
+    
+  - name: Thanh Niên Doanh nghiệp
+    url: https://thanhnien.vn/rss/kinh-te/doanh-nghiep.rss
+    
+  - name: VietnamPlus Kinh tế
+    url: https://www.vietnamplus.vn/rss/kinh-te.rss
+    
+  - name: Người Lao Động Kinh tế
+    url: https://nld.com.vn/rss/kinh-te.rss
+    
+  # Tier 2: Báo chuyên ngành tài chính (Financial media)
+  - name: Báo Đầu Tư
+    url: https://baodautu.vn/rss/kinh-te-tai-chinh.rss
+    
+  - name: CafeF Thị trường
+    url: https://cafef.vn/thi-truong-chung-khoan.rss
+    
+  - name: CafeF Doanh nghiệp
+    url: https://cafef.vn/doanh-nghiep.rss
+    
+  - name: CafeF Vĩ mô
+    url: https://cafef.vn/vi-mo.rss
+    
+  - name: VietStock Tin tức
+    url: https://vietstock.vn/rss/tintuc.rss
+    
+  - name: VietStock Doanh nghiệp
+    url: https://vietstock.vn/rss/doanhnghiep.rss
+    
+  - name: Chứng khoán Online
+    url: https://www.ssi.com.vn/rss
+    
+  - name: StockBiz
+    url: https://stockbiz.vn/rss.xml
+    
+  - name: Đầu tư Chứng khoán
+    url: https://www.ndh.vn/rss/
+    
+  # Tier 3: Tin tức kinh tế tổng hợp (General economic news)
+  - name: Dân Trí Kinh doanh
+    url: https://dantri.com.vn/kinh-doanh.rss
+    
+  - name: VTC News Kinh tế
+    url: https://vtc.vn/rss/kinh-te.rss
+    
+  - name: Zing News Kinh doanh
+    url: https://zingnews.vn/kinh-doanh.rss
+    
+  - name: Báo Mới Kinh tế
+    url: https://baomoi.com/kinh-te.rss
+    
+  - name: Việt Nam Net Kinh tế
+    url: https://vietnamnet.vn/rss/kinh-te.rss
+    
+# Optional: Add more specialized sources as needed
+# Total: 23 RSS feeds covering major Vietnamese financial news

@@ -1,0 +1,104 @@
+[
+  {
+    "id": "44677921397400a361c9f843fc856d02",
+    "published_at": "2025-11-21T09:05:06Z",
+    "published_ts": 1763715906,
+    "source": "VnExpress Kinh doanh",
+    "title": "Chứng khoán chốt tuần trong sắc đỏ",
+    "url": "https://vnexpress.net/chung-khoan-hom-nay-21-11-vn-index-chot-tuan-trong-sac-do-4972191.html",
+    "summary": [
+      "VN-Index đóng cửa giảm nhẹ, mất hơn 1 điểm, thị trường nghiêng về sắc đỏ với hơn 57% cổ phiếu giảm giá.",
+      "Ngành chứng khoán có hiệu suất thấp nhất, VIX giảm 5,1% với thanh khoản cao nhất thị trường.",
+      "Ngân hàng phân hóa nhưng đa số cổ phiếu giảm, trong khi bộ ba 'họ Vin' hỗ trợ thị trường tăng điểm.",
+      "Khối ngoại bán ròng mạnh VIX, mua ròng FPT và VPB.",
+      "VN-Index tăng gần 19,5 điểm trong tuần, thanh khoản vẫn thấp, dòng tiền tập trung vào cổ phiếu có câu chuyện riêng."
+    ],
+    "sentiment": {
+      "label": "neg",
+      "score": 0.7
+    },
+    "score_eff": -0.6816719018220199,
+    "tickers": [
+      "FPT",
+      "VIX",
+      "VCB",
+      "TCB",
+      "BID",
+      "HDB",
+      "LPB",
+      "VHM",
+      "VIC",
+      "VPL",
+      "STB",
+      "VJC",
+      "MBB",
+      "MWG",
+      "VPB",
+      "SSI",
+      "VCI",
+      "SHS",
+      "VND",
+      "MBS",
+      "EVF",
+      "FTS",
+      "EIB",
+      "VIB"
+    ],
+    "category": "macro"
+  },
+  {
+    "id": "1c0a6e97c12115399c257abe8dd70ce9",
+    "published_at": "2025-11-10T08:56:40Z",
+    "published_ts": 1762765000,
+    "source": "VnExpress Kinh doanh",
+    "title": "Thế Giới Di Động chốt ngày mua 10 triệu cổ phiếu quỹ",
+    "url": "https://vnexpress.net/the-gioi-di-dong-chot-ngay-mua-10-trieu-co-phieu-quy-4962221.html",
+    "summary": "Ủy ban Chứng khoán Nhà nước (SSC) vừa thông báo chấp thuận việc mua lại cổ phiếu quỹ của Công ty cổ phần Đầu tư Thế Giới Di Động (MWG). Số lượng đăng ký là 10 triệu cổ phiếu, tương đương gần 0,7% tổng số lượng đang lưu hành. Công ty sẽ thực hiện giao dịch thông qua phương thức khớp lệnh, mỗi ngày mu",
+    "sentiment": {
+      "label": "neu",
+      "score": 0.5
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "MWG"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "dc9f5dc30b21414a075cfbfb21a4a874",
+    "published_at": "2025-11-09T23:38:00Z",
+    "published_ts": 1762731480,
+    "source": "Tuoi Tre Kinh doanh",
+    "title": "Từ Hòa Phát, Thế Giới Di Động đến PV Gas, vì sao đầy tiền mặt vẫn vay nợ ngân hàng?",
+    "url": "https://tuoitre.vn/tu-hoa-phat-the-gioi-di-dong-den-pv-gas-vi-sao-day-tien-mat-van-vay-no-ngan-hang-20251109101107168.htm",
+    "summary": "0 Kinh doanh 09/11/2025 23:38 GMT+7 Từ Hòa Phát, Thế Giới Di Động đến PV Gas, vì sao đầy tiền mặt vẫn vay nợ ngân hàng? Nhật Quang Từ Hòa Phát, Thế Giới Di Động đến PV Gas - loạt đại gia sàn chứng khoán dù dư tiền mặt vẫn tiếp tục vay hàng chục nghìn tỉ đồng. Nghe tưởng có vẻ nghịch lý, song đây lại",
+    "sentiment": {
+      "label": "neu",
+      "score": 0.5
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "HPG",
+      "MWG"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "af06a09f5edd52876ac70fd7f2bd2063",
+    "published_at": "2025-10-19T03:33:00Z",
+    "published_ts": 1760844780,
+    "source": "Thanh Nien Chung khoan",
+    "title": "Thế Giới Di Động, Chứng khoán Quốc gia chi tiền tỉ gom cổ phiếu",
+    "url": "https://thanhnien.vn/the-gioi-di-dong-chung-khoan-quoc-gia-chi-tien-ti-gom-co-phieu-185251019082027255.htm",
+    "summary": "Một số doanh nghiệp và lãnh đạo công ty như Thế giới Di động, Công ty Chứng khoán Quốc gia chi tiền tỉ mua vào cổ phiếu.",
+    "sentiment": {
+      "label": "neu",
+      "score": 0.5
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "MWG"
+    ],
+    "category": "company"
+  }
+]

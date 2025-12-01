@@ -1,0 +1,46 @@
+FROM python:3.12-slim
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies (clean lists first to avoid corrupt cache)
+RUN rm -rf /var/lib/apt/lists/* \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends \
+    gcc \
+    g++ \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements
+COPY requirements.txt .
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy source code
+COPY src/ ./src/
+
+# Copy scripts (including init_fetch_prices.py)
+COPY scripts/ ./scripts/
+
+# Copy entrypoint script
+COPY docker/entrypoint.price-fetcher.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+# Create logs directory
+RUN mkdir -p logs
+
+# Set environment variables
+ENV PYTHONPATH=/app
+ENV PYTHONUNBUFFERED=1
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD python -c "import requests; requests.get('http://localhost:8003/health')" || exit 1
+
+# Use entrypoint script
+ENTRYPOINT ["/entrypoint.sh"]
+
+# Run price fetcher
+CMD ["python", "src/services/price_fetcher.py"]

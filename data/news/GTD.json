@@ -1,0 +1,26 @@
+[
+  {
+    "id": "34eb7285bb80d3a637a2ba6fb4db3589",
+    "published_at": "2025-11-20T13:49:19Z",
+    "published_ts": 1763646559,
+    "source": "VnExpress Kinh doanh",
+    "title": "Hà Nội sẽ thoái vốn khỏi Giầy Thượng Đình",
+    "url": "https://vnexpress.net/ha-noi-se-thoai-von-khoi-giay-thuong-dinh-4969764.html",
+    "summary": [
+      "UBND Hà Nội sẽ thoái vốn toàn bộ 68,67% cổ phần tại Giầy Thượng Đình qua đấu giá.",
+      "Giầy Thượng Đình gặp khó khăn tài chính, lỗ sau thuế gần 13 tỷ đồng năm 2024.",
+      "Công ty tìm kiếm đối tác, mở rộng sản xuất và xuất khẩu để cải thiện tình hình.",
+      "Cổ phiếu GTD tăng giá mạnh gần đây nhưng vẫn thấp hơn đỉnh cuối tháng 9.",
+      "Kiểm toán nghi ngờ khả năng hoạt động liên tục của công ty do nợ ngắn hạn vượt tài sản."
+    ],
+    "sentiment": {
+      "label": "neg",
+      "score": 0.75
+    },
+    "score_eff": -0.6745622236835378,
+    "tickers": [
+      "GTD"
+    ],
+    "category": "company"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "0ba989478e37d6b778526bfdc657de37",
+    "source": "CafeF Thị trường",
+    "title": "Tập đoàn Công nghệ CMC huy động thành công 1.250 tỷ đồng trái phiếu",
+    "summary": "CMC huy động 1.250 tỷ đồng trái phiếu",
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "tickers": [
+      "CMG"
+    ],
+    "category": "company",
+    "published_at": "2025-11-06T07:05:00Z",
+    "published_ts": 1762412700,
+    "score_eff": 0.163579204195917,
+    "url": "https://cafef.vn/tap-doan-cong-nghe-cmc-huy-dong-thanh-cong-1250-ty-dong-trai-phieu-18825110613523459.chn"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "cfb293f46eeb569dd0331a6a0f752c4f",
+    "published_at": "2025-11-19T21:56:13Z",
+    "published_ts": 1763589373,
+    "source": "Tuoi Tre Kinh doanh",
+    "title": "Diễn đàn kinh tế mùa thu TP.HCM quy tụ đông đảo tổ chức quốc tế, tập đoàn đa quốc gia",
+    "url": "https://tuoitre.vn/dien-dan-kinh-te-mua-thu-tp-hcm-quy-tu-dong-dao-to-chuc-quoc-te-tap-doan-da-quoc-gia-2025111921060048.htm",
+    "summary": "Diễn đàn kinh tế mùa thu TP.HCM 2025 thu hút hơn 1.500 đại biểu quốc tế và doanh nghiệp đa quốc gia. Sự kiện do Chính phủ và TP.HCM chỉ đạo, phối hợp với Diễn đàn Kinh tế thế giới (WEF). Diễn đàn tập trung thúc đẩy hợp tác trong năng lượng, logistics, trí tuệ nhân tạo và tài chính, dự kiến ký 10 thỏa thuận hợp tác. Đây là cơ hội quảng bá năng lực kinh tế và công nghệ của TP.HCM ra thế giới.",
+    "sentiment": {
+      "label": "pos",
+      "score": 0.9
+    },
+    "score_eff": 0.7581203091757155,
+    "tickers": [
+      "FOX"
+    ],
+    "category": "company"
+  }
+]

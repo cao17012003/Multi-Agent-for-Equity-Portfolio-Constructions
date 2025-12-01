@@ -1,0 +1,380 @@
+services:
+  # Database Services
+  postgres:
+    image: postgres:15-alpine
+    container_name: autogen_postgres
+    environment:
+      POSTGRES_DB: autogen_db
+      POSTGRES_USER: autogen_user
+      POSTGRES_PASSWORD: autogen_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5433:5432"
+    networks:
+      - autogen_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U autogen_user -d autogen_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: autogen_redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    # No host port published to avoid conflicts; accessible within Docker network
+    networks:
+      - autogen_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: autogen_chromadb
+    environment:
+      CHROMA_SERVER_HOST: 0.0.0.0
+      CHROMA_SERVER_HTTP_PORT: 8000
+      PERSIST_DIRECTORY: /chroma/chroma
+    volumes:
+      - chromadb_data:/chroma
+    ports:
+      - "18001:8000" # avoid host port 8001 conflict
+    networks:
+      - autogen_network
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.13.4
+    platform: linux/amd64
+    container_name: autogen_qdrant
+    volumes:
+      - qdrant_data:/qdrant/storage
+    ports:
+      - "6333:6333" # REST API
+      - "6334:6334" # gRPC API
+    networks:
+      - autogen_network
+    restart: unless-stopped
+
+  # Core Services
+  news-collector:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.news-collector
+    container_name: autogen_news_collector
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql://autogen_user:autogen_pass@postgres:5432/autogen_db
+      - REDIS_URL=redis://redis:6379/0
+      - CHROMADB_URL=http://chromadb:8000
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4.1-mini}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - COLLECTOR_SKIP_LLM=${COLLECTOR_SKIP_LLM:-0}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./src:/app/src
+    ports:
+      - "8004:8002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - autogen_network
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: "0.5"
+
+  price-fetcher:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.price-fetcher
+    container_name: autogen_price_fetcher
+    environment:
+      - DATABASE_URL=postgresql://autogen_user:autogen_pass@postgres:5432/autogen_db
+      - REDIS_URL=redis://redis:6379/0
+      - ALPHA_VANTAGE_API_KEY=${ALPHA_VANTAGE_API_KEY}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    ports:
+      - "8005:8003"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - autogen_network
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "0.3"
+
+  agent-orchestrator:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.agent-orchestrator
+    container_name: autogen_agent_orchestrator
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql://autogen_user:autogen_pass@postgres:5432/autogen_db
+      - REDIS_URL=redis://redis:6379/0
+      - CHROMADB_URL=http://chromadb:8000
+      - QDRANT_URL=http://qdrant:6333
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - EMBEDDING_PROVIDER=gemini
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GROQ_API_KEY=${GROQ_API_KEY}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./src:/app/src
+    ports:
+      - "8003:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      chromadb:
+        condition: service_started
+    networks:
+      - autogen_network
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: "1.0"
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api-gateway
+    container_name: autogen_api_gateway
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql://autogen_user:autogen_pass@postgres:5432/autogen_db
+      - REDIS_URL=redis://redis:6379/0
+      - AGENT_ORCHESTRATOR_URL=http://agent-orchestrator:8001
+      - NEWS_COLLECTOR_URL=http://news-collector:8002
+      - PRICE_FETCHER_URL=http://price-fetcher:8003
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-pro}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+    ports:
+      - "8002:8000"
+    depends_on:
+      - agent-orchestrator
+      - news-collector
+      - price-fetcher
+    networks:
+      - autogen_network
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "0.3"
+
+  # Monitoring & Management
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: autogen_prometheus
+    volumes:
+      - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    ports:
+      - "9094:9090"
+    networks:
+      - autogen_network
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--web.console.libraries=/etc/prometheus/console_libraries"
+      - "--web.console.templates=/etc/prometheus/consoles"
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    platform: linux/amd64
+    container_name: autogen_grafana
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin123
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_SECURITY_DISABLE_GRAVATAR=true
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./docker/grafana/dashboards:/etc/grafana/provisioning/dashboards
+      - ./docker/grafana/datasources:/etc/grafana/provisioning/datasources
+    ports:
+      - "3000:3000"
+    networks:
+      - autogen_network
+    depends_on:
+      - prometheus
+
+  # Enhanced Services
+  dashboard:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dashboard
+    container_name: autogen_dashboard
+    ports:
+      - "8006:8006"
+    depends_on:
+      - api-gateway
+    networks:
+      - autogen_network
+    restart: unless-stopped
+
+  mobile-api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.mobile-api
+    container_name: autogen_mobile_api
+    ports:
+      - "8007:8007"
+    depends_on:
+      - api-gateway
+    networks:
+      - autogen_network
+    restart: unless-stopped
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.auth-service
+    container_name: autogen_auth_service
+    ports:
+      - "8008:8008"
+    depends_on:
+      - postgres
+    networks:
+      - autogen_network
+    restart: unless-stopped
+
+  trading-bot:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.trading-bot
+    container_name: autogen_trading_bot
+    env_file:
+      - .env
+    ports:
+      - "8009:8009"
+    depends_on:
+      - postgres
+      - redis
+      - agent-orchestrator
+    networks:
+      - autogen_network
+    restart: unless-stopped
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.notification-service
+    container_name: autogen_notification_service
+    ports:
+      - "8010:8010"
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - autogen_network
+    restart: unless-stopped
+
+  # Scheduler (Cron-based for news/price fetching)
+  scheduler:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.scheduler
+    container_name: autogen_scheduler
+    environment:
+      - DATABASE_URL=postgresql://autogen_user:autogen_pass@postgres:5432/autogen_db
+      - REDIS_URL=redis://redis:6379/0
+      - NEWS_COLLECTOR_URL=http://news-collector:8002
+      - PRICE_FETCHER_URL=http://price-fetcher:8003
+      - AGENT_ORCHESTRATOR_URL=http://agent-orchestrator:8001
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      news-collector:
+        condition: service_started
+      price-fetcher:
+        condition: service_started
+      agent-orchestrator:
+        condition: service_started
+    networks:
+      - autogen_network
+    restart: unless-stopped
+
+  # Periodic Analysis Scheduler (Runs agent analysis every 3 hours)
+  periodic-analysis-scheduler:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.periodic-analysis-scheduler
+    container_name: autogen_periodic_analysis_scheduler
+    environment:
+      - DATABASE_URL=postgresql://autogen_user:autogen_pass@postgres:5432/autogen_db
+      - AGENT_ORCHESTRATOR_URL=http://agent-orchestrator:8001
+      - ANALYSIS_INTERVAL_HOURS=3
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=autogen_db
+      - DB_USER=autogen_user
+      - DB_PASSWORD=autogen_pass
+    ports:
+      - "8011:8011"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      agent-orchestrator:
+        condition: service_started
+    networks:
+      - autogen_network
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "0.5"
+
+volumes:
+  postgres_data:
+  redis_data:
+  chromadb_data:
+  qdrant_data:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  autogen_network:
+    driver: bridge

@@ -1,0 +1,163 @@
+2025-12-01 00:17:51 | INFO     | ================================================================================
+2025-12-01 00:17:51 | INFO     | 🎯 MULTI-ROUND DEBATE SESSION
+2025-12-01 00:17:51 | INFO     |    Ticker: CMG
+2025-12-01 00:17:51 | INFO     |    Session ID: 20251201_001751
+2025-12-01 00:17:51 | INFO     |    Started: 2025-12-01T00:17:51.182497
+2025-12-01 00:17:51 | INFO     |    Log file: /app/logs/debate_20251201_001751_CMG.log
+2025-12-01 00:17:51 | INFO     | ================================================================================
+2025-12-01 00:17:51 | INFO     | Max rounds: 3
+2025-12-01 00:17:51 | INFO     | 
+2025-12-01 00:17:51 | INFO     | ================================================================================
+2025-12-01 00:17:51 | INFO     | 📍 ROUND 1/3
+2025-12-01 00:17:51 | INFO     | ================================================================================
+2025-12-01 00:18:46 | INFO     | 
+💬 [USER] - response
+2025-12-01 00:18:46 | DEBUG    |    Content: 🎯 ROUND 1 - INITIAL ANALYSIS cho mã CMG
+
+Mỗi agent hãy:
+1. Gọi tools để lấy dữ liệu thực tế
+2. Phân tích độc lập
+3. Đưa ra recommendation JSON: {"action": "BUY|HOLD|SELL", "confidence": 0.0-1.0, "target_weight": 0.0-1.0, "reasoning": "...", "risk_level": "LOW|MEDIUM|HIGH"}
+
+THỨ TỰ: sentiment_agent → valuation_agent → fundamental_agent → debate_orchestrator (tổng hợp tạm)
+
+2025-12-01 00:18:46 | INFO     | 
+💬 [SENTIMENT_AGENT] - response
+2025-12-01 00:18:46 | DEBUG    |    Content: [FunctionCall(id='call_WKO2nZ3EMgvuezMPM9YR9JqQ', arguments='{"ticker":"CMG"}', name='get_sentiment_data')]
+2025-12-01 00:18:46 | INFO     | 
+💬 [SENTIMENT_AGENT] - response
+2025-12-01 00:18:46 | DEBUG    |    Content: [FunctionExecutionResult(content="{'ticker': 'CMG', 'news_count': 1, 'avg_sentiment': 0.8, 'weighted_sentiment': 0.3421457884021397, 'confidence': 0.097, 'recent_trend': 'stable', 'key_events': ['Tập đoàn Công nghệ CMC huy động thành công 1.250 tỷ đồng trái phiếu'], 'reliability': 0.2}", name='get_sentiment_data', call_id='call_WKO2nZ3EMgvuezMPM9YR9JqQ', is_error=False)]
+2025-12-01 00:18:46 | INFO     | 
+💬 [SENTIMENT_AGENT] - response
+2025-12-01 00:18:46 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.07,
+  "target_weight": 0.05,
+  "reasoning": "Weighted sentiment 0.34 suggests BUY bias. However, source reliability is very low (0.2), drastically reducing confidence (-15-20%). Only one news item related to bond issuance with moderate impact. Recent trend stable without momentum. Thus, despite positive sentiment, low data reliability advises HOLD with low confidence.",
+  "risk_level": "HIGH",
+  "key_factors": [
+    "Weighted sentiment positive (0.34) sugg...
+2025-12-01 00:18:46 | INFO     | 
+💬 [VALUATION_AGENT] - response
+2025-12-01 00:18:46 | DEBUG    |    Content: [FunctionCall(id='call_4Qyr0UIlyXtwFearLftM9gwo', arguments='{"ticker":"CMG"}', name='get_price_stats')]
+2025-12-01 00:18:46 | INFO     | 
+💬 [VALUATION_AGENT] - response
+2025-12-01 00:18:46 | DEBUG    |    Content: [FunctionExecutionResult(content="{'ticker': 'CMG', 'current_price': 37.4, 'ann_return': -0.18405274501978916, 'ann_vol': 0.3659971744834765, 'sharpe': -0.5575254653475512, 'max_drawdown': -0.45068545316070013, 'avg_volume': 1255119.5476190476, 'last_updated': '2025-12-01T00:17:56.192074', 'reliability': 1.0}", name='get_price_stats', call_id='call_4Qyr0UIlyXtwFearLftM9gwo', is_error=False)]
+2025-12-01 00:18:46 | INFO     | 
+💬 [VALUATION_AGENT] - response
+2025-12-01 00:18:46 | DEBUG    |    Content: {
+  "action": "SELL",
+  "confidence": 0.90,
+  "target_weight": 0.00,
+  "reasoning": "Sharpe ratio is -0.56 indicating poor risk-adjusted returns. Max drawdown is very high at -45.07%, signifying strong downside risk. Annual return is negative at -18.41% with high volatility (36.60%). No positive signals in advanced risk metrics. Market trend unclear but tough risk profile supports strong SELL stance.",
+  "risk_level": "HIGH",
+  "key_metrics": {
+    "sortino": "N/A",
+    "market_trend": "SIDEWAYS...
+2025-12-01 00:18:46 | INFO     | 
+💬 [FUNDAMENTAL_AGENT] - response
+2025-12-01 00:18:46 | DEBUG    |    Content: [FunctionCall(id='call_aCTz0Si72XReOrFGxEbp1uJr', arguments='{"ticker":"CMG","question":"phân tích toàn diện các chỉ tiêu tài chính giai đoạn 2022-2025 bao gồm doanh thu, lợi nhuận, ROE, ROA, Debt/Equity, dòng tiền hoạt động, OCF/Net Income ratio, biên lợi nhuận và tăng trưởng YoY"}', name='analyze_fundamental')]
+2025-12-01 00:18:46 | INFO     | 
+💬 [FUNDAMENTAL_AGENT] - response
+2025-12-01 00:18:46 | DEBUG    |    Content: [FunctionExecutionResult(content='{\'ticker\': \'CMG\', \'question\': \'phân tích toàn diện các chỉ tiêu tài chính giai đoạn 2022-2025 bao gồm doanh thu, lợi nhuận, ROE, ROA, Debt/Equity, dòng tiền hoạt động, OCF/Net Income ratio, biên lợi nhuận và tăng trưởng YoY\', \'years_analyzed\': [2022, 2023, 2024, 2025], \'timestamp\': \'2025-12-01T00:18:01.426456Z\', \'vnstock_data\': {\'ticker\': \'CMG\', \'updated_at\': \'2025-12-01T00:18:03.332825Z\', \'reports\': [{\'ticker\': \'CMG\', \'statement\': \'balance_sheet\', \'period\': \'annual\', \'source\': \'vnstock::VCI\', \'fetched_at\': \'2025-12-01T00:18:02.381535Z\', \'path\': \'raw_reports/CMG/CMG_balance_sheet_vci_year.parquet\', \'rows\': 12, \'extra\': {\'columns\': [\'CP\', \'Năm\', \'TÀI SẢN NGẮN HẠN (đồng)\', \'Tiền và tương đương tiền (đồng)\', \'Giá trị thuần đầu tư ngắn hạn (đồng)\', \'Các khoản phải thu ngắn hạn (đồng)\', \'Hàng tồn kho ròng\', \'Tài sản lưu động khác\', \'TÀI SẢN DÀI HẠN (đồng)\', \'Phải thu về cho vay dài hạn (đồng)\', \'Tài sản cố định (đồng)\', \'Giá trị ròng tài sản đầu tư\', \'Đầu tư dài hạn (đồng)\', \'Lợi thế thương mại\', \'Tài sản dài hạn khác\', \'TỔNG CỘNG TÀI SẢN (đồng)\', \'NỢ PHẢI TRẢ (đồng)\', \'Nợ ngắn hạn (đồng)\', \'Nợ dài hạn (đồng)\', \'VỐN CHỦ SỞ HỮU (đồng)\', \'Vốn và các quỹ (đồng)\', \'Các quỹ khác\', \'Lãi chưa phân phối (đồng)\', \'Vốn Ngân sách nhà nước và quỹ khác\', \'LỢI ÍCH CỦA CỔ ĐÔNG THIỂU SỐ\', \'TỔNG CỘNG NGUỒN VỐN (đồng)\', \'Trả trước cho người bán ngắn hạn (đồng)\', \'Phải thu về cho vay ngắn hạn (đồng)\', \'Hàng tồn kho, ròng (đồng)\', \'Tài sản lưu động khác (đồng)\', \'Quỹ đầu tư và phát triển (đồng)\', \'Cổ phiếu phổ thông (đồng)\', \'Vốn góp của chủ sở hữu (đồng)\', \'Trái phiếu chuyển đổi (đồng)\', \'Vay và nợ thuê tài chính dài hạn (đồng)\', \'Người mua trả tiền trước ngắn hạn (đồng)\', \'Vay và nợ thuê tài chính ngắn hạn (đồng)\', \'Lợi thế thương mại (đồng)\', \'Trả trước dài hạn (đồng)\', \'Tài sản dài hạn khác (đồng)\', \'Phải thu dài hạn khác (đồng)\', \'Phải thu dài hạn (đồng)\']}}, {\'ticker\': \'CMG\', \'statement\': \'income_statement\', \'period\': \'annual\', \'source\': \'vnstock::VCI\', \'fetched_at\': \'2025-12-01T00:18:02.644286Z\', \'path\': \'raw_reports/CMG/CMG_income_statement_vci_year.parquet\', \'rows\': 12, \'extra\': {\'columns\': [\'CP\', \'Năm\', \'Tăng trưởng doanh thu (%)\', \'Doanh thu (đồng)\', \'Lợi nhuận sau thuế của Cổ đông công ty mẹ (đồng)\', \'Tăng trưởng lợi nhuận (%)\', \'Thu nhập tài chính\', \'Chi phí tiền lãi vay\', \'Doanh thu bán hàng và cung cấp dịch vụ\', \'Các khoản giảm trừ doanh thu\', \'Doanh thu thuần\', \'Giá vốn hàng bán\', \'Lãi gộp\', \'Chi phí tài chính\', \'Lãi/lỗ từ công ty liên doanh\', \'Chi phí bán hàng\', \'Chi phí quản lý DN\', \'Lãi/Lỗ từ hoạt động kinh doanh\', \'Thu nhập khác\', \'Lãi lỗ trong công ty liên doanh, liên kết\', \'Thu nhập/Chi phí khác\', \'Lợi nhuận khác\', \'LN trước thuế\', \'Chi phí thuế TNDN hiện hành\', \'Chi phí thuế TNDN hoãn lại\', \'Lợi nhuận thuần\', \'Cổ đông thiểu số\', \'Cổ đông của Công ty mẹ\']}}, {\'ticker\': \'CMG\', \'statement\': \'cash_flow\', \'period\': \'annual\', \'source\': \'vnstock::VCI\', \'fetched_at\': \'2025-12-01T00:18:03.086940Z\', \'path\': \'raw_reports/CMG/CMG_cash_flow_vci_year.parquet\', \'rows\': 12, \'extra\': {\'columns\': [\'CP\', \'Năm\', \'Lãi/Lỗ ròng trước thuế\', \'Khấu hao TSCĐ\', \'Dự phòng RR tín dụng\', \'Lãi/Lỗ chênh lệch tỷ giá chưa thực hiện\', \'Lãi/Lỗ từ thanh lý tài sản cố định\', \'Lãi/Lỗ từ hoạt động đầu tư\', \'Thu nhập lãi\', \'Thu lãi và cổ tức\', \'Lưu chuyển tiền thuần từ HĐKD trước thay đổi VLĐ\', \'Tăng/Giảm các khoản phải thu\', \'Tăng/Giảm hàng tồn kho\', \'Tăng/Giảm các khoản phải trả\', \'Tăng/Giảm chi phí trả trước\', \'Chi phí lãi vay đã trả\', \'Tiền thu nhập doanh nghiệp đã trả\', \'Tiền thu khác từ các hoạt động kinh doanh\', \'Tiền chi khác từ các hoạt động kinh doanh\', \'Lưu chuyển tiền tệ ròng từ các hoạt động SXKD\', \'Mua sắm TSCĐ\', \'Tiền thu được từ thanh lý tài sản cố định\', \'Tiền chi cho vay, mua công cụ nợ của đơn vị khác (đồng)\', \'Tiền thu hồi cho vay, bán lại các công cụ nợ của đơn vị khác (đồng)\', \'Đầu tư vào các doanh nghiệp khác\', \'Tiền thu từ việc bán các khoản đầu tư vào doanh nghiệp khác\', \'Tiền thu cổ tức và lợi nhuận được chia\', \'Lưu chuyển từ hoạt động đầu tư\', \'Tăng vốn cổ phần từ góp vốn và/hoặc phát hành cổ phiếu\', \'Chi trả cho việc mua lại, trả cổ phiếu\', \'Tiền thu được các khoản đi vay\', \'Tiền trả các khoản đi vay\', \'Tiền thanh toán vốn gốc đi thuê tài chính\', \'Cổ tức đã trả\', \'Cố tức đã nhận\', \'Lưu chuyển tiền từ hoạt động tài chính\', \'Lưu chuyển tiền thuần trong kỳ\', \'Tiền và tương đương tiền\', \'Ảnh hưởng của chênh lệch tỷ giá\', \'Tiền và tương đương tiền cuối kỳ\']}}, {\'ticker\': \'CMG\', \'statement\': \'ratio\', \'period\': \'annual\', \'source\': \'vnstock::VCI\', \'fetched_at\': \'2025-12-01T00:18:03.332714Z\', \'path\': \'raw_reports/CMG/CMG_ratio_vci_year.parquet\', \'rows\': 12, \'extra\': {\'columns\': ["(\'Meta\', \'ticker\')", "(\'Meta\', \'yearReport\')", "(\'Meta\', \'lengthReport\')", "(\'Chỉ tiêu cơ cấu nguồn vốn\', \'(ST+LT borrowings)/Equity\')", "(\'Chỉ tiêu cơ cấu nguồn vốn\', \'Debt/Equity\')", "(\'Chỉ tiêu cơ cấu nguồn vốn\', \'Fixed Asset-To-Equity\')", \'(\\\'Chỉ tiêu cơ cấu nguồn vốn\\\', "Owners\\\' Equity/Charter Capital")\', "(\'Chỉ tiêu hiệu quả hoạt động\', \'Asset Turnover\')", "(\'Chỉ tiêu hiệu quả hoạt động\', \'Fixed Asset Turnover\')", "(\'Chỉ tiêu hiệu quả hoạt động\', \'Days Sales Outstanding\')", "(\'Chỉ tiêu hiệu quả hoạt động\', \'Days Inventory Outstanding\')", "(\'Chỉ tiêu hiệu quả hoạt động\', \'Days Payable Outstanding\')", "(\'Chỉ tiêu hiệu quả hoạt động\', \'Cash Cycle\')", "(\'Chỉ tiêu hiệu quả hoạt động\', \'Inventory Turnover\')", "(\'Chỉ tiêu khả năng sinh lợi\', \'EBIT Margin (%)\')", "(\'Chỉ tiêu khả năng sinh lợi\', \'Gross Profit Margin (%)\')", "(\'Chỉ tiêu khả năng sinh lợi\', \'Net Profit Margin (%)\')", "(\'Chỉ tiêu khả năng sinh lợi\', \'ROE (%)\')", "(\'Chỉ tiêu khả năng sinh lợi\', \'ROIC (%)\')", "(\'Chỉ tiêu khả năng sinh lợi\', \'ROA (%)\')", "(\'Chỉ tiêu khả năng sinh lợi\', \'EBITDA (Bn. VND)\')", "(\'Chỉ tiêu khả năng sinh lợi\', \'EBIT (Bn. VND)\')", "(\'Chỉ tiêu khả năng sinh lợi\', \'Dividend yield (%)\')", "(\'Chỉ tiêu thanh khoản\', \'Current Ratio\')", "(\'Chỉ tiêu thanh khoản\', \'Cash Ratio\')", "(\'Chỉ tiêu thanh khoản\', \'Quick Ratio\')", "(\'Chỉ tiêu thanh khoản\', \'Interest Coverage\')", "(\'Chỉ tiêu thanh khoản\', \'Financial Leverage\')", "(\'Chỉ tiêu định giá\', \'Market Capital (Bn. VND)\')", "(\'Chỉ tiêu định giá\', \'Outstanding Share (Mil. Shares)\')", "(\'Chỉ tiêu định giá\', \'P/E\')", "(\'Chỉ tiêu định giá\', \'P/B\')", "(\'Chỉ tiêu định giá\', \'P/S\')", "(\'Chỉ tiêu định giá\', \'P/Cash Flow\')", "(\'Chỉ tiêu định giá\', \'EPS (VND)\')", "(\'Chỉ tiêu định giá\', \'BVPS (VND)\')", "(\'Chỉ tiêu định giá\', \'EV/EBITDA\')"]}}]}, \'financial_metrics\': {\'ticker\': \'CMG\', \'period\': \'annual\', \'years_covered\': [2022, 2023, 2024, 2025], \'latest_metrics\': {\'profitability\': {\'roe\': None, \'roa\': None, \'gross_margin\': None, \'operating_margin\': None, \'net_margin\': None}, \'valuation\': {\'pe_ratio\': None, \'pb_ratio\': None}, \'leverage\': {\'debt_equity\': None, \'interest_coverage\': None}, \'liquidity\': {\'current_ratio\': None, \'quick_ratio\': None}, \'cash_flow\': {\'ocf_net_income_ratio\': None, \'fcf\': None}}, \'growth\': {\'revenue_yoy\': None, \'revenue_qoq\': None, \'profit_yoy\': None, \'profit_qoq\': None, \'ocf_yoy\': None, \'revenue_trend\': \'Up\', \'profit_trend\': None}, \'multi_year_data\': {\'revenue\': {2022: 7608525903508.0, 2023: 7511889409464.0, 2024: 7936684217718.0}, \'profit\': {}, \'roe\': {}, \'roa\': {}, \'debt_equity\': {}, \'fcf\': {}, \'gross_margin\': {}}, \'multi_year_growth\': {\'revenue_growth\': {}, \'profit_growth\': {}}, \'scores\': {\'overall_growth_score\': None, \'financial_health_score\': None}, \'data_quality\': {\'completeness\': 0.0, \'missing_fields\': [\'roe\', \'roa\', \'debt_equity\', \'current_ratio\', \'revenue_yoy\', \'profit_yoy\', \'pe_ratio\', \'pb_ratio\', \'gross_margin\', \'net_margin\', \'ocf_net_income_ratio\', \'fcf\'], \'warnings\': [\'CRITICAL: Thiếu 6/6 chỉ số quan trọng. Khuyến nghị: HOLD hoặc giảm confidence xuống <0.5\', \'WARNING: Thiếu 6/6 chỉ số cần thiết. Khuyến nghị: Giảm confidence 10-20%\', \'Thiếu OCF/Net Income ratio - không thể đánh giá chất lượng lợi nhuận\', \'Thiếu FCF - không thể đánh giá khả năng tạo tiền tự do\', \'Thiếu dữ liệu growth - không thể đánh giá xu hướng tăng trưởng\']}}, \'rag_data\': {\'ticker\': \'CMG\', \'years_queried\': [2022, 2023, 2024, 2025], \'year_stats\': {2022: 0, 2023: 0, 2024: 0, 2025: 0}, \'contexts\': [], \'metric_chunks\': [], \'narrative_chunks\': [], \'total_found\': 0}, \'unified_financials\': {2022: {\'financials\': {\'revenue\': 7608525903508.0}, \'ratios\': {}, \'leverage\': {}, \'growth\': {}, \'sources\': [\'api:revenue\']}, 2023: {\'financials\': {\'revenue\': 7511889409464.0}, \'ratios\': {}, \'leverage\': {}, \'growth\': {}, \'sources\': [\'api:revenue\']}, 2024: {\'financials\': {\'revenue\': 7936684217718.0}, \'ratios\': {}, \'leverage\': {}, \'growth\': {}, \'sources\': [\'api:revenue\']}, 2025: {\'financials\': {}, \'ratios\': {}, \'leverage\': {}, \'growth\': {}, \'sources\': []}}, \'unified_financials_list\': [{\'year\': 2022, \'financials\': {\'revenue\': 7608525903508.0}, \'ratios\': {}, \'leverage\': {}, \'growth\': {}, \'sources\': [\'api:revenue\']}, {\'year\': 2023, \'financials\': {\'revenue\': 7511889409464.0}, \'ratios\': {}, \'leverage\': {}, \'growth\': {}, \'sources\': [\'api:revenue\']}, {\'year\': 2024, \'financials\': {\'revenue\': 7936684217718.0}, \'ratios\': {}, \'leverage\': {}, \'growth\': {}, \'sources\': [\'api:revenue\']}, {\'year\': 2025, \'financials\': {}, \'ratios\': {}, \'leverage\': {}, \'growth\': {}, \'sources\': []}], \'data_source\': \'VNSTOCK_PRIMARY\', \'narrative_insights\': [], \'analysis_summary\': {\'data_source\': \'VNSTOCK_PRIMARY\', \'years_covered\': [2022, 2023, 2024, 2025], \'latest_roe\': None, \'latest_debt_equity\': None, \'revenue_trend\': \'Up\', \'profit_trend\': None, \'growth_score\': None, \'health_score\': None, \'rag_chunks_found\': 0, \'rag_year_stats\': {2022: 0, 2023: 0, 2024: 0, 2025: 0}}}', name='analyze_fundamental', call_id='call_aCTz0Si72XReOrFGxEbp1uJr', is_error=False)]
+2025-12-01 00:18:46 | INFO     | 
+💬 [FUNDAMENTAL_AGENT] - response
+2025-12-01 00:18:46 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.45,
+  "target_weight": 0.05,
+  "reasoning": "Phân tích tài chính giai đoạn 2022-2025 cho thấy CMG có revenue tăng trưởng không ổn định với 7.61 nghìn tỷ VND năm 2022, giảm nhẹ 7.51 nghìn tỷ năm 2023, và hồi phục lên 7.94 nghìn tỷ năm 2024. Tuy nhiên, dữ liệu quan trọng về lợi nhuận, ROE, ROA, tỷ lệ nợ trên vốn, các biên lợi nhuận và dòng tiền hoạt động đều thiếu hoàn toàn, ảnh hưởng lớn đến độ tin cậy phân tích. Chỉ số data completeness là 0%, cảnh báo thi...
+2025-12-01 00:18:46 | INFO     | 
+💬 [DEBATE_ORCHESTRATOR] - response
+2025-12-01 00:18:46 | DEBUG    |    Content: FINAL_CONSENSUS:
+{
+  "action": "HOLD",
+  "confidence": 0.42,
+  "target_weight": 0.04,
+  "reasoning": "Tổng hợp từ 3 agents: Sentiment HOLD (confidence thấp do độ tin cậy dữ liệu thấp), Valuation SELL (confidence cao do rủi ro tài chính và hiệu suất kém), Fundamental HOLD (confidence trung bình thấp do thiếu dữ liệu tài chính quan trọng). Do đó, ưu tiên quan điểm Thận trọng HOLD với confidence trung bình thấp và rủi ro cao do cảnh báo từ valuation và thiếu dữ liệu đầy đủ từ fundamental.",
+  "risk...
+2025-12-01 00:18:46 | INFO     | 
+💬 [SENTIMENT_AGENT] - response
+2025-12-01 00:18:46 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.42,
+  "target_weight": 0.04,
+  "reasoning": "Tổng hợp từ 3 agents: Sentiment HOLD (confidence thấp do độ tin cậy dữ liệu thấp), Valuation SELL (confidence cao do rủi ro tài chính và hiệu suất kém), Fundamental HOLD (confidence trung bình thấp do thiếu dữ liệu tài chính quan trọng). Do đó, ưu tiên quan điểm Thận trọng HOLD với confidence trung bình thấp và rủi ro cao do cảnh báo từ valuation và thiếu dữ liệu đầy đủ từ fundamental.",
+  "risk_level": "HIGH",
+...
+2025-12-01 00:18:46 | INFO     | 
+💬 [VALUATION_AGENT] - response
+2025-12-01 00:18:46 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.42,
+  "target_weight": 0.04,
+  "reasoning": "Sentiment positive but very low reliability reduces confidence; Valuation strongly negative with poor Sharpe ratio (-0.56) and very high max drawdown (-45.07%) indicating high financial risk; Fundamental data incomplete and revenue trend unstable. Comprehensive assessment supports a cautious HOLD with medium-low confidence and high risk.",
+  "risk_level": "HIGH",
+  "key_metrics": {
+    "sortino": "N/A",
+    "mar...
+2025-12-01 00:18:46 | INFO     | 
+💬 [FUNDAMENTAL_AGENT] - response
+2025-12-01 00:18:46 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.42,
+  "target_weight": 0.04,
+  "reasoning": "Tổng hợp từ 3 agents: Sentiment có phần tích cực nhưng độ tin cậy rất thấp (0.2), valuation phản ánh rủi ro tài chính cao với Sharpe âm -0.56 và max drawdown rất lớn -45.07%, dữ liệu fundamental thiếu hụt nghiêm trọng cùng xu hướng doanh thu không đồng đều. Do đó, khuyến nghị HOLD với confidence trung bình thấp và mức rủi ro HIGH do cảnh báo từ valuation và thiếu dữ liệu phân tích chi tiết.",
+  "risk_level": "HI...
+2025-12-01 00:18:46 | INFO     | 
+💬 [DEBATE_ORCHESTRATOR] - response
+2025-12-01 00:18:46 | DEBUG    |    Content: FINAL_CONSENSUS:
+{
+  "action": "HOLD",
+  "confidence": 0.42,
+  "target_weight": 0.04,
+  "reasoning": "Tổng hợp từ 3 agents: Sentiment HOLD với confidence thấp do độ tin cậy dữ liệu rất thấp, Valuation HOLD với confidence thấp do các chỉ số tài chính tiêu cực và rủi ro cao, Fundamental HOLD với confidence thấp do thiếu dữ liệu tài chính quan trọng và doanh thu không đồng đều. Consensus đánh giá thận trọng, khuyến nghị HOLD với confidence trung bình thấp và rủi ro cao, ưu tiên an toàn trước các bấ...
+2025-12-01 00:18:46 | INFO     | 
+💬 [SENTIMENT_AGENT] - response
+2025-12-01 00:18:46 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.42,
+  "target_weight": 0.04,
+  "reasoning": "Tổng hợp từ 3 agents: Sentiment HOLD với confidence thấp do độ tin cậy dữ liệu rất thấp, Valuation HOLD với confidence thấp do các chỉ số tài chính tiêu cực và rủi ro cao, Fundamental HOLD với confidence thấp do thiếu dữ liệu tài chính quan trọng và doanh thu không đồng đều. Consensus đánh giá thận trọng, khuyến nghị HOLD với confidence trung bình thấp và rủi ro cao, ưu tiên an toàn trước các bất ổn tài chính và...
+2025-12-01 00:18:46 | INFO     | 
+💬 [VALUATION_AGENT] - response
+2025-12-01 00:18:46 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.42,
+  "target_weight": 0.04,
+  "reasoning": "Sentiment shows slight positive bias but very low data reliability (0.2). Valuation metrics reveal poor risk-adjusted returns (Sharpe: -0.56) and significant downside risk (max drawdown -45.07%). Fundamental data is missing crucial financial indicators with unstable revenue trends. Overall, a cautious HOLD is recommended with medium-low confidence and high risk due to financial vulnerabilities and incomplete dat...
+2025-12-01 00:18:46 | INFO     | 
+💬 [FUNDAMENTAL_AGENT] - response
+2025-12-01 00:18:46 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.42,
+  "target_weight": 0.04,
+  "reasoning": "Tổng hợp từ sentiment agent và valuation agent: sentiment có xu hướng tích cực nhẹ nhưng độ tin cậy rất thấp (0.2). Valuation phản ánh hiệu suất điều chỉnh rủi ro kém với Sharpe ratio âm (-0.56) và max drawdown rất cao (-45.07%), thể hiện rủi ro tài chính lớn. Dữ liệu fundamental thiếu hụt các chỉ số quan trọng và xu hướng doanh thu không ổn định. Do đó, khuyến nghị HOLD với confidence trung bình thấp và mức rủi...
+2025-12-01 00:18:46 | INFO     | 
+   📝 Opinion từ sentiment_agent:
+2025-12-01 00:18:46 | INFO     |       Action: HOLD | Confidence: 0.42
+2025-12-01 00:18:46 | INFO     |       Reasoning: Tổng hợp từ 3 agents: Sentiment HOLD với confidence thấp do độ tin cậy dữ liệu rất thấp, Valuation HOLD với confidence thấp do các chỉ số tài chính tiêu cực và rủi ro cao, Fundamental HOLD với confide...
+2025-12-01 00:18:46 | INFO     | 
+   📝 Opinion từ valuation_agent:
+2025-12-01 00:18:46 | INFO     |       Action: HOLD | Confidence: 0.42
+2025-12-01 00:18:46 | INFO     |       Reasoning: Sentiment shows slight positive bias but very low data reliability (0.2). Valuation metrics reveal poor risk-adjusted returns (Sharpe: -0.56) and significant downside risk (max drawdown -45.07%). Fund...
+2025-12-01 00:18:46 | INFO     | 
+   📝 Opinion từ fundamental_agent:
+2025-12-01 00:18:46 | INFO     |       Action: HOLD | Confidence: 0.42
+2025-12-01 00:18:46 | INFO     |       Reasoning: Tổng hợp từ sentiment agent và valuation agent: sentiment có xu hướng tích cực nhẹ nhưng độ tin cậy rất thấp (0.2). Valuation phản ánh hiệu suất điều chỉnh rủi ro kém với Sharpe ratio âm (-0.56) và ma...
+2025-12-01 00:18:46 | INFO     | 
+   🔍 Convergence Check:
+2025-12-01 00:18:46 | INFO     |       sentiment_agent: HOLD (0.42)
+2025-12-01 00:18:46 | INFO     |       valuation_agent: HOLD (0.42)
+2025-12-01 00:18:46 | INFO     |       fundamental_agent: HOLD (0.42)
+2025-12-01 00:18:46 | INFO     |       Result: ✅ CONVERGED - UNANIMOUS: 3/3 agents đồng thuận HOLD
+2025-12-01 00:18:46 | INFO     | 
+2025-12-01 00:18:46 | INFO     | ================================================================================
+2025-12-01 00:18:46 | INFO     | 🏁 FINAL RESULT
+2025-12-01 00:18:46 | INFO     | ================================================================================
+2025-12-01 00:18:46 | INFO     |    Action: HOLD
+2025-12-01 00:18:46 | INFO     |    Confidence: 0.42
+2025-12-01 00:18:46 | INFO     |    Total Rounds: 1
+2025-12-01 00:18:46 | INFO     |    Duration: 55.09s
+2025-12-01 00:18:46 | INFO     |    Reasoning: Tổng hợp từ 3 agents: Sentiment HOLD với confidence thấp do độ tin cậy dữ liệu rất thấp, Valuation HOLD với confidence thấp do các chỉ số tài chính tiêu cực và rủi ro cao, Fundamental HOLD với confidence thấp do thiếu dữ liệu tài chính quan trọng và doanh thu không đồng đều. Consensus đánh giá thận trọng, khuyến nghị HOLD với confidence trung bình thấp và rủi ro cao, ưu tiên an toàn trước các bất ổn tài chính và dữ liệu thiếu hụt.
+2025-12-01 00:18:46 | INFO     | ================================================================================

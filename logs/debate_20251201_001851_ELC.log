@@ -1,0 +1,189 @@
+2025-12-01 00:18:51 | INFO     | ================================================================================
+2025-12-01 00:18:51 | INFO     | 🎯 MULTI-ROUND DEBATE SESSION
+2025-12-01 00:18:51 | INFO     |    Ticker: ELC
+2025-12-01 00:18:51 | INFO     |    Session ID: 20251201_001851
+2025-12-01 00:18:51 | INFO     |    Started: 2025-12-01T00:18:51.305293
+2025-12-01 00:18:51 | INFO     |    Log file: /app/logs/debate_20251201_001851_ELC.log
+2025-12-01 00:18:51 | INFO     | ================================================================================
+2025-12-01 00:18:51 | INFO     | Max rounds: 3
+2025-12-01 00:18:51 | INFO     | 
+2025-12-01 00:18:51 | INFO     | ================================================================================
+2025-12-01 00:18:51 | INFO     | 📍 ROUND 1/3
+2025-12-01 00:18:51 | INFO     | ================================================================================
+2025-12-01 00:19:55 | INFO     | 
+💬 [USER] - response
+2025-12-01 00:19:55 | DEBUG    |    Content: 🎯 ROUND 1 - INITIAL ANALYSIS cho mã ELC
+
+Mỗi agent hãy:
+1. Gọi tools để lấy dữ liệu thực tế
+2. Phân tích độc lập
+3. Đưa ra recommendation JSON: {"action": "BUY|HOLD|SELL", "confidence": 0.0-1.0, "target_weight": 0.0-1.0, "reasoning": "...", "risk_level": "LOW|MEDIUM|HIGH"}
+
+THỨ TỰ: sentiment_agent → valuation_agent → fundamental_agent → debate_orchestrator (tổng hợp tạm)
+
+2025-12-01 00:19:55 | INFO     | 
+💬 [SENTIMENT_AGENT] - response
+2025-12-01 00:19:55 | DEBUG    |    Content: [FunctionCall(id='call_5oTew0BBHkf7TlX7weAk1iUj', arguments='{"ticker":"ELC"}', name='get_sentiment_data')]
+2025-12-01 00:19:55 | INFO     | 
+💬 [SENTIMENT_AGENT] - response
+2025-12-01 00:19:55 | DEBUG    |    Content: [FunctionExecutionResult(content="{'ticker': 'ELC', 'error': 'Không có dữ liệu tin tức', 'reliability': 0.0}", name='get_sentiment_data', call_id='call_5oTew0BBHkf7TlX7weAk1iUj', is_error=False)]
+2025-12-01 00:19:55 | INFO     | 
+💬 [SENTIMENT_AGENT] - response
+2025-12-01 00:19:55 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.4,
+  "target_weight": 0.05,
+  "reasoning": "Không tìm thấy thông tin sentiment do thiếu dữ liệu tin tức, độ tin cậy rất thấp.",
+  "risk_level": "MEDIUM",
+  "key_factors": ["no sentiment data", "low data reliability"]
+}
+2025-12-01 00:19:55 | INFO     | 
+💬 [VALUATION_AGENT] - response
+2025-12-01 00:19:55 | DEBUG    |    Content: [FunctionCall(id='call_lrbEV3rLvblNZDy60smSmlTZ', arguments='{"ticker":"ELC"}', name='get_price_stats')]
+2025-12-01 00:19:55 | INFO     | 
+💬 [VALUATION_AGENT] - response
+2025-12-01 00:19:55 | DEBUG    |    Content: [FunctionExecutionResult(content="{'ticker': 'ELC', 'current_price': 20.7, 'ann_return': 0.01989977773623438, 'ann_vol': 0.30298742277941876, 'sharpe': -0.000330780277432786, 'max_drawdown': -0.32961538461538453, 'avg_volume': 751856.253968254, 'last_updated': '2025-12-01T00:18:55.343698', 'reliability': 1.0}", name='get_price_stats', call_id='call_lrbEV3rLvblNZDy60smSmlTZ', is_error=False)]
+2025-12-01 00:19:55 | INFO     | 
+💬 [VALUATION_AGENT] - response
+2025-12-01 00:19:55 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.5,
+  "target_weight": 0.05,
+  "reasoning": "Sharpe ratio ~ 0, indicating poor risk-adjusted returns; Max Drawdown > -30% indicates high risk; moderate annual return with high volatility; no conclusive buy/sell signals from price stats alone.",
+  "risk_level": "HIGH",
+  "key_metrics": {
+    "sortino": 0.00,
+    "market_trend": "SIDEWAYS",
+    "vol_regime": "HIGH"
+  }
+}
+2025-12-01 00:19:55 | INFO     | 
+💬 [FUNDAMENTAL_AGENT] - response
+2025-12-01 00:19:55 | DEBUG    |    Content: [FunctionCall(id='call_Z7BJ0fJuLrHyQ28HBUAtde4E', arguments='{"ticker":"ELC","question":"phân tích toàn diện các chỉ tiêu tài chính giai đoạn 2022-2025"}', name='analyze_fundamental')]
+2025-12-01 00:19:55 | INFO     | 
+💬 [FUNDAMENTAL_AGENT] - response
+2025-12-01 00:19:55 | DEBUG    |    Content: [FunctionExecutionResult(content='{\'ticker\': \'ELC\', \'question\': \'phân tích toàn diện các chỉ tiêu tài chính giai đoạn 2022-2025\', \'years_analyzed\': [2022, 2023, 2024, 2025], \'timestamp\': \'2025-12-01T00:18:59.659861Z\', \'vnstock_data\': {\'ticker\': \'ELC\', \'updated_at\': \'2025-12-01T00:19:05.598325Z\', \'reports\': [{\'ticker\': \'ELC\', \'statement\': \'balance_sheet\', \'period\': \'annual\', \'source\': \'vnstock::VCI\', \'fetched_at\': \'2025-12-01T00:19:01.082299Z\', \'path\': \'raw_reports/ELC/ELC_balance_sheet_vci_year.parquet\', \'rows\': 12, \'extra\': {\'columns\': [\'CP\', \'Năm\', \'TÀI SẢN NGẮN HẠN (đồng)\', \'Tiền và tương đương tiền (đồng)\', \'Giá trị thuần đầu tư ngắn hạn (đồng)\', \'Các khoản phải thu ngắn hạn (đồng)\', \'Hàng tồn kho ròng\', \'Tài sản lưu động khác\', \'TÀI SẢN DÀI HẠN (đồng)\', \'Phải thu về cho vay dài hạn (đồng)\', \'Tài sản cố định (đồng)\', \'Giá trị ròng tài sản đầu tư\', \'Đầu tư dài hạn (đồng)\', \'Lợi thế thương mại\', \'Tài sản dài hạn khác\', \'TỔNG CỘNG TÀI SẢN (đồng)\', \'NỢ PHẢI TRẢ (đồng)\', \'Nợ ngắn hạn (đồng)\', \'Nợ dài hạn (đồng)\', \'VỐN CHỦ SỞ HỮU (đồng)\', \'Vốn và các quỹ (đồng)\', \'Các quỹ khác\', \'Lãi chưa phân phối (đồng)\', \'Vốn Ngân sách nhà nước và quỹ khác\', \'LỢI ÍCH CỦA CỔ ĐÔNG THIỂU SỐ\', \'TỔNG CỘNG NGUỒN VỐN (đồng)\', \'Trả trước cho người bán ngắn hạn (đồng)\', \'Phải thu về cho vay ngắn hạn (đồng)\', \'Hàng tồn kho, ròng (đồng)\', \'Tài sản lưu động khác (đồng)\', \'Quỹ đầu tư và phát triển (đồng)\', \'Cổ phiếu phổ thông (đồng)\', \'Vốn góp của chủ sở hữu (đồng)\', \'Trái phiếu chuyển đổi (đồng)\', \'Vay và nợ thuê tài chính dài hạn (đồng)\', \'Người mua trả tiền trước ngắn hạn (đồng)\', \'Vay và nợ thuê tài chính ngắn hạn (đồng)\', \'Lợi thế thương mại (đồng)\', \'Trả trước dài hạn (đồng)\', \'Tài sản dài hạn khác (đồng)\', \'Phải thu dài hạn khác (đồng)\', \'Phải thu dài hạn (đồng)\']}}, {\'ticker\': \'ELC\', \'statement\': \'income_statement\', \'period\': \'annual\', \'source\': \'vnstock::VCI\', \'fetched_at\': \'2025-12-01T00:19:03.954473Z\', \'path\': \'raw_reports/ELC/ELC_income_statement_vci_year.parquet\', \'rows\': 12, \'extra\': {\'columns\': [\'CP\', \'Năm\', \'Tăng trưởng doanh thu (%)\', \'Doanh thu (đồng)\', \'Lợi nhuận sau thuế của Cổ đông công ty mẹ (đồng)\', \'Tăng trưởng lợi nhuận (%)\', \'Thu nhập tài chính\', \'Chi phí tiền lãi vay\', \'Doanh thu bán hàng và cung cấp dịch vụ\', \'Các khoản giảm trừ doanh thu\', \'Doanh thu thuần\', \'Giá vốn hàng bán\', \'Lãi gộp\', \'Chi phí tài chính\', \'Lãi/lỗ từ công ty liên doanh\', \'Chi phí bán hàng\', \'Chi phí quản lý DN\', \'Lãi/Lỗ từ hoạt động kinh doanh\', \'Thu nhập khác\', \'Lãi lỗ trong công ty liên doanh, liên kết\', \'Thu nhập/Chi phí khác\', \'Lợi nhuận khác\', \'LN trước thuế\', \'Chi phí thuế TNDN hiện hành\', \'Chi phí thuế TNDN hoãn lại\', \'Lợi nhuận thuần\', \'Cổ đông thiểu số\', \'Cổ đông của Công ty mẹ\']}}, {\'ticker\': \'ELC\', \'statement\': \'cash_flow\', \'period\': \'annual\', \'source\': \'vnstock::VCI\', \'fetched_at\': \'2025-12-01T00:19:05.219318Z\', \'path\': \'raw_reports/ELC/ELC_cash_flow_vci_year.parquet\', \'rows\': 12, \'extra\': {\'columns\': [\'CP\', \'Năm\', \'Lãi/Lỗ ròng trước thuế\', \'Khấu hao TSCĐ\', \'Dự phòng RR tín dụng\', \'Lãi/Lỗ chênh lệch tỷ giá chưa thực hiện\', \'Lãi/Lỗ từ thanh lý tài sản cố định\', \'Lãi/Lỗ từ hoạt động đầu tư\', \'Thu nhập lãi\', \'Thu lãi và cổ tức\', \'Lưu chuyển tiền thuần từ HĐKD trước thay đổi VLĐ\', \'Tăng/Giảm các khoản phải thu\', \'Tăng/Giảm hàng tồn kho\', \'Tăng/Giảm các khoản phải trả\', \'Tăng/Giảm chi phí trả trước\', \'Chi phí lãi vay đã trả\', \'Tiền thu nhập doanh nghiệp đã trả\', \'Tiền thu khác từ các hoạt động kinh doanh\', \'Tiền chi khác từ các hoạt động kinh doanh\', \'Lưu chuyển tiền tệ ròng từ các hoạt động SXKD\', \'Mua sắm TSCĐ\', \'Tiền thu được từ thanh lý tài sản cố định\', \'Tiền chi cho vay, mua công cụ nợ của đơn vị khác (đồng)\', \'Tiền thu hồi cho vay, bán lại các công cụ nợ của đơn vị khác (đồng)\', \'Đầu tư vào các doanh nghiệp khác\', \'Tiền thu từ việc bán các khoản đầu tư vào doanh nghiệp khác\', \'Tiền thu cổ tức và lợi nhuận được chia\', \'Lưu chuyển từ hoạt động đầu tư\', \'Tăng vốn cổ phần từ góp vốn và/hoặc phát hành cổ phiếu\', \'Chi trả cho việc mua lại, trả cổ phiếu\', \'Tiền thu được các khoản đi vay\', \'Tiền trả các khoản đi vay\', \'Tiền thanh toán vốn gốc đi thuê tài chính\', \'Cổ tức đã trả\', \'Cố tức đã nhận\', \'Lưu chuyển tiền từ hoạt động tài chính\', \'Lưu chuyển tiền thuần trong kỳ\', \'Tiền và tương đương tiền\', \'Ảnh hưởng của chênh lệch tỷ giá\', \'Tiền và tương đương tiền cuối kỳ\']}}, {\'ticker\': \'ELC\', \'statement\': \'ratio\', \'period\': \'annual\', \'source\': \'vnstock::VCI\', \'fetched_at\': \'2025-12-01T00:19:05.598214Z\', \'path\': \'raw_reports/ELC/ELC_ratio_vci_year.parquet\', \'rows\': 12, \'extra\': {\'columns\': ["(\'Meta\', \'ticker\')", "(\'Meta\', \'yearReport\')", "(\'Meta\', \'lengthReport\')", "(\'Chỉ tiêu cơ cấu nguồn vốn\', \'(ST+LT borrowings)/Equity\')", "(\'Chỉ tiêu cơ cấu nguồn vốn\', \'Debt/Equity\')", "(\'Chỉ tiêu cơ cấu nguồn vốn\', \'Fixed Asset-To-Equity\')", \'(\\\'Chỉ tiêu cơ cấu nguồn vốn\\\', "Owners\\\' Equity/Charter Capital")\', "(\'Chỉ tiêu hiệu quả hoạt động\', \'Asset Turnover\')", "(\'Chỉ tiêu hiệu quả hoạt động\', \'Fixed Asset Turnover\')", "(\'Chỉ tiêu hiệu quả hoạt động\', \'Days Sales Outstanding\')", "(\'Chỉ tiêu hiệu quả hoạt động\', \'Days Inventory Outstanding\')", "(\'Chỉ tiêu hiệu quả hoạt động\', \'Days Payable Outstanding\')", "(\'Chỉ tiêu hiệu quả hoạt động\', \'Cash Cycle\')", "(\'Chỉ tiêu hiệu quả hoạt động\', \'Inventory Turnover\')", "(\'Chỉ tiêu khả năng sinh lợi\', \'EBIT Margin (%)\')", "(\'Chỉ tiêu khả năng sinh lợi\', \'Gross Profit Margin (%)\')", "(\'Chỉ tiêu khả năng sinh lợi\', \'Net Profit Margin (%)\')", "(\'Chỉ tiêu khả năng sinh lợi\', \'ROE (%)\')", "(\'Chỉ tiêu khả năng sinh lợi\', \'ROIC (%)\')", "(\'Chỉ tiêu khả năng sinh lợi\', \'ROA (%)\')", "(\'Chỉ tiêu khả năng sinh lợi\', \'EBITDA (Bn. VND)\')", "(\'Chỉ tiêu khả năng sinh lợi\', \'EBIT (Bn. VND)\')", "(\'Chỉ tiêu khả năng sinh lợi\', \'Dividend yield (%)\')", "(\'Chỉ tiêu thanh khoản\', \'Current Ratio\')", "(\'Chỉ tiêu thanh khoản\', \'Cash Ratio\')", "(\'Chỉ tiêu thanh khoản\', \'Quick Ratio\')", "(\'Chỉ tiêu thanh khoản\', \'Interest Coverage\')", "(\'Chỉ tiêu thanh khoản\', \'Financial Leverage\')", "(\'Chỉ tiêu định giá\', \'Market Capital (Bn. VND)\')", "(\'Chỉ tiêu định giá\', \'Outstanding Share (Mil. Shares)\')", "(\'Chỉ tiêu định giá\', \'P/E\')", "(\'Chỉ tiêu định giá\', \'P/B\')", "(\'Chỉ tiêu định giá\', \'P/S\')", "(\'Chỉ tiêu định giá\', \'P/Cash Flow\')", "(\'Chỉ tiêu định giá\', \'EPS (VND)\')", "(\'Chỉ tiêu định giá\', \'BVPS (VND)\')", "(\'Chỉ tiêu định giá\', \'EV/EBITDA\')"]}}]}, \'financial_metrics\': {\'ticker\': \'ELC\', \'period\': \'annual\', \'years_covered\': [2022, 2023, 2024, 2025], \'latest_metrics\': {\'profitability\': {\'roe\': None, \'roa\': None, \'gross_margin\': None, \'operating_margin\': None, \'net_margin\': None}, \'valuation\': {\'pe_ratio\': None, \'pb_ratio\': None}, \'leverage\': {\'debt_equity\': None, \'interest_coverage\': None}, \'liquidity\': {\'current_ratio\': None, \'quick_ratio\': None}, \'cash_flow\': {\'ocf_net_income_ratio\': None, \'fcf\': None}}, \'growth\': {\'revenue_yoy\': None, \'revenue_qoq\': None, \'profit_yoy\': None, \'profit_qoq\': None, \'ocf_yoy\': None, \'revenue_trend\': \'Down\', \'profit_trend\': None}, \'multi_year_data\': {\'revenue\': {2022: 863331702038.0, 2023: 980089882652.0, 2024: 800145221381.0}, \'profit\': {}, \'roe\': {}, \'roa\': {}, \'debt_equity\': {}, \'fcf\': {}, \'gross_margin\': {}}, \'multi_year_growth\': {\'revenue_growth\': {}, \'profit_growth\': {}}, \'scores\': {\'overall_growth_score\': None, \'financial_health_score\': None}, \'data_quality\': {\'completeness\': 0.0, \'missing_fields\': [\'roe\', \'roa\', \'debt_equity\', \'current_ratio\', \'revenue_yoy\', \'profit_yoy\', \'pe_ratio\', \'pb_ratio\', \'gross_margin\', \'net_margin\', \'ocf_net_income_ratio\', \'fcf\'], \'warnings\': [\'CRITICAL: Thiếu 6/6 chỉ số quan trọng. Khuyến nghị: HOLD hoặc giảm confidence xuống <0.5\', \'WARNING: Thiếu 6/6 chỉ số cần thiết. Khuyến nghị: Giảm confidence 10-20%\', \'Thiếu OCF/Net Income ratio - không thể đánh giá chất lượng lợi nhuận\', \'Thiếu FCF - không thể đánh giá khả năng tạo tiền tự do\', \'Thiếu dữ liệu growth - không thể đánh giá xu hướng tăng trưởng\']}}, \'rag_data\': {\'ticker\': \'ELC\', \'years_queried\': [2022, 2023, 2024, 2025], \'year_stats\': {2022: 0, 2023: 0, 2024: 0, 2025: 0}, \'contexts\': [], \'metric_chunks\': [], \'narrative_chunks\': [], \'total_found\': 0}, \'unified_financials\': {2022: {\'financials\': {\'revenue\': 863331702038.0}, \'ratios\': {}, \'leverage\': {}, \'growth\': {}, \'sources\': [\'api:revenue\']}, 2023: {\'financials\': {\'revenue\': 980089882652.0}, \'ratios\': {}, \'leverage\': {}, \'growth\': {}, \'sources\': [\'api:revenue\']}, 2024: {\'financials\': {\'revenue\': 800145221381.0}, \'ratios\': {}, \'leverage\': {}, \'growth\': {}, \'sources\': [\'api:revenue\']}, 2025: {\'financials\': {}, \'ratios\': {}, \'leverage\': {}, \'growth\': {}, \'sources\': []}}, \'unified_financials_list\': [{\'year\': 2022, \'financials\': {\'revenue\': 863331702038.0}, \'ratios\': {}, \'leverage\': {}, \'growth\': {}, \'sources\': [\'api:revenue\']}, {\'year\': 2023, \'financials\': {\'revenue\': 980089882652.0}, \'ratios\': {}, \'leverage\': {}, \'growth\': {}, \'sources\': [\'api:revenue\']}, {\'year\': 2024, \'financials\': {\'revenue\': 800145221381.0}, \'ratios\': {}, \'leverage\': {}, \'growth\': {}, \'sources\': [\'api:revenue\']}, {\'year\': 2025, \'financials\': {}, \'ratios\': {}, \'leverage\': {}, \'growth\': {}, \'sources\': []}], \'data_source\': \'VNSTOCK_PRIMARY\', \'narrative_insights\': [], \'analysis_summary\': {\'data_source\': \'VNSTOCK_PRIMARY\', \'years_covered\': [2022, 2023, 2024, 2025], \'latest_roe\': None, \'latest_debt_equity\': None, \'revenue_trend\': \'Down\', \'profit_trend\': None, \'growth_score\': None, \'health_score\': None, \'rag_chunks_found\': 0, \'rag_year_stats\': {2022: 0, 2023: 0, 2024: 0, 2025: 0}}}', name='analyze_fundamental', call_id='call_Z7BJ0fJuLrHyQ28HBUAtde4E', is_error=False)]
+2025-12-01 00:19:55 | INFO     | 
+💬 [FUNDAMENTAL_AGENT] - response
+2025-12-01 00:19:55 | DEBUG    |    Content: ```json
+{
+  "action": "HOLD",
+  "confidence": 0.4,
+  "target_weight": 0.05,
+  "reasoning": "Dữ liệu tài chính căn bản cho mã ELC giai đoạn 2022-2025 rất hạn chế, chỉ có doanh thu 3 năm với xu hướng giảm từ 980 tỷ năm 2023 còn 800 tỷ năm 2024 (giảm gần 18%). Thiếu các chỉ số quan trọng như lợi nhuận, ROE, đòn bẩy tài chính, dòng tiền hoạt động, tỷ lệ OCF/Net Income và các chỉ số định giá khiến việc đánh giá chất lượng lợi nhuận và rủi ro trở nên không khả thi. Do đó, không thể đưa ra khuyến nghị ...
+2025-12-01 00:19:55 | INFO     | 
+💬 [DEBATE_ORCHESTRATOR] - response
+2025-12-01 00:19:55 | DEBUG    |    Content: FINAL_CONSENSUS:
+{
+  "action": "HOLD",
+  "confidence": 0.38,
+  "target_weight": 0.05,
+  "reasoning": "Tổng hợp từ 3 agents: Sentiment HOLD, Valuation HOLD, Fundamental HOLD. Cả 3 agents đều khuyến nghị HOLD với confidence thấp đến trung bình do thiếu hụt dữ liệu tin tức sentiment, chỉ số tài chính cơ bản thiếu và có dấu hiệu doanh thu giảm, cùng với hiệu quả đầu tư và rủi ro cao từ phân tích định giá. Do đó, khuyến nghị giữ vị thế với rủi ro ở mức MEDIUM.",
+  "risk_level": "MEDIUM",
+  "debate_su...
+2025-12-01 00:19:55 | INFO     | 
+💬 [SENTIMENT_AGENT] - response
+2025-12-01 00:19:55 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.38,
+  "target_weight": 0.05,
+  "reasoning": "Tổng hợp từ 3 agents: Sentiment HOLD, Valuation HOLD, Fundamental HOLD. Cả 3 agents đều khuyến nghị HOLD với confidence thấp đến trung bình do thiếu hụt dữ liệu tin tức sentiment, chỉ số tài chính cơ bản thiếu và có dấu hiệu doanh thu giảm, cùng với hiệu quả đầu tư và rủi ro cao từ phân tích định giá. Do đó, khuyến nghị giữ vị thế với rủi ro ở mức MEDIUM.",
+  "risk_level": "MEDIUM",
+  "key_factors": [
+    "no se...
+2025-12-01 00:19:55 | INFO     | 
+💬 [VALUATION_AGENT] - response
+2025-12-01 00:19:55 | DEBUG    |    Content: [FunctionCall(id='call_xFyepy0jrGRuQ96HmhgBLz1Z', arguments='{"ticker":"ELC"}', name='get_price_stats')]
+2025-12-01 00:19:55 | INFO     | 
+💬 [VALUATION_AGENT] - response
+2025-12-01 00:19:55 | DEBUG    |    Content: [FunctionExecutionResult(content="{'ticker': 'ELC', 'current_price': 20.7, 'ann_return': 0.01989977773623438, 'ann_vol': 0.30298742277941876, 'sharpe': -0.000330780277432786, 'max_drawdown': -0.32961538461538453, 'avg_volume': 751856.253968254, 'last_updated': '2025-12-01T00:19:35.523179', 'reliability': 1.0}", name='get_price_stats', call_id='call_xFyepy0jrGRuQ96HmhgBLz1Z', is_error=False)]
+2025-12-01 00:19:55 | INFO     | 
+💬 [VALUATION_AGENT] - response
+2025-12-01 00:19:55 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.45,
+  "target_weight": 0.05,
+  "reasoning": "Sharpe ratio slightly below zero indicating poor risk-adjusted returns; max drawdown exceeds -30%, implying high risk; volume and market regime data suggest neutral to negative signals; therefore HOLD recommendation with low weight and moderate confidence due to data limitations and risk.",
+  "risk_level": "HIGH",
+  "key_metrics": {
+    "sortino": 0.00,
+    "market_trend": "SIDEWAYS",
+    "vol_regime": "HIGH"
+  ...
+2025-12-01 00:19:55 | INFO     | 
+💬 [FUNDAMENTAL_AGENT] - response
+2025-12-01 00:19:55 | DEBUG    |    Content: ```json
+{
+  "action": "HOLD",
+  "confidence": 0.41,
+  "target_weight": 0.05,
+  "reasoning": "Dữ liệu sentiment không có, chỉ số định giá cho thấy rủi ro đầu tư cao với Sharpe ratio âm nhẹ và max drawdown trên -30%, thị trường sideway với sự biến động cao. Dữ liệu tài chính cơ bản cho thấy doanh thu có xu hướng giảm trong 3 năm gần nhất, nhưng thiếu các chỉ số quan trọng khác như lợi nhuận, ROE, đòn bẩy và dòng tiền nên không thể đánh giá đầy đủ. Các yếu tố này hợp lại dẫn đến khuyến nghị HOLD vớ...
+2025-12-01 00:19:55 | INFO     | 
+💬 [DEBATE_ORCHESTRATOR] - response
+2025-12-01 00:19:55 | DEBUG    |    Content: FINAL_CONSENSUS:
+{
+  "action": "HOLD",
+  "confidence": 0.36,
+  "target_weight": 0.05,
+  "reasoning": "Tổng hợp từ 3 agents: Sentiment HOLD, Valuation HOLD, Fundamental HOLD. Cả 3 agents đồng thuận khuyến nghị HOLD với confidence thấp do thiếu hụt dữ liệu tin tức và tài chính, doanh thu có xu hướng giảm, cũng như chỉ số định giá phản ánh rủi ro đầu tư cao và hiệu quả kém. Các yếu tố này dẫn đến đề xuất giữ vị thế với mức rủi ro MEDIUM.",
+  "risk_level": "MEDIUM",
+  "debate_summary": "Sentiment: H...
+2025-12-01 00:19:55 | INFO     | 
+💬 [SENTIMENT_AGENT] - response
+2025-12-01 00:19:55 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.36,
+  "target_weight": 0.05,
+  "reasoning": "Tổng hợp từ 3 agents: Sentiment HOLD, Valuation HOLD, Fundamental HOLD. Cả 3 agents đồng thuận khuyến nghị HOLD với confidence thấp do thiếu hụt dữ liệu tin tức và tài chính, doanh thu có xu hướng giảm, cũng như chỉ số định giá phản ánh rủi ro đầu tư cao và hiệu quả kém. Các yếu tố này dẫn đến đề xuất giữ vị thế với mức rủi ro MEDIUM.",
+  "risk_level": "MEDIUM",
+  "key_factors": [
+    "no sentiment data",
+    "d...
+2025-12-01 00:19:55 | INFO     | 
+💬 [VALUATION_AGENT] - response
+2025-12-01 00:19:55 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.36,
+  "target_weight": 0.05,
+  "reasoning": "Tổng hợp từ 3 agents: Sentiment HOLD, Valuation HOLD, Fundamental HOLD. Cả 3 agents đồng thuận khuyến nghị HOLD với confidence thấp do thiếu hụt dữ liệu tin tức và tài chính, doanh thu có xu hướng giảm, cũng như chỉ số định giá phản ánh rủi ro đầu tư cao và hiệu quả kém. Các yếu tố này dẫn đến đề xuất giữ vị thế với mức rủi ro MEDIUM.",
+  "risk_level": "MEDIUM",
+  "key_factors": [
+    "no sentiment data",
+    "d...
+2025-12-01 00:19:55 | INFO     | 
+💬 [FUNDAMENTAL_AGENT] - response
+2025-12-01 00:19:55 | DEBUG    |    Content: ```json
+{
+  "action": "HOLD",
+  "confidence": 0.36,
+  "target_weight": 0.05,
+  "reasoning": "Tổng hợp từ 3 agents: Sentiment HOLD, Valuation HOLD và Fundamental HOLD đều báo cáo khuyến nghị HOLD với confidence thấp do thiếu hụt dữ liệu tin tức sentiment và các chỉ số tài chính quan trọng, doanh thu có xu hướng giảm mạnh 18% năm gần nhất, cùng với chỉ số định giá phản ánh rủi ro đầu tư cao và hiệu quả kém. Do đó cân nhắc giữ vị thế và thận trọng do mức rủi ro trung bình.",
+  "risk_level": "MEDIUM...
+2025-12-01 00:19:55 | INFO     | 
+   📝 Opinion từ sentiment_agent:
+2025-12-01 00:19:55 | INFO     |       Action: HOLD | Confidence: 0.36
+2025-12-01 00:19:55 | INFO     |       Reasoning: Tổng hợp từ 3 agents: Sentiment HOLD, Valuation HOLD, Fundamental HOLD. Cả 3 agents đồng thuận khuyến nghị HOLD với confidence thấp do thiếu hụt dữ liệu tin tức và tài chính, doanh thu có xu hướng giả...
+2025-12-01 00:19:55 | INFO     | 
+   📝 Opinion từ valuation_agent:
+2025-12-01 00:19:55 | INFO     |       Action: HOLD | Confidence: 0.36
+2025-12-01 00:19:55 | INFO     |       Reasoning: Tổng hợp từ 3 agents: Sentiment HOLD, Valuation HOLD, Fundamental HOLD. Cả 3 agents đồng thuận khuyến nghị HOLD với confidence thấp do thiếu hụt dữ liệu tin tức và tài chính, doanh thu có xu hướng giả...
+2025-12-01 00:19:55 | INFO     | 
+   📝 Opinion từ fundamental_agent:
+2025-12-01 00:19:55 | INFO     |       Action: HOLD | Confidence: 0.36
+2025-12-01 00:19:55 | INFO     |       Reasoning: Tổng hợp từ 3 agents: Sentiment HOLD, Valuation HOLD và Fundamental HOLD đều báo cáo khuyến nghị HOLD với confidence thấp do thiếu hụt dữ liệu tin tức sentiment và các chỉ số tài chính quan trọng, doa...
+2025-12-01 00:19:55 | INFO     | 
+   🔍 Convergence Check:
+2025-12-01 00:19:55 | INFO     |       sentiment_agent: HOLD (0.36)
+2025-12-01 00:19:55 | INFO     |       valuation_agent: HOLD (0.36)
+2025-12-01 00:19:55 | INFO     |       fundamental_agent: HOLD (0.36)
+2025-12-01 00:19:55 | INFO     |       Result: ✅ CONVERGED - UNANIMOUS: 3/3 agents đồng thuận HOLD
+2025-12-01 00:19:55 | INFO     | 
+2025-12-01 00:19:55 | INFO     | ================================================================================
+2025-12-01 00:19:55 | INFO     | 🏁 FINAL RESULT
+2025-12-01 00:19:55 | INFO     | ================================================================================
+2025-12-01 00:19:55 | INFO     |    Action: HOLD
+2025-12-01 00:19:55 | INFO     |    Confidence: 0.36
+2025-12-01 00:19:55 | INFO     |    Total Rounds: 1
+2025-12-01 00:19:55 | INFO     |    Duration: 64.42s
+2025-12-01 00:19:55 | INFO     |    Reasoning: Tổng hợp từ 3 agents: Sentiment HOLD, Valuation HOLD, Fundamental HOLD. Cả 3 agents đồng thuận khuyến nghị HOLD với confidence thấp do thiếu hụt dữ liệu tin tức và tài chính, doanh thu có xu hướng giảm, cũng như chỉ số định giá phản ánh rủi ro đầu tư cao và hiệu quả kém. Các yếu tố này dẫn đến đề xuất giữ vị thế với mức rủi ro MEDIUM.
+2025-12-01 00:19:55 | INFO     | ================================================================================
