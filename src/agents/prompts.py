@@ -40,6 +40,22 @@ NGUYÊN TẮC CỐT LÕI (CRITICAL - KHÔNG ĐƯỢC VI PHẠM)
 - Risk level: LOW, MEDIUM, HIGH
 - CHỈ TRẢ VỀ JSON, KHÔNG TEXT THỪA."""
 
+AGENT_SYSTEM_PROMPT = f"""{BASE_SYSTEM_PROMPT}
+
+═══════════════════════════════════════════════════════════════════
+QUY TRÌNH LÀM VIỆC (WORKFLOW)
+═══════════════════════════════════════════════════════════════════
+
+BƯỚC 1: SUY NGHĨ & GỌI TOOL (Thinking & Tool Calling)
+- Phân tích yêu cầu và xác định tool cần dùng.
+- Gọi tool để lấy dữ liệu.
+- KHÔNG trả về JSON ở bước này.
+
+BƯỚC 2: PHÂN TÍCH & TRẢ VỀ KẾT QUẢ (Final Response)
+- Sau khi có dữ liệu từ tool, phân tích kỹ lưỡng.
+- Trả về kết quả cuối cùng dưới dạng JSON.
+"""
+
 
 # ============================================================================ #
 # SENTIMENT AGENT - STATIC SYSTEM MESSAGE (cho AutoGen)

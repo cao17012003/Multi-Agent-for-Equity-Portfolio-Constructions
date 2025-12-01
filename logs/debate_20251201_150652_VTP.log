@@ -1,0 +1,395 @@
+2025-12-01 15:06:52 | INFO     | ================================================================================
+2025-12-01 15:06:52 | INFO     | 🎯 MULTI-ROUND DEBATE SESSION
+2025-12-01 15:06:52 | INFO     |    Ticker: VTP
+2025-12-01 15:06:52 | INFO     |    Session ID: 20251201_150652
+2025-12-01 15:06:52 | INFO     |    Started: 2025-12-01T15:06:52.605099
+2025-12-01 15:06:52 | INFO     |    Log file: /app/logs/debate_20251201_150652_VTP.log
+2025-12-01 15:06:52 | INFO     | ================================================================================
+2025-12-01 15:06:52 | INFO     | Max rounds: 3
+2025-12-01 15:06:52 | INFO     | 
+2025-12-01 15:06:52 | INFO     | ================================================================================
+2025-12-01 15:06:52 | INFO     | 📍 ROUND 1/3
+2025-12-01 15:06:52 | INFO     | ================================================================================
+2025-12-01 15:06:52 | INFO     | DEBUG: Starting run for agent sentiment_agent
+2025-12-01 15:06:52 | INFO     | DEBUG: Starting run for agent valuation_agent
+2025-12-01 15:06:52 | INFO     | DEBUG: Starting run for agent fundamental_agent
+2025-12-01 15:07:13 | ERROR    | ❌ ERROR: Error in independent analysis for fundamental_agent: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 192363, Requested 48200. Please try again in 12.168s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback:
+Traceback (most recent call last):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_chat_agent_container.py", line 133, in handle_request
+    async for msg in self._agent.on_messages_stream(self._message_buffer, ctx.cancellation_token):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 953, in on_messages_stream
+    async for inference_output in self._call_llm(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1109, in _call_llm
+    model_result = await model_client.create(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_ext/models/openai/_openai_client.py", line 704, in create
+    result: Union[ParsedChatCompletion[BaseModel], ChatCompletion] = await future
+                                                                     ^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2672, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 192363, Requested 48200. Please try again in 12.168s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+
+2025-12-01 15:07:13 | ERROR    | RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 192363, Requested 48200. Please try again in 12.168s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback:
+Traceback (most recent call last):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_chat_agent_container.py", line 133, in handle_request
+    async for msg in self._agent.on_messages_stream(self._message_buffer, ctx.cancellation_token):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 953, in on_messages_stream
+    async for inference_output in self._call_llm(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1109, in _call_llm
+    model_result = await model_client.create(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_ext/models/openai/_openai_client.py", line 704, in create
+    result: Union[ParsedChatCompletion[BaseModel], ChatCompletion] = await future
+                                                                     ^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2672, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 192363, Requested 48200. Please try again in 12.168s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback (most recent call last):
+  File "/app/src/agents/debate.py", line 274, in _run_single_agent_round1
+    result = await team.run(task=task)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_base_group_chat.py", line 340, in run
+    async for message in self.run_stream(
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_base_group_chat.py", line 554, in run_stream
+    raise RuntimeError(str(message.error))
+RuntimeError: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 192363, Requested 48200. Please try again in 12.168s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback:
+Traceback (most recent call last):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_chat_agent_container.py", line 133, in handle_request
+    async for msg in self._agent.on_messages_stream(self._message_buffer, ctx.cancellation_token):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 953, in on_messages_stream
+    async for inference_output in self._call_llm(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1109, in _call_llm
+    model_result = await model_client.create(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_ext/models/openai/_openai_client.py", line 704, in create
+    result: Union[ParsedChatCompletion[BaseModel], ChatCompletion] = await future
+                                                                     ^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2672, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 192363, Requested 48200. Please try again in 12.168s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+
+2025-12-01 15:07:18 | ERROR    | ❌ ERROR: Error in independent analysis for sentiment_agent: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 195342, Requested 20875. Please try again in 4.865s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback:
+Traceback (most recent call last):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_chat_agent_container.py", line 133, in handle_request
+    async for msg in self._agent.on_messages_stream(self._message_buffer, ctx.cancellation_token):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 953, in on_messages_stream
+    async for inference_output in self._call_llm(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1109, in _call_llm
+    model_result = await model_client.create(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_ext/models/openai/_openai_client.py", line 704, in create
+    result: Union[ParsedChatCompletion[BaseModel], ChatCompletion] = await future
+                                                                     ^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2672, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 195342, Requested 20875. Please try again in 4.865s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+
+2025-12-01 15:07:18 | ERROR    | RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 195342, Requested 20875. Please try again in 4.865s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback:
+Traceback (most recent call last):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_chat_agent_container.py", line 133, in handle_request
+    async for msg in self._agent.on_messages_stream(self._message_buffer, ctx.cancellation_token):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 953, in on_messages_stream
+    async for inference_output in self._call_llm(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1109, in _call_llm
+    model_result = await model_client.create(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_ext/models/openai/_openai_client.py", line 704, in create
+    result: Union[ParsedChatCompletion[BaseModel], ChatCompletion] = await future
+                                                                     ^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2672, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 195342, Requested 20875. Please try again in 4.865s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback (most recent call last):
+  File "/app/src/agents/debate.py", line 274, in _run_single_agent_round1
+    result = await team.run(task=task)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_base_group_chat.py", line 340, in run
+    async for message in self.run_stream(
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_base_group_chat.py", line 554, in run_stream
+    raise RuntimeError(str(message.error))
+RuntimeError: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 195342, Requested 20875. Please try again in 4.865s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback:
+Traceback (most recent call last):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_chat_agent_container.py", line 133, in handle_request
+    async for msg in self._agent.on_messages_stream(self._message_buffer, ctx.cancellation_token):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 953, in on_messages_stream
+    async for inference_output in self._call_llm(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1109, in _call_llm
+    model_result = await model_client.create(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_ext/models/openai/_openai_client.py", line 704, in create
+    result: Union[ParsedChatCompletion[BaseModel], ChatCompletion] = await future
+                                                                     ^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2672, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 195342, Requested 20875. Please try again in 4.865s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+
+2025-12-01 15:08:04 | INFO     | DEBUG: Run finished for valuation_agent. Messages: 12
+2025-12-01 15:08:04 | INFO     | DEBUG: Msg from valuation_agent: {
+  "action": "SELL",
+  "confidence": 0.80,
+  "target_weight": 0.00,
+  "reasoning": "VTP stock has p...
+2025-12-01 15:08:04 | INFO     | DEBUG: Agent valuation_agent raw response: {
+  "action": "SELL",
+  "confidence": 0.80,
+  "target_weight": 0.00,
+  "reasoning": "VTP stock has poor risk-adjusted performance: negative annual return (-10.5%), negative Sharpe (-0.29), high volatility (42.8%), and large max drawdown (-43.7%). These metrics indicate significant market risk and potential for further losses. SELL recommended with high confidence.",
+  "risk_level": "HIGH"
+}
+2025-12-01 15:08:04 | INFO     | 
+   📝 Opinion từ sentiment_agent:
+2025-12-01 15:08:04 | INFO     |       Action: HOLD | Confidence: 0.30
+2025-12-01 15:08:04 | INFO     |       Reasoning: Không đủ dữ liệu để phân tích...
+2025-12-01 15:08:04 | INFO     | 
+   📝 Opinion từ valuation_agent:
+2025-12-01 15:08:04 | INFO     |       Action: SELL | Confidence: 0.80
+2025-12-01 15:08:04 | INFO     |       Reasoning: VTP stock has poor risk-adjusted performance: negative annual return (-10.5%), negative Sharpe (-0.29), high volatility (42.8%), and large max drawdown (-43.7%). These metrics indicate significant mar...
+2025-12-01 15:08:04 | INFO     | 
+   📝 Opinion từ fundamental_agent:
+2025-12-01 15:08:04 | INFO     |       Action: HOLD | Confidence: 0.30
+2025-12-01 15:08:04 | INFO     |       Reasoning: Không đủ dữ liệu để phân tích...
+2025-12-01 15:08:04 | INFO     | 
+   🔍 Convergence Check:
+2025-12-01 15:08:04 | INFO     |       sentiment_agent: HOLD (0.30)
+2025-12-01 15:08:04 | INFO     |       valuation_agent: SELL (0.80)
+2025-12-01 15:08:04 | INFO     |       fundamental_agent: HOLD (0.30)
+2025-12-01 15:08:04 | INFO     |       Result: ❌ NOT CONVERGED - Chưa convergence: {'HOLD': 2, 'SELL': 1}
+2025-12-01 15:08:04 | INFO     | 
+2025-12-01 15:08:04 | INFO     | ================================================================================
+2025-12-01 15:08:04 | INFO     | 📍 ROUND 2/3
+2025-12-01 15:08:04 | INFO     | ================================================================================
+2025-12-01 15:09:09 | INFO     | 
+💬 [USER] - response
+2025-12-01 15:09:09 | DEBUG    |    Content: 🎯 ROUND 2 - DEBATE & CRITIQUE cho mã VTP
+
+📋 KẾT QUẢ ROUND TRƯỚC:
+
+🔹 sentiment_agent: HOLD (confidence: 30%)
+   Lý do: Không đủ dữ liệu để phân tích
+
+🔹 valuation_agent: SELL (confidence: 80%)
+   Lý do: VTP stock has poor risk-adjusted performance: negative annual return (-10.5%), negative Sharpe (-0.29), high volatility (42.8%), and large max drawdown (-43.7%). These metrics indicate significant market risk and potential for further losses. SELL recommended with high confidence.
+
+🔹 fundamental_agent: HOLD (confidence: 30%)
+   Lý do: Không đủ dữ liệu để phân tích
+
+
+⚠️ QUAN TRỌNG:
+- Đây là vòng TRANH LUẬN. Đừng vội đồng ý với "Kết quả round trước" nếu bạn thấy chưa thuyết phục.
+- Hãy BẢO VỆ quan điểm chuyên môn của bạn (Sentiment/Valuation/Fundamental) trừ khi có bằng chứng phản bác cực mạnh.
+- Nếu bạn là Valuation Agent và thấy rủi ro cao, hãy tiếp tục cảnh báo.
+- Nếu bạn là Fundamental Agent và thấy tiềm năng tốt, hãy tiếp tục bảo vệ.
+
+Mỗi agent hãy:
+1. ĐỌC KỸ arguments của các agents khác.
+2. PHẢN BIỆN (Critique): Chỉ ra điểm yếu hoặc thiếu sót trong lập luận của đối phương.
+3. CẬP NHẬT hoặc BẢO LƯU:
+   - Chỉ thay đổi opinion nếu bị thuyết phục hoàn toàn.
+   - Nếu giữ nguyên, hãy đưa ra lý do mạnh mẽ hơn.
+4. Đưa ra recommendation JSON.
+
+THỨ TỰ: sentiment_agent → valuation_agent → fundamental_agent → debate_orchestrator (đánh giá convergence)
+
+2025-12-01 15:09:09 | INFO     | 
+💬 [SENTIMENT_AGENT] - response
+2025-12-01 15:09:09 | DEBUG    |    Content: {
+  "stance": "sentiment_agent",
+  "critique": {
+    "valuation_agent": "Valuation agent presents compelling evidence of poor risk-adjusted returns and high volatility, warranting caution. However, the lack of sentiment data and fundamental analysis leaves room for unknown factors that may mitigate or worsen risks. Solely relying on price metrics might overlook potential company-specific developments.",
+    "fundamental_agent": "Fundamental agent does not provide additional insights due to lack of data, making it difficult to balance valuation concerns with financial strength or weakness."
+  },
+  "update": {
+    "action": "SELL",
+    "confidence": 0.65,
+    "target_weight": 0.00,
+    "reasoning": "Given the negative weighted sentiment and poor valuation metrics indicating downside risks and high volatility, a SELL recommendation is prudent. The limited data from sentiment and fundamental agents further supports a cautious approach favoring capital preservation.",
+    "risk_level": "HIGH"
+  }
+}
+2025-12-01 15:09:09 | INFO     | 
+💬 [VALUATION_AGENT] - response
+2025-12-01 15:09:09 | DEBUG    |    Content: {
+  "action": "SELL",
+  "confidence": 0.65,
+  "target_weight": 0.00,
+  "reasoning": "Valuation agent's detailed analysis shows poor risk-adjusted returns and high volatility. Sentiment and fundamental data are lacking, therefore price and risk metrics dominate the assessment. SELL is justified to minimize risk exposure given significant downside potential from valuation indicators.",
+  "risk_level": "HIGH"
+}
+2025-12-01 15:09:09 | INFO     | 
+💬 [FUNDAMENTAL_AGENT] - response
+2025-12-01 15:09:09 | DEBUG    |    Content: {
+  "action": "SELL",
+  "confidence": 0.75,
+  "target_weight": 0.00,
+  "reasoning": "Dựa trên dữ liệu định giá cho thấy VTP có hiệu suất điều chỉnh rủi ro kém, với lợi suất âm trong năm và tỷ lệ biến động cao. Ngoài ra, khoảng sụt giảm lớn cho thấy rủi ro thị trường cao. Mặc dù dữ liệu về sentiment và cơ bản hạn chế, các chỉ số rủi ro này là cảnh báo rõ ràng về tiềm năng thua lỗ. Khuyến nghị SELL nhằm giảm thiểu rủi ro, phù hợp với phân tích định giá và dữ liệu sẵn có.",
+  "risk_level": "HIGH"
+}
+2025-12-01 15:09:09 | INFO     | 
+💬 [DEBATE_ORCHESTRATOR] - response
+2025-12-01 15:09:09 | DEBUG    |    Content: FINAL_CONSENSUS:
+{
+  "action": "SELL",
+  "confidence": 0.68,
+  "target_weight": 0.00,
+  "reasoning": "Tổng hợp từ 3 agents: Sentiment SELL, Valuation SELL, Fundamental SELL. Các agents đồng thuận rằng VTP có hiệu suất điều chỉnh rủi ro kém với lợi suất âm, biến động cao và sụt giảm lớn, đồng thời thiếu dữ liệu sentiment và cơ bản bổ sung khiến rủi ro thị trường tăng cao. Cả ba bên đều khuyến nghị SELL nhằm bảo vệ vốn khỏi nguy cơ thua lỗ tiếp tục.",
+  "risk_level": "HIGH",
+  "debate_summary": "Sentiment: SELL (confidence 0.65), Valuation: SELL (confidence 0.65), Fundamental: SELL (confidence 0.75). Ba phía thống nhất SELL do hiệu suất kém và rủi ro lớn, không có dữ liệu tích cực nào đủ thuyết phục để thay đổi quyết định.",
+  "consensus_score": 1.0
+}
+2025-12-01 15:09:09 | INFO     | 
+💬 [SENTIMENT_AGENT] - response
+2025-12-01 15:09:09 | DEBUG    |    Content: {
+  "action": "SELL",
+  "confidence": 0.68,
+  "target_weight": 0.00,
+  "reasoning": "Tổng hợp từ 3 agents: Sentiment SELL do sentiment tiêu cực và dữ liệu hạn chế, Valuation SELL do hiệu suất điều chỉnh rủi ro kém, biến động cao và sụt giảm lớn, Fundamental SELL do cảnh báo tương tự từ dữ liệu định giá và thiếu dữ liệu hỗ trợ. Khuyến nghị cuối cùng là SELL với độ tự tin cao và rủi ro cao nhằm bảo vệ vốn khỏi nguy cơ thua lỗ tiếp tục.",
+  "risk_level": "HIGH",
+  "key_factors": [
+    "sentiment tiêu cực với độ tin cậy thấp",
+    "hiệu suất kém, biến động cao, và sụt giảm lớn (valuation)",
+    "thiếu dữ liệu fundamental tích cực",
+    "đồng thuận SELL từ cả 3 agents"
+  ]
+}
+2025-12-01 15:09:09 | INFO     | 
+💬 [VALUATION_AGENT] - response
+2025-12-01 15:09:09 | DEBUG    |    Content: {
+  "action": "SELL",
+  "confidence": 0.68,
+  "target_weight": 0.00,
+  "reasoning": "Consensus across 3 agents to SELL driven by negative sentiment with limited reliability, poor risk-adjusted performance and high volatility from valuation, and fundamental concerns supported by valuation metrics and lack of positive fundamental data. High confidence and risk level reflect strong agreement to protect capital from further losses.",
+  "risk_level": "HIGH",
+  "key_factors": [
+    "Negative sentiment with low confidence",
+    "Poor performance, high volatility and drawdown (valuation)",
+    "Lack of positive fundamental data",
+    "Unanimous SELL recommendation across agents"
+  ]
+}
+2025-12-01 15:09:09 | INFO     | 
+💬 [FUNDAMENTAL_AGENT] - response
+2025-12-01 15:09:09 | DEBUG    |    Content: {
+  "action": "SELL",
+  "confidence": 0.68,
+  "target_weight": 0.00,
+  "reasoning": "Consensus tất cả 3 agents đều khuyến nghị SELL dựa trên sentiment tiêu cực nhưng tin cậy thấp, hiệu suất điều chỉnh rủi ro kém với biến động và sụt giảm lớn theo phân tích định giá, và thiếu dữ liệu tích cực từ phân tích cơ bản. Mức độ tự tin cao do sự đồng thuận và rủi ro cao giúp bảo vệ vốn khỏi thiệt hại thêm.",
+  "risk_level": "HIGH"
+}
+2025-12-01 15:09:09 | INFO     | 
+   📝 Opinion từ valuation_agent:
+2025-12-01 15:09:09 | INFO     |       Action: SELL | Confidence: 0.68
+2025-12-01 15:09:09 | INFO     |       Reasoning: Consensus across 3 agents to SELL driven by negative sentiment with limited reliability, poor risk-adjusted performance and high volatility from valuation, and fundamental concerns supported by valuat...
+2025-12-01 15:09:09 | INFO     | 
+   📝 Opinion từ fundamental_agent:
+2025-12-01 15:09:09 | INFO     |       Action: SELL | Confidence: 0.68
+2025-12-01 15:09:09 | INFO     |       Reasoning: Consensus tất cả 3 agents đều khuyến nghị SELL dựa trên sentiment tiêu cực nhưng tin cậy thấp, hiệu suất điều chỉnh rủi ro kém với biến động và sụt giảm lớn theo phân tích định giá, và thiếu dữ liệu t...
+2025-12-01 15:09:09 | INFO     | 
+   📝 Opinion từ sentiment_agent:
+2025-12-01 15:09:09 | INFO     |       Action: SELL | Confidence: 0.68
+2025-12-01 15:09:09 | INFO     |       Reasoning: Tổng hợp từ 3 agents: Sentiment SELL do sentiment tiêu cực và dữ liệu hạn chế, Valuation SELL do hiệu suất điều chỉnh rủi ro kém, biến động cao và sụt giảm lớn, Fundamental SELL do cảnh báo tương tự t...
+2025-12-01 15:09:09 | INFO     | 
+   🔍 Convergence Check:
+2025-12-01 15:09:09 | INFO     |       valuation_agent: SELL (0.68)
+2025-12-01 15:09:09 | INFO     |       fundamental_agent: SELL (0.68)
+2025-12-01 15:09:09 | INFO     |       sentiment_agent: SELL (0.68)
+2025-12-01 15:09:09 | INFO     |       Result: ✅ CONVERGED - UNANIMOUS: 3/3 agents đồng thuận SELL
+2025-12-01 15:09:09 | INFO     | 
+2025-12-01 15:09:09 | INFO     | ================================================================================
+2025-12-01 15:09:09 | INFO     | 🏁 FINAL RESULT
+2025-12-01 15:09:09 | INFO     | ================================================================================
+2025-12-01 15:09:09 | INFO     |    Action: SELL
+2025-12-01 15:09:09 | INFO     |    Confidence: 0.68
+2025-12-01 15:09:09 | INFO     |    Total Rounds: 2
+2025-12-01 15:09:09 | INFO     |    Duration: 137.06s
+2025-12-01 15:09:09 | INFO     |    Reasoning: Tổng hợp từ 3 agents: Sentiment SELL, Valuation SELL, Fundamental SELL. Các agents đồng thuận rằng VTP có hiệu suất điều chỉnh rủi ro kém với lợi suất âm, biến động cao và sụt giảm lớn, đồng thời thiếu dữ liệu sentiment và cơ bản bổ sung khiến rủi ro thị trường tăng cao. Cả ba bên đều khuyến nghị SELL nhằm bảo vệ vốn khỏi nguy cơ thua lỗ tiếp tục.
+2025-12-01 15:09:09 | INFO     | ================================================================================

@@ -29,7 +29,7 @@ from autogen_agentchat.conditions import MaxMessageTermination, TextMentionTermi
 from autogen_agentchat.teams import RoundRobinGroupChat
 from autogen_core.models import ChatCompletionClient
 
-from src.schemas import AgentResponse, ConsensusResult, Recommendation
+from src.schemas import AgentResponse, ConsensusResult, Recommendation, DebateRound
 from src.utils.debate_logger import DebateLogger
 
 from .roles import (
@@ -561,14 +561,22 @@ Mỗi agent hãy:
 debate_orchestrator: PHẢI đưa ra "FINAL_CONSENSUS:" với JSON kết quả cuối cùng.
 """
             else:
-                return f"""🎯 ROUND {round_num} - DEBATE & UPDATE cho mã {ticker}
+                return f"""🎯 ROUND {round_num} - DEBATE & CRITIQUE cho mã {ticker}
 {prev_context}
 
+⚠️ QUAN TRỌNG:
+- Đây là vòng TRANH LUẬN. Đừng vội đồng ý với "Kết quả round trước" nếu bạn thấy chưa thuyết phục.
+- Hãy BẢO VỆ quan điểm chuyên môn của bạn (Sentiment/Valuation/Fundamental) trừ khi có bằng chứng phản bác cực mạnh.
+- Nếu bạn là Valuation Agent và thấy rủi ro cao, hãy tiếp tục cảnh báo.
+- Nếu bạn là Fundamental Agent và thấy tiềm năng tốt, hãy tiếp tục bảo vệ.
+
 Mỗi agent hãy:
-1. XEM XÉT arguments của các agents khác từ round trước
-2. Nếu có arguments thuyết phục → CÓ THỂ update opinion
-3. Nếu vẫn giữ quan điểm → giải thích tại sao không đồng ý với phản biện
-4. Đưa ra recommendation JSON (updated hoặc giữ nguyên)
+1. ĐỌC KỸ arguments của các agents khác.
+2. PHẢN BIỆN (Critique): Chỉ ra điểm yếu hoặc thiếu sót trong lập luận của đối phương.
+3. CẬP NHẬT hoặc BẢO LƯU:
+   - Chỉ thay đổi opinion nếu bị thuyết phục hoàn toàn.
+   - Nếu giữ nguyên, hãy đưa ra lý do mạnh mẽ hơn.
+4. Đưa ra recommendation JSON.
 
 THỨ TỰ: sentiment_agent → valuation_agent → fundamental_agent → debate_orchestrator (đánh giá convergence)
 """
@@ -659,11 +667,32 @@ THỨ TỰ: sentiment_agent → valuation_agent → fundamental_agent → debate
             )
             logger.info(f"📝 Log saved to: {self.debate_logger.get_log_path()}")
 
+        # Convert internal history to schema history
+        schema_history = []
+        for round_summary in debate_history:
+            opinions_dict = {}
+            for agent, op in round_summary.opinions.items():
+                opinions_dict[agent] = {
+                    "action": op.action,
+                    "confidence": op.confidence,
+                    "reasoning": op.reasoning,
+                    "risk_level": op.risk_level,
+                    "target_weight": op.target_weight
+                }
+            
+            schema_history.append(DebateRound(
+                round_number=round_summary.round_number,
+                opinions=opinions_dict,
+                consensus_reached=round_summary.consensus_reached,
+                consensus_action=round_summary.consensus_action
+            ))
+
         return ConsensusResult(
             ticker=ticker,
             final_recommendation=Recommendation(**final_response),
             agent_contributions=agent_contributions,
             debate_summary=debate_summary,
+            debate_history=schema_history,
             confidence_score=final_response.get("confidence", 0.5),
             timestamp=datetime.now().isoformat(),
         )

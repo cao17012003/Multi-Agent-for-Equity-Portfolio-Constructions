@@ -796,6 +796,49 @@
         }
       });
 
+      // Load chat history
+      async function loadChatHistory() {
+        try {
+            const response = await fetch(`${apiBase}/api/chat/history?limit=50`);
+            if (response.ok) {
+                const data = await response.json();
+                if (data.history && data.history.length > 0) {
+                    // Remove welcome message if history exists
+                    chatMessages.innerHTML = '';
+                    
+                    data.history.forEach(item => {
+                        // Add user message
+                        const userMsgDiv = document.createElement("div");
+                        userMsgDiv.className = "message user-message";
+                        userMsgDiv.innerHTML = `
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <strong>Bạn</strong>
+                                    <span class="message-time">${new Date(item.timestamp).toLocaleTimeString("vi-VN")}</span>
+                                </div>
+                                <div class="message-text">${escapeHtml(item.user_message)}</div>
+                            </div>
+                            <div class="message-avatar">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                        `;
+                        chatMessages.appendChild(userMsgDiv);
+                        
+                        // Add bot response
+                        addBotMessageWithAgents(item.bot_response);
+                    });
+                    
+                    scrollToBottom();
+                }
+            }
+        } catch (error) {
+            console.error("Error loading history:", error);
+        }
+      }
+
+      // Load history on startup
+      document.addEventListener('DOMContentLoaded', loadChatHistory);
+
       // Auto focus on input
       userInput.focus();
     </script>

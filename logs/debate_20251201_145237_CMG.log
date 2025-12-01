@@ -1,0 +1,241 @@
+2025-12-01 14:52:37 | INFO     | ================================================================================
+2025-12-01 14:52:37 | INFO     | 🎯 MULTI-ROUND DEBATE SESSION
+2025-12-01 14:52:37 | INFO     |    Ticker: CMG
+2025-12-01 14:52:37 | INFO     |    Session ID: 20251201_145237
+2025-12-01 14:52:37 | INFO     |    Started: 2025-12-01T14:52:37.350034
+2025-12-01 14:52:37 | INFO     |    Log file: /app/logs/debate_20251201_145237_CMG.log
+2025-12-01 14:52:37 | INFO     | ================================================================================
+2025-12-01 14:52:37 | INFO     | Max rounds: 3
+2025-12-01 14:52:37 | INFO     | 
+2025-12-01 14:52:37 | INFO     | ================================================================================
+2025-12-01 14:52:37 | INFO     | 📍 ROUND 1/3
+2025-12-01 14:52:37 | INFO     | ================================================================================
+2025-12-01 14:52:37 | INFO     | DEBUG: Starting run for agent sentiment_agent
+2025-12-01 14:52:37 | INFO     | DEBUG: Starting run for agent valuation_agent
+2025-12-01 14:52:37 | INFO     | DEBUG: Starting run for agent fundamental_agent
+2025-12-01 14:53:01 | INFO     | DEBUG: Run finished for valuation_agent. Messages: 12
+2025-12-01 14:53:01 | INFO     | DEBUG: Msg from valuation_agent: {
+  "action": "SELL",
+  "confidence": 0.90,
+  "target_weight": 0.00,
+  "reasoning": "CMG exhibits po...
+2025-12-01 14:53:01 | INFO     | DEBUG: Agent valuation_agent raw response: {
+  "action": "SELL",
+  "confidence": 0.90,
+  "target_weight": 0.00,
+  "reasoning": "CMG exhibits poor investment metrics: negative Sharpe ratio (-0.60), high volatility (0.37), very high max drawdown (-45%), and negative annual return (-19.86%). These indicate a risky and unstable stock with significant downside potential. SELL recommendation made with high confidence.",
+  "risk_level": "HIGH"
+}
+2025-12-01 14:53:12 | INFO     | DEBUG: Run finished for sentiment_agent. Messages: 12
+2025-12-01 14:53:12 | INFO     | DEBUG: Msg from sentiment_agent: {
+  "action": "HOLD",
+  "confidence": 0.60,
+  "target_weight": 0.08,
+  "reasoning": "Weighted sentim...
+2025-12-01 14:53:12 | INFO     | DEBUG: Agent sentiment_agent raw response: {
+  "action": "HOLD",
+  "confidence": 0.60,
+  "target_weight": 0.08,
+  "reasoning": "Weighted sentiment of 0.34 suggests a slight BUY bias mainly due to successful bond issuance. However, only one news item is available and data reliability is very low (0.2), limiting confidence considerably. The recent sentiment trend is stable, supporting caution. Therefore, HOLD with medium risk and moderate confidence is recommended.",
+  "risk_level": "MEDIUM",
+  "key_factors": [
+    "weighted sentiment 0.34",
+    "positive bond issuance event",
+    "low data reliability 0.2",
+    "limited news coverage",
+    "stable sentiment trend"
+  ]
+}
+2025-12-01 14:54:27 | INFO     | DEBUG: Run finished for fundamental_agent. Messages: 12
+2025-12-01 14:54:27 | INFO     | DEBUG: Msg from fundamental_agent: {
+  "action": "HOLD",
+  "confidence": 0.75,
+  "target_weight": 0.1,
+  "reasoning": "CMG có doanh thu...
+2025-12-01 14:54:27 | INFO     | DEBUG: Agent fundamental_agent raw response: {
+  "action": "HOLD",
+  "confidence": 0.75,
+  "target_weight": 0.1,
+  "reasoning": "CMG có doanh thu tăng trưởng dương nhưng lợi nhuận giảm nhẹ năm 2024. ROE giảm xuống mức 11.4%, biên lợi nhuận ròng còn thấp. Tuy nhiên, dòng tiền hoạt động mạnh với OCF/Net Income lớn hơn 2.3, và FCF dương. Đòn bẩy tài chính đang trong tầm kiểm soát với Debt/Equity 1.15. Các chỉ số tài chính phản ánh hoạt động ổn định nhưng khả năng sinh lời thấp hơn kỳ vọng, do đó giữ vị thế HOLD với rủi ro trung bình.",
+  "risk_level": "MEDIUM",
+  "multi_year_analysis": {
+    "revenue_trend": "2022: 7.61 nghìn tỷ → 2023: 7.51 nghìn tỷ → 2024: 7.93 nghìn tỷ (tăng nhẹ)",
+    "profit_trend": "2022: 301 tỷ → 2023: 324 tỷ → 2024: 312 tỷ (giảm nhẹ)",
+    "roe_trend": "2022: 13.1% → 2023: 12.9% → 2024: 11.4% (giảm nhẹ)",
+    "debt_equity_trend": "Ổn định quanh 1.15"
+  },
+  "latest_metrics": {
+    "roe": "11.4%",
+    "debt_equity": "1.15",
+    "revenue_yoy": "5.7%",
+    "profit_yoy": "-3.8%"
+  },
+  "scores": {
+    "growth_score": 52.7,
+    "health_score": 60.6
+  }
+}
+2025-12-01 14:54:27 | INFO     | 
+   📝 Opinion từ sentiment_agent:
+2025-12-01 14:54:27 | INFO     |       Action: HOLD | Confidence: 0.60
+2025-12-01 14:54:27 | INFO     |       Reasoning: Weighted sentiment of 0.34 suggests a slight BUY bias mainly due to successful bond issuance. However, only one news item is available and data reliability is very low (0.2), limiting confidence consi...
+2025-12-01 14:54:27 | INFO     | 
+   📝 Opinion từ valuation_agent:
+2025-12-01 14:54:27 | INFO     |       Action: SELL | Confidence: 0.90
+2025-12-01 14:54:27 | INFO     |       Reasoning: CMG exhibits poor investment metrics: negative Sharpe ratio (-0.60), high volatility (0.37), very high max drawdown (-45%), and negative annual return (-19.86%). These indicate a risky and unstable st...
+2025-12-01 14:54:27 | INFO     | 
+   📝 Opinion từ fundamental_agent:
+2025-12-01 14:54:27 | INFO     |       Action: HOLD | Confidence: 0.75
+2025-12-01 14:54:27 | INFO     |       Reasoning: CMG có doanh thu tăng trưởng dương nhưng lợi nhuận giảm nhẹ năm 2024. ROE giảm xuống mức 11.4%, biên lợi nhuận ròng còn thấp. Tuy nhiên, dòng tiền hoạt động mạnh với OCF/Net Income lớn hơn 2.3, và FCF...
+2025-12-01 14:54:27 | INFO     | 
+   🔍 Convergence Check:
+2025-12-01 14:54:27 | INFO     |       sentiment_agent: HOLD (0.60)
+2025-12-01 14:54:27 | INFO     |       valuation_agent: SELL (0.90)
+2025-12-01 14:54:27 | INFO     |       fundamental_agent: HOLD (0.75)
+2025-12-01 14:54:27 | INFO     |       Result: ❌ NOT CONVERGED - Chưa convergence: {'HOLD': 2, 'SELL': 1}
+2025-12-01 14:54:27 | INFO     | 
+2025-12-01 14:54:27 | INFO     | ================================================================================
+2025-12-01 14:54:27 | INFO     | 📍 ROUND 2/3
+2025-12-01 14:54:27 | INFO     | ================================================================================
+2025-12-01 14:55:03 | INFO     | 
+💬 [USER] - response
+2025-12-01 14:55:03 | DEBUG    |    Content: 🎯 ROUND 2 - DEBATE & CRITIQUE cho mã CMG
+
+📋 KẾT QUẢ ROUND TRƯỚC:
+
+🔹 sentiment_agent: HOLD (confidence: 60%)
+   Lý do: Weighted sentiment of 0.34 suggests a slight BUY bias mainly due to successful bond issuance. However, only one news item is available and data reliability is very low (0.2), limiting confidence considerably. The recent sentiment trend is stable, supporting caution. Therefore, HOLD with medium risk and moderate confidence is recommended.
+
+🔹 valuation_agent: SELL (confidence: 90%)
+   Lý do: CMG exhibits poor investment metrics: negative Sharpe ratio (-0.60), high volatility (0.37), very high max drawdown (-45%), and negative annual return (-19.86%). These indicate a risky and unstable stock with significant downside potential. SELL recommendation made with high confidence.
+
+🔹 fundamental_agent: HOLD (confidence: 75%)
+   Lý do: CMG có doanh thu tăng trưởng dương nhưng lợi nhuận giảm nhẹ năm 2024. ROE giảm xuống mức 11.4%, biên lợi nhuận ròng còn thấp. Tuy nhiên, dòng tiền hoạt động mạnh với OCF/Net Income lớn hơn 2.3, và FCF dương. Đòn bẩy tài chính đang trong tầm kiểm soát với Debt/Equity 1.15. Các chỉ số tài chính phản ánh hoạt động ổn định nhưng khả năng sinh lời thấp hơn kỳ vọng, do đó giữ vị thế HOLD với rủi ro trung bình.
+
+
+⚠️ QUAN TRỌNG:
+- Đây là vòng TRANH LUẬN. Đừng vội đồng ý với "Kết quả round trước" nếu bạn thấy chưa thuyết phục.
+- Hãy BẢO VỆ quan điểm chuyên môn của bạn (Sentiment/Valuation/Fundamental) trừ khi có bằng chứng phản bác cực mạnh.
+- Nếu bạn là Valuation Agent và thấy rủi ro cao, hãy tiếp tục cảnh báo.
+- Nếu bạn là Fundamental Agent và thấy tiềm năng tốt, hãy tiếp tục bảo vệ.
+
+Mỗi agent hãy:
+1. ĐỌC KỸ arguments của các agents khác.
+2. PHẢN BIỆN (Critique): Chỉ ra điểm yếu hoặc thiếu sót trong lập luận của đối phương.
+3. CẬP NHẬT hoặc BẢO LƯU:
+   - Chỉ thay đổi opinion nếu bị thuyết phục hoàn toàn.
+   - Nếu giữ nguyên, hãy đưa ra lý do mạnh mẽ hơn.
+4. Đưa ra recommendation JSON.
+
+THỨ TỰ: sentiment_agent → valuation_agent → funda... (truncated, total length: 2058)
+2025-12-01 14:55:03 | INFO     | 
+💬 [SENTIMENT_AGENT] - response
+2025-12-01 14:55:03 | DEBUG    |    Content: {
+  "stance": "sentiment_agent",
+  "critique": {
+    "valuation_agent": "Valuation's SELL stance strongly emphasizes poor historical investment metrics and high risk, which are valid for risk-averse short-term traders. However, it may overlook that strong operational cash flow and stable recent sentiment indicate some resilience, suggesting potential for recovery or at least less severe downside.",
+    "fundamental_agent": "Fundamental agent provides a balanced HOLD with decent operating cash flow and controlled leverage despite weak profitability metrics. This aligns well with sentiment's cautious HOLD, but fundamental analysis could further emphasize the stability in cash flow as a mitigating factor against downside risks highlighted by valuation."
+  },
+  "update": {
+    "action": "HOLD",
+    "confidence": 0.65,
+    "target_weight": 0.07,
+    "reasoning": "Sentiment remains cautiously neutral with slight BUY bias but low reliability and limited news. Valuation signals strong risk and downside, while fundamentals show operational stability with cash flow strength but weak profitability. Combined, a HOLD balances risk and operational resilience with moderate confidence and medium risk.",
+    "risk_level": "MEDIUM"
+  }
+}
+2025-12-01 14:55:03 | INFO     | 
+💬 [VALUATION_AGENT] - response
+2025-12-01 14:55:03 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.65,
+  "target_weight": 0.07,
+  "reasoning": "Valuation's SELL focus on poor risk metrics is important, but may underestimate the mitigating effect of CMG's strong operating cash flow and stable sentiment trend. Fundamental emphasizes decent cash flow and controlled leverage despite weaker profitability, which supports operational stability. Sentiment agent maintains HOLD to reflect balanced risks and resilience.",
+  "risk_level": "MEDIUM"
+}
+2025-12-01 14:55:03 | INFO     | 
+💬 [FUNDAMENTAL_AGENT] - response
+2025-12-01 14:55:03 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.70,
+  "target_weight": 0.08,
+  "reasoning": "Fundamental agent acknowledges valuation's concerns on poor investment metrics but highlights CMG's strong operating cash flow with OCF/Net Income > 2.3 and positive FCF. Although profitability metrics like ROE and net margin are low and declining, the stable leverage and operating cash flow stability soften downside risks. Sentiment agent's cautious optimism and valuation agent's moderated SELL to HOLD support a HOLD stance with balanced awareness of risks and operational strength.",
+  "risk_level": "MEDIUM"
+}
+2025-12-01 14:55:03 | INFO     | 
+💬 [DEBATE_ORCHESTRATOR] - response
+2025-12-01 14:55:03 | DEBUG    |    Content: FINAL_CONSENSUS:
+{
+  "action": "HOLD",
+  "confidence": 0.67,
+  "target_weight": 0.07,
+  "reasoning": "Tổng hợp từ 3 agents: Sentiment HOLD, Valuation HOLD, Fundamental HOLD. Cả ba agents thống nhất giữ quan điểm HOLD dựa trên việc cân bằng giữa rủi ro cao từ lịch sử giá thấp và dao động lớn (Valuation), rủi ro trung bình với triển vọng hoạt động ổn định nhờ dòng tiền phi lợi nhuận tốt và đòn bẩy kiểm soát (Fundamental), cùng với dữ liệu tin tức giới hạn và độ tin cậy thấp nhưng xu hướng ổn định (Sentiment). Khuyến nghị HOLD phản ánh sự thận trọng trong ngắn hạn đồng thời công nhận yếu tố ổn định quan trọng về tài chính cơ bản.",
+  "risk_level": "MEDIUM",
+  "debate_summary": "Sentiment: HOLD (confidence 0.65), Valuation: HOLD (confidence 0.65), Fundamental: HOLD (confidence 0.70). Các agents đồng thuận duy trì HOLD với phân tích bổ sung về điểm yếu trong thị trường giá nhưng bù lại có sự ổn định về dòng tiền và đòn bẩy, cân bằng giữa rủi ro và tiềm năng phục hồi.",
+  "consensus_score": 1.0
+}
+2025-12-01 14:55:03 | INFO     | 
+💬 [SENTIMENT_AGENT] - response
+2025-12-01 14:55:03 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.67,
+  "target_weight": 0.07,
+  "reasoning": "Tổng hợp từ 3 agents: Sentiment HOLD, Valuation HOLD, Fundamental HOLD. Cả ba agents thống nhất giữ quan điểm HOLD dựa trên sự cân bằng giữa rủi ro cao từ biến động giá và hiệu suất kém (Valuation), triển vọng hoạt động ổn định với dòng tiền doanh nghiệp và đòn bẩy kiểm soát được (Fundamental), và dữ liệu tin tức giới hạn cùng độ tin cậy thấp nhưng xu hướng ổn định (Sentiment). Khuyến nghị HOLD thể hiện sự thận trọng trong ngắn hạn đồng thời công nhận các yếu tố tài chính cơ bản ổn định.",
+  "risk_level": "MEDIUM",
+  "key_factors": [
+    "rủi ro cao từ lịch sử giá và volatility (Valuation)",
+    "dòng tiền hoạt động mạnh và đòn bẩy kiểm soát tốt (Fundamental)",
+    "dữ liệu sentiment giới hạn, độ tin cậy thấp, xu hướng ổn định (Sentiment)"
+  ]
+}
+2025-12-01 14:55:03 | INFO     | 
+💬 [VALUATION_AGENT] - response
+2025-12-01 14:55:03 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.67,
+  "target_weight": 0.07,
+  "reasoning": "Consensus from 3 agents is HOLD based on balancing high price volatility and poor returns (Valuation), stable operating cash flow and controlled leverage (Fundamental), and limited but stable sentiment data with low reliability (Sentiment). This reflects caution in the short term with recognition of solid financial fundamentals.",
+  "risk_level": "MEDIUM",
+  "key_factors": [
+    "High risk and volatility from historical price data (Valuation)",
+    "Strong operational cash flow and stable leverage (Fundamental)",
+    "Limited sentiment data with low reliability but stable trend (Sentiment)"
+  ]
+}
+2025-12-01 14:55:03 | INFO     | 
+💬 [FUNDAMENTAL_AGENT] - response
+2025-12-01 14:55:03 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.67,
+  "target_weight": 0.07,
+  "reasoning": "Consensus HOLD dựa trên sự cân bằng giữa rủi ro giá và hiệu suất kém (Valuation), điểm mạnh về dòng tiền hoạt động và đòn bẩy được kiểm soát (Fundamental), cùng với dữ liệu sentiment hạn chế, độ tin cậy thấp nhưng xu hướng ổn định (Sentiment). Khuyến nghị thể hiện thận trọng trong ngắn hạn và nhận ra nền tảng tài chính cơ bản vững chắc.",
+  "risk_level": "MEDIUM"
+}
+2025-12-01 14:55:03 | INFO     | 
+   📝 Opinion từ valuation_agent:
+2025-12-01 14:55:03 | INFO     |       Action: HOLD | Confidence: 0.67
+2025-12-01 14:55:03 | INFO     |       Reasoning: Consensus from 3 agents is HOLD based on balancing high price volatility and poor returns (Valuation), stable operating cash flow and controlled leverage (Fundamental), and limited but stable sentimen...
+2025-12-01 14:55:03 | INFO     | 
+   📝 Opinion từ fundamental_agent:
+2025-12-01 14:55:03 | INFO     |       Action: HOLD | Confidence: 0.67
+2025-12-01 14:55:03 | INFO     |       Reasoning: Consensus HOLD dựa trên sự cân bằng giữa rủi ro giá và hiệu suất kém (Valuation), điểm mạnh về dòng tiền hoạt động và đòn bẩy được kiểm soát (Fundamental), cùng với dữ liệu sentiment hạn chế, độ tin c...
+2025-12-01 14:55:03 | INFO     | 
+   📝 Opinion từ sentiment_agent:
+2025-12-01 14:55:03 | INFO     |       Action: HOLD | Confidence: 0.67
+2025-12-01 14:55:03 | INFO     |       Reasoning: Tổng hợp từ 3 agents: Sentiment HOLD, Valuation HOLD, Fundamental HOLD. Cả ba agents thống nhất giữ quan điểm HOLD dựa trên sự cân bằng giữa rủi ro cao từ biến động giá và hiệu suất kém (Valuation), t...
+2025-12-01 14:55:03 | INFO     | 
+   🔍 Convergence Check:
+2025-12-01 14:55:03 | INFO     |       valuation_agent: HOLD (0.67)
+2025-12-01 14:55:03 | INFO     |       fundamental_agent: HOLD (0.67)
+2025-12-01 14:55:03 | INFO     |       sentiment_agent: HOLD (0.67)
+2025-12-01 14:55:03 | INFO     |       Result: ✅ CONVERGED - UNANIMOUS: 3/3 agents đồng thuận HOLD
+2025-12-01 14:55:03 | INFO     | 
+2025-12-01 14:55:03 | INFO     | ================================================================================
+2025-12-01 14:55:03 | INFO     | 🏁 FINAL RESULT
+2025-12-01 14:55:03 | INFO     | ================================================================================
+2025-12-01 14:55:03 | INFO     |    Action: HOLD
+2025-12-01 14:55:03 | INFO     |    Confidence: 0.67
+2025-12-01 14:55:03 | INFO     |    Total Rounds: 2
+2025-12-01 14:55:03 | INFO     |    Duration: 146.20s
+2025-12-01 14:55:03 | INFO     |    Reasoning: Tổng hợp từ 3 agents: Sentiment HOLD, Valuation HOLD, Fundamental HOLD. Cả ba agents thống nhất giữ quan điểm HOLD dựa trên việc cân bằng giữa rủi ro cao từ lịch sử giá thấp và dao động lớn (Valuation), rủi ro trung bình với triển vọng hoạt động ổn định nhờ dòng tiền phi lợi nhuận tốt và đòn bẩy kiểm soát (Fundamental), cùng với dữ liệu tin tức giới hạn và độ tin cậy thấp nhưng xu hướng ổn định (Sentiment). Khuyến nghị HOLD phản ánh sự thận trọng trong ngắn hạn đồng thời công nhận yếu tố ổn định quan trọng về tài chính cơ bản.
+2025-12-01 14:55:03 | INFO     | ================================================================================

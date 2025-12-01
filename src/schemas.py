@@ -84,12 +84,20 @@ class AgentResponse(BaseModel):
     supporting_data: Dict[str, Any] = Field(default={}, description="Dữ liệu hỗ trợ")
     timestamp: str = Field(..., description="Thời gian phân tích")
 
+class DebateRound(BaseModel):
+    """Schema cho một vòng tranh luận"""
+    round_number: int
+    opinions: Dict[str, Dict[str, Any]] = Field(..., description="Ý kiến của các agent trong vòng này")
+    consensus_reached: bool = Field(..., description="Đã đạt đồng thuận chưa")
+    consensus_action: Optional[str] = Field(None, description="Hành động đồng thuận nếu có")
+
 class ConsensusResult(BaseModel):
     """Schema cho kết quả đồng thuận"""
     ticker: str = Field(..., description="Mã chứng khoán")
     final_recommendation: Recommendation = Field(..., description="Khuyến nghị cuối cùng")
     agent_contributions: List[AgentResponse] = Field(..., description="Đóng góp của các agent")
     debate_summary: str = Field(..., description="Tóm tắt tranh luận")
+    debate_history: List[DebateRound] = Field(default=[], description="Lịch sử chi tiết các vòng tranh luận")
     confidence_score: float = Field(..., description="Điểm tin cậy tổng thể")
     timestamp: str = Field(..., description="Thời gian tạo kết quả")
 

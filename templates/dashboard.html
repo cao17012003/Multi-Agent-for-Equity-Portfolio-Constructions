@@ -413,9 +413,21 @@
         };
 
         ws.onmessage = (event) => {
-          const data = JSON.parse(event.data);
-          updateDashboard(data);
+          try {
+            const data = JSON.parse(event.data);
+            if (typeof updateDashboard === "function") {
+                updateDashboard(data);
+            }
+          } catch (e) {
+            console.warn("Error handling WS message:", e);
+          }
         };
+      }
+
+      // Handle WebSocket updates
+      function updateDashboard(data) {
+        console.log("WS Update:", data);
+        // Implement real-time updates here if needed
       }
 
       // Fetch system status từ dashboard service
@@ -450,18 +462,22 @@
       let fullAnalysisData = {};
 
       // Fetch analyses từ dashboard service (CHỈ DỮ LIỆU THỰC)
+      let lastAnalysesHash = "";
+      
       async function fetchAnalyses() {
+        console.log("Fetching analyses...");
         try {
           const response = await fetch(`${apiBase}/api/analyses?limit=10`);
           const payload = await response.json();
-          console.log("📊 Analyses response:", payload);
           const analyses = payload.analyses || [];
 
-          // Lưu dữ liệu đầy đủ để hiển thị chi tiết
-          for (const analysis of analyses) {
-            // Tìm full data từ database nếu cần
-            fullAnalysisData[analysis.ticker] = analysis;
+          // Simple hash check to avoid re-rendering if data hasn't changed
+          const currentHash = JSON.stringify(analyses.map(a => a.ticker + a.timestamp + a.action));
+          if (currentHash === lastAnalysesHash) {
+            console.log("Analyses data unchanged, skipping render");
+            return;
           }
+          lastAnalysesHash = currentHash;
 
           console.log(`✅ Tổng cộng ${analyses.length} phân tích để hiển thị`);
           updateAnalyses({ analyses });
@@ -472,7 +488,8 @@
           }
         } catch (error) {
           console.error("❌ Error fetching analyses:", error);
-          updateAnalyses({ analyses: [] });
+          // Only clear if it's a hard error, otherwise keep old data
+          // updateAnalyses({ analyses: [] }); 
         }
       }
 
@@ -737,6 +754,46 @@
         document.getElementById("recent-analyses").innerHTML = analysesHtml;
       }
 
+      // Render lịch sử tranh luận
+      function renderDebateHistory(history) {
+        if (!history || history.length === 0) return "";
+
+        let html = '<div class="mt-4 mb-3"><h5 style="color: var(--text-primary); border-bottom: 2px solid var(--border-color); padding-bottom: 10px;">📜 Diễn biến tranh luận chi tiết</h5></div>';
+        
+        history.forEach(round => {
+            html += `
+                <div class="card mb-3" style="background: var(--card-bg); border: 1px solid var(--border-color);">
+                    <div class="card-header d-flex justify-content-between align-items-center" style="background: rgba(255, 255, 255, 0.05);">
+                        <strong style="color: var(--primary-color);">📍 Round ${round.round_number}</strong>
+                        ${round.consensus_reached ? '<span class="badge bg-success">Đồng thuận</span>' : ''}
+                    </div>
+                    <div class="card-body">
+            `;
+            
+            // Render opinions for this round
+            for (const [agentName, opinion] of Object.entries(round.opinions)) {
+                 const badgeClass = opinion.action === 'BUY' ? 'badge-buy' : (opinion.action === 'SELL' ? 'badge-sell' : 'badge-hold');
+                 const agentIcon = agentName.includes('sentiment') ? 'bi-chat-dots-fill' : (agentName.includes('valuation') ? 'bi-graph-up-arrow' : 'bi-building');
+                 
+                 html += `
+                    <div class="mb-3 p-3" style="border-left: 3px solid var(--border-color); background: rgba(0,0,0,0.1); border-radius: 4px;">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <strong style="text-transform: capitalize;">
+                                <i class="bi ${agentIcon} me-1"></i> ${agentName.replace('_agent', '')}
+                            </strong>
+                            <span class="ticker-badge ${badgeClass}">${opinion.action} (${(opinion.confidence * 100).toFixed(0)}%)</span>
+                        </div>
+                        <div class="text-muted small" style="line-height: 1.5;">${opinion.reasoning}</div>
+                    </div>
+                 `;
+            }
+            
+            html += `</div></div>`;
+        });
+        
+        return html;
+      }
+
       // Hiển thị chi tiết phân tích từng agent
       function showAnalysisDetail(ticker) {
         const analysis = fullAnalysisData[ticker];
@@ -816,6 +873,10 @@
                         ).toFixed(1)}%</strong>
                     </div>
                 </div>
+                </div>
+                
+                <!-- Debate History -->
+                ${renderDebateHistory(analysis.debate_history)}
             `;
 
         // Sentiment Agent
@@ -1097,8 +1158,15 @@
       initWebSocket();
       refreshData();
 
-      // Auto refresh every 5 seconds
-      setInterval(refreshData, 5000);
+      // Auto refresh intervals
+      // Status: every 30 minutes
+      setInterval(fetchStatus, 1800000);
+      
+      // Portfolio (Price API): every 30 minutes
+      setInterval(fetchPortfolio, 1800000);
+      
+      // Analyses (Agent API): every 1 hour
+      setInterval(fetchAnalyses, 3600000);
     </script>
   </body>
 </html>

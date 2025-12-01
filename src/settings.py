@@ -160,7 +160,7 @@ AUTOGEN_CONFIG = {
 # Cấu hình Qdrant Vector Database (cho Fundamental Agent RAG)
 # ------------------------------------------------------------------ #
 QDRANT_CONFIG = {
-    "url": os.getenv("QDRANT_URL", "http://localhost:6333"),
+    "url": os.getenv("QDRANT_URL", "https://9a7aa9edd118.ngrok-free.app/dashboard#/collections"),
     "collection": os.getenv("QDRANT_COLLECTION", "rag_chunks"),
     "embedding_model": os.getenv("QDRANT_EMBEDDING_MODEL", "text-embedding-3-small"),
     "embedding_dims": int(os.getenv("QDRANT_EMBEDDING_DIMS", "1536")),

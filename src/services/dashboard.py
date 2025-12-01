@@ -89,7 +89,21 @@ async def startup_event():
         db_connection.autocommit = (
             True  # Enable autocommit to avoid transaction abort issues
         )
-        logger.info("✅ PostgreSQL connected")
+        
+        # Initialize chat_history table
+        with db_connection.cursor() as cursor:
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS chat_history (
+                    id SERIAL PRIMARY KEY,
+                    user_message TEXT NOT NULL,
+                    bot_response JSONB NOT NULL,
+                    ticker VARCHAR(10),
+                    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+                CREATE INDEX IF NOT EXISTS idx_chat_timestamp ON chat_history(timestamp DESC);
+            """)
+            
+        logger.info("✅ PostgreSQL connected and chat_history initialized")
 
     except Exception as e:
         logger.error(f"❌ Connection error: {e}")
@@ -592,7 +606,7 @@ async def chat_analyze(request: ChatRequest):
         response = await http_client.post(
             f"{orchestrator_url}/analyze",
             json={"ticker": ticker, "risk_profile": "risk_neutral"},
-            timeout=60.0,
+            timeout=300.0,
         )
 
         if response.status_code != 200:
@@ -605,8 +619,8 @@ async def chat_analyze(request: ChatRequest):
         task_id = task_data.get("task_id")
         logger.info(f"📋 Task started: {task_id}")
 
-        # Poll for task completion (wait up to 60 seconds)
-        max_attempts = 60
+        # Poll for task completion (wait up to 300 seconds)
+        max_attempts = 300
         for attempt in range(max_attempts):
             await asyncio.sleep(1)
 
@@ -623,18 +637,20 @@ async def chat_analyze(request: ChatRequest):
                     if result and isinstance(result, list) and len(result) > 0:
                         # Return first result (single ticker analysis)
                         logger.info(f"✅ Analysis completed for {ticker}")
-                        return result[0]
-                    else:
-                        raise HTTPException(
-                            status_code=500, detail="No analysis result returned"
-                        )
-                elif status == "error":
-                    error_msg = task_status.get("error", "Unknown error")
-                    raise HTTPException(status_code=500, detail=error_msg)
-                # else: still running, continue polling
+        # Save to chat history
+        try:
+            with db_connection.cursor() as cursor:
+                cursor.execute(
+                    """
+                    INSERT INTO chat_history (user_message, bot_response, ticker)
+                    VALUES (%s, %s, %s)
+                    """,
+                    (request.message, json.dumps(result[0]), ticker)
+                )
+        except Exception as e:
+            logger.error(f"Error saving chat history: {e}")
 
-        # Timeout
-        raise HTTPException(status_code=408, detail="Analysis timeout after 60 seconds")
+        return result[0]
 
     except HTTPException:
         raise
@@ -643,6 +659,39 @@ async def chat_analyze(request: ChatRequest):
         import traceback
 
         traceback.print_exc()
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/api/chat/history")
+async def get_chat_history(limit: int = 50):
+    """Get chat history"""
+    try:
+        with db_connection.cursor(cursor_factory=RealDictCursor) as cursor:
+            cursor.execute(
+                """
+                SELECT user_message, bot_response, ticker, timestamp
+                FROM chat_history
+                ORDER BY timestamp ASC
+                LIMIT %s
+                """,
+                (limit,)
+            )
+            history = cursor.fetchall()
+            
+            # Format history
+            formatted_history = []
+            for item in history:
+                formatted_history.append({
+                    "user_message": item["user_message"],
+                    "bot_response": item["bot_response"], # Already JSONB, psycopg2 handles it
+                    "ticker": item["ticker"],
+                    "timestamp": item["timestamp"].isoformat()
+                })
+                
+            return {"history": formatted_history}
+            
+    except Exception as e:
+        logger.error(f"Error getting chat history: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 

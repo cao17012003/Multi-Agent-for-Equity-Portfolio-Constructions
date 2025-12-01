@@ -1,0 +1,290 @@
+2025-12-01 14:57:50 | INFO     | ================================================================================
+2025-12-01 14:57:50 | INFO     | 🎯 MULTI-ROUND DEBATE SESSION
+2025-12-01 14:57:50 | INFO     |    Ticker: CTR
+2025-12-01 14:57:50 | INFO     |    Session ID: 20251201_145750
+2025-12-01 14:57:50 | INFO     |    Started: 2025-12-01T14:57:50.221841
+2025-12-01 14:57:50 | INFO     |    Log file: /app/logs/debate_20251201_145750_CTR.log
+2025-12-01 14:57:50 | INFO     | ================================================================================
+2025-12-01 14:57:50 | INFO     | Max rounds: 3
+2025-12-01 14:57:50 | INFO     | 
+2025-12-01 14:57:50 | INFO     | ================================================================================
+2025-12-01 14:57:50 | INFO     | 📍 ROUND 1/3
+2025-12-01 14:57:50 | INFO     | ================================================================================
+2025-12-01 14:57:50 | INFO     | DEBUG: Starting run for agent sentiment_agent
+2025-12-01 14:57:50 | INFO     | DEBUG: Starting run for agent valuation_agent
+2025-12-01 14:57:50 | INFO     | DEBUG: Starting run for agent fundamental_agent
+2025-12-01 14:58:00 | ERROR    | ❌ ERROR: Error in independent analysis for valuation_agent: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 194843, Requested 14066. Please try again in 2.672s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback:
+Traceback (most recent call last):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_chat_agent_container.py", line 133, in handle_request
+    async for msg in self._agent.on_messages_stream(self._message_buffer, ctx.cancellation_token):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 991, in on_messages_stream
+    async for output_event in self._process_model_result(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1303, in _process_model_result
+    async for reflection_response in cls._reflect_on_tool_use_flow(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1450, in _reflect_on_tool_use_flow
+    reflection_result = await model_client.create(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_ext/models/openai/_openai_client.py", line 704, in create
+    result: Union[ParsedChatCompletion[BaseModel], ChatCompletion] = await future
+                                                                     ^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2672, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 194843, Requested 14066. Please try again in 2.672s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+
+2025-12-01 14:58:00 | ERROR    | RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 194843, Requested 14066. Please try again in 2.672s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback:
+Traceback (most recent call last):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_chat_agent_container.py", line 133, in handle_request
+    async for msg in self._agent.on_messages_stream(self._message_buffer, ctx.cancellation_token):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 991, in on_messages_stream
+    async for output_event in self._process_model_result(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1303, in _process_model_result
+    async for reflection_response in cls._reflect_on_tool_use_flow(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1450, in _reflect_on_tool_use_flow
+    reflection_result = await model_client.create(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_ext/models/openai/_openai_client.py", line 704, in create
+    result: Union[ParsedChatCompletion[BaseModel], ChatCompletion] = await future
+                                                                     ^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2672, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 194843, Requested 14066. Please try again in 2.672s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback (most recent call last):
+  File "/app/src/agents/debate.py", line 274, in _run_single_agent_round1
+    result = await team.run(task=task)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_base_group_chat.py", line 340, in run
+    async for message in self.run_stream(
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_base_group_chat.py", line 554, in run_stream
+    raise RuntimeError(str(message.error))
+RuntimeError: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 194843, Requested 14066. Please try again in 2.672s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback:
+Traceback (most recent call last):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_chat_agent_container.py", line 133, in handle_request
+    async for msg in self._agent.on_messages_stream(self._message_buffer, ctx.cancellation_token):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 991, in on_messages_stream
+    async for output_event in self._process_model_result(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1303, in _process_model_result
+    async for reflection_response in cls._reflect_on_tool_use_flow(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1450, in _reflect_on_tool_use_flow
+    reflection_result = await model_client.create(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_ext/models/openai/_openai_client.py", line 704, in create
+    result: Union[ParsedChatCompletion[BaseModel], ChatCompletion] = await future
+                                                                     ^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2672, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 194843, Requested 14066. Please try again in 2.672s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+
+2025-12-01 14:58:02 | ERROR    | ❌ ERROR: Error in independent analysis for sentiment_agent: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 190130, Requested 16160. Please try again in 1.887s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback:
+Traceback (most recent call last):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_chat_agent_container.py", line 133, in handle_request
+    async for msg in self._agent.on_messages_stream(self._message_buffer, ctx.cancellation_token):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 991, in on_messages_stream
+    async for output_event in self._process_model_result(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1303, in _process_model_result
+    async for reflection_response in cls._reflect_on_tool_use_flow(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1450, in _reflect_on_tool_use_flow
+    reflection_result = await model_client.create(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_ext/models/openai/_openai_client.py", line 704, in create
+    result: Union[ParsedChatCompletion[BaseModel], ChatCompletion] = await future
+                                                                     ^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2672, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 190130, Requested 16160. Please try again in 1.887s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+
+2025-12-01 14:58:02 | ERROR    | RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 190130, Requested 16160. Please try again in 1.887s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback:
+Traceback (most recent call last):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_chat_agent_container.py", line 133, in handle_request
+    async for msg in self._agent.on_messages_stream(self._message_buffer, ctx.cancellation_token):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 991, in on_messages_stream
+    async for output_event in self._process_model_result(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1303, in _process_model_result
+    async for reflection_response in cls._reflect_on_tool_use_flow(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1450, in _reflect_on_tool_use_flow
+    reflection_result = await model_client.create(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_ext/models/openai/_openai_client.py", line 704, in create
+    result: Union[ParsedChatCompletion[BaseModel], ChatCompletion] = await future
+                                                                     ^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2672, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 190130, Requested 16160. Please try again in 1.887s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback (most recent call last):
+  File "/app/src/agents/debate.py", line 274, in _run_single_agent_round1
+    result = await team.run(task=task)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_base_group_chat.py", line 340, in run
+    async for message in self.run_stream(
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_base_group_chat.py", line 554, in run_stream
+    raise RuntimeError(str(message.error))
+RuntimeError: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 190130, Requested 16160. Please try again in 1.887s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback:
+Traceback (most recent call last):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_chat_agent_container.py", line 133, in handle_request
+    async for msg in self._agent.on_messages_stream(self._message_buffer, ctx.cancellation_token):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 991, in on_messages_stream
+    async for output_event in self._process_model_result(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1303, in _process_model_result
+    async for reflection_response in cls._reflect_on_tool_use_flow(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1450, in _reflect_on_tool_use_flow
+    reflection_result = await model_client.create(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_ext/models/openai/_openai_client.py", line 704, in create
+    result: Union[ParsedChatCompletion[BaseModel], ChatCompletion] = await future
+                                                                     ^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2672, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 190130, Requested 16160. Please try again in 1.887s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+
+2025-12-01 15:00:06 | INFO     | DEBUG: Run finished for fundamental_agent. Messages: 12
+2025-12-01 15:00:06 | INFO     | DEBUG: Msg from fundamental_agent: {
+  "action": "HOLD",
+  "confidence": 0.70,
+  "target_weight": 0.10,
+  "reasoning": "CTR ghi nhận tă...
+2025-12-01 15:00:06 | INFO     | DEBUG: Agent fundamental_agent raw response: {
+  "action": "HOLD",
+  "confidence": 0.70,
+  "target_weight": 0.10,
+  "reasoning": "CTR ghi nhận tăng trưởng doanh thu và lợi nhuận ổn định trong giai đoạn 2022-2024 với doanh thu tăng 10.9% YoY và lợi nhuận sau thuế tăng 2.6% YoY năm 2024. ROE cao 27.9% cho thấy hiệu quả sử dụng vốn vượt trội nhưng đòn bẩy tài chính cao với Debt/Equity 2.81 gây rủi ro cao đáng chú ý. Biên lợi nhuận gộp thấp 7% nhưng biên lợi nhuận hoạt động và ròng giữ ở mức khá 5.7% và 4.3%. Dòng tiền hoạt động tích cực với OCF/Net Income ở mức 1.84 và FCF dương giúp duy trì thanh khoản và khả năng tái đầu tư. Dữ liệu đầy đủ và không có cảnh báo lớn về thiếu sót. Tổng thể, khuyến nghị HOLD với rủi ro trung bình do tiềm năng tăng trưởng song hành rủi ro đòn bẩy.",
+  "risk_level": "MEDIUM",
+  "multi_year_analysis": {
+    "revenue_trend": "2022: 9,467 tỷ → 2023: 11,370 tỷ → 2024: 12,610 tỷ (xu hướng tăng)",
+    "profit_trend": "2022: 455 tỷ → 2023: 524 tỷ → 2024: 538 tỷ (xu hướng tăng)",
+    "roe_trend": "2022: 30.2% → 2023: 28.6% → 2024: 27.9% (giảm nhẹ)",
+    "debt_equity_trend": "Tăng cao lên 2.81 năm 2024, cảnh báo rủi ro đòn bẩy"
+  },
+  "latest_metrics": {
+    "roe": "27.9%",
+    "debt_equity": "2.81",
+    "revenue_yoy": "10.9%",
+    "profit_yoy": "2.6%"
+  },
+  "scores": {
+    "growth_score": 78.2,
+    "health_score": 38.8
+  }
+}
+2025-12-01 15:00:06 | INFO     | 
+   📝 Opinion từ sentiment_agent:
+2025-12-01 15:00:06 | INFO     |       Action: HOLD | Confidence: 0.30
+2025-12-01 15:00:06 | INFO     |       Reasoning: Không đủ dữ liệu để phân tích...
+2025-12-01 15:00:06 | INFO     | 
+   📝 Opinion từ valuation_agent:
+2025-12-01 15:00:06 | INFO     |       Action: HOLD | Confidence: 0.30
+2025-12-01 15:00:06 | INFO     |       Reasoning: Không đủ dữ liệu để phân tích...
+2025-12-01 15:00:06 | INFO     | 
+   📝 Opinion từ fundamental_agent:
+2025-12-01 15:00:06 | INFO     |       Action: HOLD | Confidence: 0.70
+2025-12-01 15:00:06 | INFO     |       Reasoning: CTR ghi nhận tăng trưởng doanh thu và lợi nhuận ổn định trong giai đoạn 2022-2024 với doanh thu tăng 10.9% YoY và lợi nhuận sau thuế tăng 2.6% YoY năm 2024. ROE cao 27.9% cho thấy hiệu quả sử dụng vốn...
+2025-12-01 15:00:06 | INFO     | 
+   🔍 Convergence Check:
+2025-12-01 15:00:06 | INFO     |       sentiment_agent: HOLD (0.30)
+2025-12-01 15:00:06 | INFO     |       valuation_agent: HOLD (0.30)
+2025-12-01 15:00:06 | INFO     |       fundamental_agent: HOLD (0.70)
+2025-12-01 15:00:06 | INFO     |       Result: ✅ CONVERGED - UNANIMOUS: 3/3 agents đồng thuận HOLD
+2025-12-01 15:00:06 | INFO     | 
+2025-12-01 15:00:06 | INFO     | ================================================================================
+2025-12-01 15:00:06 | INFO     | 🏁 FINAL RESULT
+2025-12-01 15:00:06 | INFO     | ================================================================================
+2025-12-01 15:00:06 | INFO     |    Action: HOLD
+2025-12-01 15:00:06 | INFO     |    Confidence: 0.43
+2025-12-01 15:00:06 | INFO     |    Total Rounds: 1
+2025-12-01 15:00:06 | INFO     |    Duration: 136.31s
+2025-12-01 15:00:06 | INFO     |    Reasoning: [Multi-Round Consensus] Không đủ dữ liệu để phân tích | Không đủ dữ liệu để phân tích
+2025-12-01 15:00:06 | INFO     | ================================================================================

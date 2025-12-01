@@ -1,0 +1,395 @@
+2025-12-01 15:03:59 | INFO     | ================================================================================
+2025-12-01 15:03:59 | INFO     | 🎯 MULTI-ROUND DEBATE SESSION
+2025-12-01 15:03:59 | INFO     |    Ticker: VMS
+2025-12-01 15:03:59 | INFO     |    Session ID: 20251201_150359
+2025-12-01 15:03:59 | INFO     |    Started: 2025-12-01T15:03:59.493116
+2025-12-01 15:03:59 | INFO     |    Log file: /app/logs/debate_20251201_150359_VMS.log
+2025-12-01 15:03:59 | INFO     | ================================================================================
+2025-12-01 15:03:59 | INFO     | Max rounds: 3
+2025-12-01 15:03:59 | INFO     | 
+2025-12-01 15:03:59 | INFO     | ================================================================================
+2025-12-01 15:03:59 | INFO     | 📍 ROUND 1/3
+2025-12-01 15:03:59 | INFO     | ================================================================================
+2025-12-01 15:03:59 | INFO     | DEBUG: Starting run for agent sentiment_agent
+2025-12-01 15:03:59 | INFO     | DEBUG: Starting run for agent valuation_agent
+2025-12-01 15:03:59 | INFO     | DEBUG: Starting run for agent fundamental_agent
+2025-12-01 15:04:15 | ERROR    | ❌ ERROR: Error in independent analysis for fundamental_agent: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 188450, Requested 46299. Please try again in 10.424s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback:
+Traceback (most recent call last):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_chat_agent_container.py", line 133, in handle_request
+    async for msg in self._agent.on_messages_stream(self._message_buffer, ctx.cancellation_token):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 953, in on_messages_stream
+    async for inference_output in self._call_llm(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1109, in _call_llm
+    model_result = await model_client.create(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_ext/models/openai/_openai_client.py", line 704, in create
+    result: Union[ParsedChatCompletion[BaseModel], ChatCompletion] = await future
+                                                                     ^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2672, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 188450, Requested 46299. Please try again in 10.424s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+
+2025-12-01 15:04:15 | ERROR    | RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 188450, Requested 46299. Please try again in 10.424s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback:
+Traceback (most recent call last):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_chat_agent_container.py", line 133, in handle_request
+    async for msg in self._agent.on_messages_stream(self._message_buffer, ctx.cancellation_token):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 953, in on_messages_stream
+    async for inference_output in self._call_llm(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1109, in _call_llm
+    model_result = await model_client.create(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_ext/models/openai/_openai_client.py", line 704, in create
+    result: Union[ParsedChatCompletion[BaseModel], ChatCompletion] = await future
+                                                                     ^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2672, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 188450, Requested 46299. Please try again in 10.424s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback (most recent call last):
+  File "/app/src/agents/debate.py", line 274, in _run_single_agent_round1
+    result = await team.run(task=task)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_base_group_chat.py", line 340, in run
+    async for message in self.run_stream(
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_base_group_chat.py", line 554, in run_stream
+    raise RuntimeError(str(message.error))
+RuntimeError: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 188450, Requested 46299. Please try again in 10.424s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback:
+Traceback (most recent call last):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_chat_agent_container.py", line 133, in handle_request
+    async for msg in self._agent.on_messages_stream(self._message_buffer, ctx.cancellation_token):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 953, in on_messages_stream
+    async for inference_output in self._call_llm(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1109, in _call_llm
+    model_result = await model_client.create(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_ext/models/openai/_openai_client.py", line 704, in create
+    result: Union[ParsedChatCompletion[BaseModel], ChatCompletion] = await future
+                                                                     ^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2672, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 188450, Requested 46299. Please try again in 10.424s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+
+2025-12-01 15:04:18 | ERROR    | ❌ ERROR: Error in independent analysis for sentiment_agent: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 193719, Requested 18074. Please try again in 3.537s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback:
+Traceback (most recent call last):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_chat_agent_container.py", line 133, in handle_request
+    async for msg in self._agent.on_messages_stream(self._message_buffer, ctx.cancellation_token):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 953, in on_messages_stream
+    async for inference_output in self._call_llm(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1109, in _call_llm
+    model_result = await model_client.create(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_ext/models/openai/_openai_client.py", line 704, in create
+    result: Union[ParsedChatCompletion[BaseModel], ChatCompletion] = await future
+                                                                     ^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2672, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 193719, Requested 18074. Please try again in 3.537s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+
+2025-12-01 15:04:18 | ERROR    | RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 193719, Requested 18074. Please try again in 3.537s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback:
+Traceback (most recent call last):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_chat_agent_container.py", line 133, in handle_request
+    async for msg in self._agent.on_messages_stream(self._message_buffer, ctx.cancellation_token):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 953, in on_messages_stream
+    async for inference_output in self._call_llm(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1109, in _call_llm
+    model_result = await model_client.create(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_ext/models/openai/_openai_client.py", line 704, in create
+    result: Union[ParsedChatCompletion[BaseModel], ChatCompletion] = await future
+                                                                     ^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2672, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 193719, Requested 18074. Please try again in 3.537s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback (most recent call last):
+  File "/app/src/agents/debate.py", line 274, in _run_single_agent_round1
+    result = await team.run(task=task)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_base_group_chat.py", line 340, in run
+    async for message in self.run_stream(
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_base_group_chat.py", line 554, in run_stream
+    raise RuntimeError(str(message.error))
+RuntimeError: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 193719, Requested 18074. Please try again in 3.537s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+Traceback:
+Traceback (most recent call last):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/teams/_group_chat/_chat_agent_container.py", line 133, in handle_request
+    async for msg in self._agent.on_messages_stream(self._message_buffer, ctx.cancellation_token):
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 953, in on_messages_stream
+    async for inference_output in self._call_llm(
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_agentchat/agents/_assistant_agent.py", line 1109, in _call_llm
+    model_result = await model_client.create(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/autogen_ext/models/openai/_openai_client.py", line 704, in create
+    result: Union[ParsedChatCompletion[BaseModel], ChatCompletion] = await future
+                                                                     ^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2672, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1794, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/local/lib/python3.12/site-packages/openai/_base_client.py", line 1594, in request
+    raise self._make_status_error_from_response(err.response) from None
+
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4.1-mini in organization org-MKjagF7VS23qhH6l3Ladkwlt on tokens per min (TPM): Limit 200000, Used 193719, Requested 18074. Please try again in 3.537s. Visit https://platform.openai.com/account/rate-limits to learn more.', 'type': 'tokens', 'param': None, 'code': 'rate_limit_exceeded'}}
+
+2025-12-01 15:04:57 | INFO     | DEBUG: Run finished for valuation_agent. Messages: 12
+2025-12-01 15:04:57 | INFO     | DEBUG: Msg from valuation_agent: {
+  "action": "BUY",
+  "confidence": 0.85,
+  "target_weight": 0.25,
+  "reasoning": "VMS exhibits a s...
+2025-12-01 15:04:57 | INFO     | DEBUG: Agent valuation_agent raw response: {
+  "action": "BUY",
+  "confidence": 0.85,
+  "target_weight": 0.25,
+  "reasoning": "VMS exhibits a strong annual return (92.7%) and excellent Sharpe ratio (0.95), reflecting very favorable risk-adjusted performance. Despite high volatility (95.5%) and max drawdown (-37.6%), the overall risk-reward profile justifies a BUY recommendation. Liquidity and data reliability support confidence. Risk level medium given volatility.",
+  "risk_level": "MEDIUM"
+}
+2025-12-01 15:04:57 | INFO     | 
+   📝 Opinion từ sentiment_agent:
+2025-12-01 15:04:57 | INFO     |       Action: HOLD | Confidence: 0.30
+2025-12-01 15:04:57 | INFO     |       Reasoning: Không đủ dữ liệu để phân tích...
+2025-12-01 15:04:57 | INFO     | 
+   📝 Opinion từ valuation_agent:
+2025-12-01 15:04:57 | INFO     |       Action: BUY | Confidence: 0.85
+2025-12-01 15:04:57 | INFO     |       Reasoning: VMS exhibits a strong annual return (92.7%) and excellent Sharpe ratio (0.95), reflecting very favorable risk-adjusted performance. Despite high volatility (95.5%) and max drawdown (-37.6%), the overa...
+2025-12-01 15:04:57 | INFO     | 
+   📝 Opinion từ fundamental_agent:
+2025-12-01 15:04:57 | INFO     |       Action: HOLD | Confidence: 0.30
+2025-12-01 15:04:57 | INFO     |       Reasoning: Không đủ dữ liệu để phân tích...
+2025-12-01 15:04:57 | INFO     | 
+   🔍 Convergence Check:
+2025-12-01 15:04:57 | INFO     |       sentiment_agent: HOLD (0.30)
+2025-12-01 15:04:57 | INFO     |       valuation_agent: BUY (0.85)
+2025-12-01 15:04:57 | INFO     |       fundamental_agent: HOLD (0.30)
+2025-12-01 15:04:57 | INFO     |       Result: ❌ NOT CONVERGED - Chưa convergence: {'HOLD': 2, 'BUY': 1}
+2025-12-01 15:04:57 | INFO     | 
+2025-12-01 15:04:57 | INFO     | ================================================================================
+2025-12-01 15:04:57 | INFO     | 📍 ROUND 2/3
+2025-12-01 15:04:57 | INFO     | ================================================================================
+2025-12-01 15:05:57 | INFO     | 
+💬 [USER] - response
+2025-12-01 15:05:57 | DEBUG    |    Content: 🎯 ROUND 2 - DEBATE & CRITIQUE cho mã VMS
+
+📋 KẾT QUẢ ROUND TRƯỚC:
+
+🔹 sentiment_agent: HOLD (confidence: 30%)
+   Lý do: Không đủ dữ liệu để phân tích
+
+🔹 valuation_agent: BUY (confidence: 85%)
+   Lý do: VMS exhibits a strong annual return (92.7%) and excellent Sharpe ratio (0.95), reflecting very favorable risk-adjusted performance. Despite high volatility (95.5%) and max drawdown (-37.6%), the overall risk-reward profile justifies a BUY recommendation. Liquidity and data reliability support confidence. Risk level medium given volatility.
+
+🔹 fundamental_agent: HOLD (confidence: 30%)
+   Lý do: Không đủ dữ liệu để phân tích
+
+
+⚠️ QUAN TRỌNG:
+- Đây là vòng TRANH LUẬN. Đừng vội đồng ý với "Kết quả round trước" nếu bạn thấy chưa thuyết phục.
+- Hãy BẢO VỆ quan điểm chuyên môn của bạn (Sentiment/Valuation/Fundamental) trừ khi có bằng chứng phản bác cực mạnh.
+- Nếu bạn là Valuation Agent và thấy rủi ro cao, hãy tiếp tục cảnh báo.
+- Nếu bạn là Fundamental Agent và thấy tiềm năng tốt, hãy tiếp tục bảo vệ.
+
+Mỗi agent hãy:
+1. ĐỌC KỸ arguments của các agents khác.
+2. PHẢN BIỆN (Critique): Chỉ ra điểm yếu hoặc thiếu sót trong lập luận của đối phương.
+3. CẬP NHẬT hoặc BẢO LƯU:
+   - Chỉ thay đổi opinion nếu bị thuyết phục hoàn toàn.
+   - Nếu giữ nguyên, hãy đưa ra lý do mạnh mẽ hơn.
+4. Đưa ra recommendation JSON.
+
+THỨ TỰ: sentiment_agent → valuation_agent → fundamental_agent → debate_orchestrator (đánh giá convergence)
+
+2025-12-01 15:05:57 | INFO     | 
+💬 [SENTIMENT_AGENT] - response
+2025-12-01 15:05:57 | DEBUG    |    Content: {
+  "stance": "sentiment_agent",
+  "critique": {
+    "valuation_agent": "Valuation agent provides strong quantitative support for BUY based on risk-adjusted returns and data reliability. However, it may underestimate the impact of high volatility and max drawdown which elevates risk and may result in significant price swings. Thus, some caution is warranted.",
+    "fundamental_agent": "Fundamental agent lacks data to reinforce or counter valuation's optimistic view, making its HOLD stance less informative. Without fundamental support, BUY recommendations rely solely on price and risk metrics."
+  },
+  "update": {
+    "action": "HOLD",
+    "confidence": 0.50,
+    "target_weight": 0.06,
+    "reasoning": "Due to absence of sentiment and fundamental data, valuation's positive risk-adjusted return metrics provide some support for buying. However, high volatility and drawdown suggest elevated risk. Balancing these factors, a cautious HOLD with moderate confidence and medium risk is recommended.",
+    "risk_level": "MEDIUM"
+  }
+}
+2025-12-01 15:05:57 | INFO     | 
+💬 [VALUATION_AGENT] - response
+2025-12-01 15:05:57 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.50,
+  "target_weight": 0.06,
+  "reasoning": "Valuation agent shows strong risk-adjusted return but may understate impact of high volatility and drawdown risks. Fundamental agent lacks data to support BUY. Sentiment data insufficient. Recommend cautious HOLD balancing potential upside with elevated risk and data gaps.",
+  "risk_level": "MEDIUM"
+}
+2025-12-01 15:05:57 | INFO     | 
+💬 [FUNDAMENTAL_AGENT] - response
+2025-12-01 15:05:57 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.55,
+  "target_weight": 0.07,
+  "reasoning": "Valuation agent provides strong risk-adjusted performance metrics warranting a BUY bias, but high volatility and significant max drawdown elevate downside risk and suggest caution. Sentiment and fundamental agents report insufficient data to confirm or refute valuation view, limiting confidence. Balancing these, a cautious HOLD recommendation is appropriate with medium risk and moderate confidence.",
+  "risk_level": "MEDIUM"
+}
+2025-12-01 15:05:57 | INFO     | 
+💬 [DEBATE_ORCHESTRATOR] - response
+2025-12-01 15:05:57 | DEBUG    |    Content: FINAL_CONSENSUS:
+{
+  "action": "HOLD",
+  "confidence": 0.52,
+  "target_weight": 0.06,
+  "reasoning": "Tổng hợp từ 3 agents: Sentiment HOLD, Valuation HOLD, Fundamental HOLD. Mặc dù valuation agent từng đưa ra khuyến nghị BUY dựa trên hiệu suất điều chỉnh rủi ro tích cực, cả 3 agents hiện tại đều đồng thuận rằng mức độ biến động cao và rủi ro sụt giảm lớn làm tăng rủi ro tổng thể. Việc thiếu dữ liệu cơ bản và tâm lý thị trường bổ sung khiến sự tự tin giảm. Do đó, khuyến nghị cuối cùng là HOLD với độ tự tin trung bình và rủi ro trung bình, nhằm cân bằng giữa tiềm năng tăng trưởng và rủi ro chưa được đánh giá đầy đủ.",
+  "risk_level": "MEDIUM",
+  "debate_summary": "Sentiment: HOLD (confidence 0.50), Valuation: HOLD (confidence 0.50), Fundamental: HOLD (confidence 0.55). Valuation agent điều chỉnh quan điểm xuống HOLD do rủi ro thị trường, sentiment và fundamental không đủ dữ liệu để hỗ trợ BUY. Consensus đồng thuận về sự thận trọng trước biến động cao.",
+  "consensus_score": 1.0
+}
+2025-12-01 15:05:57 | INFO     | 
+💬 [SENTIMENT_AGENT] - response
+2025-12-01 15:05:57 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.52,
+  "target_weight": 0.06,
+  "reasoning": "Tổng hợp quan điểm 3 agents: Sentiment HOLD do thiếu dữ liệu sentiment, Valuation điều chỉnh xuống HOLD do rủi ro cao từ biến động mạnh và sụt giảm lớn, Fundamental cũng giữ HOLD do thiếu dữ liệu hỗ trợ. Khuyến nghị chung là HOLD với confidence và risk level trung bình, phản ánh sự thận trọng trong bối cảnh rủi ro cao và thiếu dữ liệu toàn diện.",
+  "risk_level": "MEDIUM",
+  "key_factors": [
+    "thiếu dữ liệu sentiment và fundamental",
+    "rủi ro cao từ biến động và max drawdown",
+    "điều chỉnh quan điểm valuation từ BUY sang HOLD",
+    "cân bằng giữa tiềm năng tăng trưởng và rủi ro"
+  ]
+}
+2025-12-01 15:05:57 | INFO     | 
+💬 [VALUATION_AGENT] - response
+2025-12-01 15:05:57 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.52,
+  "target_weight": 0.06,
+  "reasoning": "Consensus across three agents: Sentiment and Fundamental maintain HOLD due to insufficient data to support a stronger view, while Valuation adjusts from BUY to HOLD citing high volatility and large drawdown risks. Overall recommendation is HOLD with moderate confidence and risk reflecting the need for caution amid data gaps and market uncertainties.",
+  "risk_level": "MEDIUM",
+  "key_factors": [
+    "Limited sentiment and fundamental data",
+    "Elevated risk from volatility and max drawdown",
+    "Valuation revised opinion from BUY to HOLD",
+    "Balanced view between growth potential and risks"
+  ]
+}
+2025-12-01 15:05:57 | INFO     | 
+💬 [FUNDAMENTAL_AGENT] - response
+2025-12-01 15:05:57 | DEBUG    |    Content: {
+  "action": "HOLD",
+  "confidence": 0.52,
+  "target_weight": 0.06,
+  "reasoning": "Consensus các agencies thống nhất giữ quan điểm HOLD do thiếu dữ liệu sentiment và fundamental hỗ trợ. Valuation điều chỉnh từ BUY xuống HOLD do rủi ro thị trường cao với biến động và sụt giảm lớn. Khuyến nghị tổng thể là cân bằng thận trọng giữa tiềm năng và rủi ro chưa rõ ràng, với confidence và rủi ro ở mức trung bình.",
+  "risk_level": "MEDIUM"
+}
+2025-12-01 15:05:57 | INFO     | 
+   📝 Opinion từ valuation_agent:
+2025-12-01 15:05:57 | INFO     |       Action: HOLD | Confidence: 0.52
+2025-12-01 15:05:57 | INFO     |       Reasoning: Consensus across three agents: Sentiment and Fundamental maintain HOLD due to insufficient data to support a stronger view, while Valuation adjusts from BUY to HOLD citing high volatility and large dr...
+2025-12-01 15:05:57 | INFO     | 
+   📝 Opinion từ fundamental_agent:
+2025-12-01 15:05:57 | INFO     |       Action: HOLD | Confidence: 0.52
+2025-12-01 15:05:57 | INFO     |       Reasoning: Consensus các agencies thống nhất giữ quan điểm HOLD do thiếu dữ liệu sentiment và fundamental hỗ trợ. Valuation điều chỉnh từ BUY xuống HOLD do rủi ro thị trường cao với biến động và sụt giảm lớn. Kh...
+2025-12-01 15:05:57 | INFO     | 
+   📝 Opinion từ sentiment_agent:
+2025-12-01 15:05:57 | INFO     |       Action: HOLD | Confidence: 0.52
+2025-12-01 15:05:57 | INFO     |       Reasoning: Tổng hợp quan điểm 3 agents: Sentiment HOLD do thiếu dữ liệu sentiment, Valuation điều chỉnh xuống HOLD do rủi ro cao từ biến động mạnh và sụt giảm lớn, Fundamental cũng giữ HOLD do thiếu dữ liệu hỗ t...
+2025-12-01 15:05:57 | INFO     | 
+   🔍 Convergence Check:
+2025-12-01 15:05:57 | INFO     |       valuation_agent: HOLD (0.52)
+2025-12-01 15:05:57 | INFO     |       fundamental_agent: HOLD (0.52)
+2025-12-01 15:05:57 | INFO     |       sentiment_agent: HOLD (0.52)
+2025-12-01 15:05:57 | INFO     |       Result: ✅ CONVERGED - UNANIMOUS: 3/3 agents đồng thuận HOLD
+2025-12-01 15:05:57 | INFO     | 
+2025-12-01 15:05:57 | INFO     | ================================================================================
+2025-12-01 15:05:57 | INFO     | 🏁 FINAL RESULT
+2025-12-01 15:05:57 | INFO     | ================================================================================
+2025-12-01 15:05:57 | INFO     |    Action: HOLD
+2025-12-01 15:05:57 | INFO     |    Confidence: 0.52
+2025-12-01 15:05:57 | INFO     |    Total Rounds: 2
+2025-12-01 15:05:57 | INFO     |    Duration: 117.89s
+2025-12-01 15:05:57 | INFO     |    Reasoning: Tổng hợp từ 3 agents: Sentiment HOLD, Valuation HOLD, Fundamental HOLD. Mặc dù valuation agent từng đưa ra khuyến nghị BUY dựa trên hiệu suất điều chỉnh rủi ro tích cực, cả 3 agents hiện tại đều đồng thuận rằng mức độ biến động cao và rủi ro sụt giảm lớn làm tăng rủi ro tổng thể. Việc thiếu dữ liệu cơ bản và tâm lý thị trường bổ sung khiến sự tự tin giảm. Do đó, khuyến nghị cuối cùng là HOLD với độ tự tin trung bình và rủi ro trung bình, nhằm cân bằng giữa tiềm năng tăng trưởng và rủi ro chưa được đánh giá đầy đủ.
+2025-12-01 15:05:57 | INFO     | ================================================================================

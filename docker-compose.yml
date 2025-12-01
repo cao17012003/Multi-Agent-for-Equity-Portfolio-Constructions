@@ -139,7 +139,8 @@ services:
       - DATABASE_URL=postgresql://autogen_user:autogen_pass@postgres:5432/autogen_db
       - REDIS_URL=redis://redis:6379/0
       - CHROMADB_URL=http://chromadb:8000
-      - QDRANT_URL=http://qdrant:6333
+      - QDRANT_URL=${QDRANT_URL:-http://qdrant:6333}
+      - QDRANT_EMBEDDING_MODEL=${QDRANT_EMBEDDING_MODEL:-text-embedding-3-small}
       - LLM_PROVIDER=${LLM_PROVIDER:-openai}
       - EMBEDDING_PROVIDER=gemini
       - GEMINI_API_KEY=${GEMINI_API_KEY}

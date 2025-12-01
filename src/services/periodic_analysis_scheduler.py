@@ -31,7 +31,7 @@ http_client: httpx.AsyncClient = None
 db_connection = None
 
 # Configuration
-ANALYSIS_INTERVAL_HOURS = int(os.getenv("ANALYSIS_INTERVAL_HOURS", "3"))
+ANALYSIS_INTERVAL_HOURS = int(os.getenv("ANALYSIS_INTERVAL_HOURS", "24"))
 AGENT_ORCHESTRATOR_URL = os.getenv(
     "AGENT_ORCHESTRATOR_URL", "http://agent-orchestrator:8001"
 )
