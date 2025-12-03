@@ -1,5 +1,37 @@
 [
   {
+    "id": "01b2cf4004598ce5f4ca4bbafbd0a1c8",
+    "published_at": "2025-12-02T08:29:44Z",
+    "published_ts": 1764664184,
+    "source": "VnExpress Kinh doanh",
+    "title": "Chứng khoán lên mức cao nhất 6 tuần",
+    "url": "https://vnexpress.net/chung-khoan-hom-nay-2-12-vn-index-len-muc-cao-nhat-6-tuan-4988866.html",
+    "summary": [
+      "VN-Index tăng hơn 15 điểm, đạt mức cao nhất trong 6 tuần qua.",
+      "Cổ phiếu VIC của Vingroup tăng 1,9%, thiết lập kỷ lục mới với thanh khoản cao nhất thị trường.",
+      "Các bluechip như VJC, TCB, VHM, GEE hỗ trợ tích cực cho thị trường.",
+      "VPB giảm 1,4%, ảnh hưởng tiêu cực đến chỉ số chung.",
+      "Nhà đầu tư nước ngoài mua ròng gần 637 tỷ đồng, mức cao nhất gần một tháng."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.75
+    },
+    "score_eff": 0.6722594231962198,
+    "tickers": [
+      "VIC",
+      "VJC",
+      "TCB",
+      "VHM",
+      "GEE",
+      "VPB",
+      "MBB",
+      "VNM",
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
     "id": "44677921397400a361c9f843fc856d02",
     "published_at": "2025-11-21T09:05:06Z",
     "published_ts": 1763715906,
@@ -69,6 +101,31 @@
       "VJC",
       "VIC",
       "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "18629dcc3b7a11c014e105982e023f9e",
+    "published_at": "2025-11-13T15:38:00Z",
+    "published_ts": 1763048280,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Hai doanh nghiệp nơi tỉ phú Nguyễn Thị Phương Thảo lãnh đạo cùng vào tốp công ty lớn nhất Việt Nam",
+    "url": "https://nld.com.vn/hai-doanh-nghiep-noi-ti-phu-nguyen-thi-phuong-thao-lanh-dao-cung-vao-top-cong-ty-lon-nhat-viet-nam-196251113124517387.htm",
+    "summary": [
+      "Hai doanh nghiệp do tỉ phú Nguyễn Thị Phương Thảo lãnh đạo là Vietjet Air và HDBank nằm trong tốp 10 doanh nghiệp lớn nhất Việt Nam năm 2025.",
+      "Vietjet đạt doanh thu 52.328 tỉ đồng, lợi nhuận trước thuế tăng 28% so với cùng kỳ.",
+      "HDBank có lợi nhuận trước thuế hợp nhất 14.800 tỉ đồng, tăng 17% so với cùng kỳ.",
+      "Tỉ phú Nguyễn Thị Phương Thảo sở hữu khối tài sản khoảng 4,2 tỉ USD.",
+      "Tin tức tích cực cho cổ phiếu VJC và HDB của hai doanh nghiệp này."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.11954105605857152,
+    "tickers": [
+      "VJC",
+      "HDB"
     ],
     "category": "company"
   }

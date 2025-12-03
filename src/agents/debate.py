@@ -42,6 +42,63 @@ from .roles import (
 logger = logging.getLogger(__name__)
 
 
+def _recalculate_fundamental_score_if_needed(parsed: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Utility: đảm bảo fundamental_score = sum(key_score_components).
+
+    - Đọc parsed["key_score_components"] nếu có
+    - Extract số đầu tiên từ mỗi value (vd: "+30/40", "-5", "0/10 (penalty)")
+    - Cộng lại và override parsed["fundamental_score"] nếu khác biệt
+
+    Trả về dict đã được cập nhật (in-place) để tái sử dụng nhất quán
+    ở nhiều nơi (Round 1 lẫn final consensus parsing).
+    """
+    try:
+        if not isinstance(parsed, dict):
+            return parsed
+
+        components = parsed.get("key_score_components")
+        if not components:
+            return parsed
+
+        # Hỗ trợ cả dict chuẩn lẫn list[tuple] hiếm gặp
+        if isinstance(components, list):
+            items = components
+        elif isinstance(components, dict):
+            items = components.items()
+        else:
+            return parsed
+
+        total_score = 0
+        score_details = []
+
+        for key, value in items:
+            # Giá trị có thể dạng "+30/40", "+30/40 (ROE +20, ROA +10)", "-5", "0"
+            match = re.search(r"([+-]?\d+)", str(value))
+            if not match:
+                continue
+            score = int(match.group(1))
+            total_score += score
+            score_details.append(f"{key}: {score}")
+
+        if not score_details:
+            return parsed
+
+        original_score = parsed.get("fundamental_score", None)
+        # Chỉ override nếu có chênh lệch rõ rệt
+        if original_score is None or original_score != total_score:
+            logger.warning(
+                f"⚠️ Correcting Fundamental Score based on key_score_components. "
+                f"LLM={original_score}, Calculated={total_score} | details={score_details}"
+            )
+            parsed["fundamental_score"] = total_score
+
+        return parsed
+    except Exception as e:
+        logger.error(f"❌ Error recalculating fundamental_score: {e}", exc_info=True)
+        return parsed
+
+
 @dataclass
 class AgentOpinion:
     """Lưu trữ opinion của một agent qua các rounds."""
@@ -101,18 +158,15 @@ def check_convergence(
 
 class AgentDebate:
     """
-    Lớp quản lý Multi-Round Debate giữa các agent.
+    Bộ điều phối Multi-Round Debate giữa các agent (Sentiment, Valuation, Fundamental).
 
-    MULTI-ROUND DEBATE MECHANISM (theo bài báo AlphaAgents):
-    - Round 1: Mỗi agent đưa ra ý kiến ban đầu dựa trên tools
-    - Round 2+: Agents xem xét arguments của agents khác, có thể UPDATE opinion
-    - Convergence: Dừng khi đồng thuận hoặc max rounds
+    - Round 1: 3 agent chạy song song, phân tích độc lập dựa trên tools
+    - Round 2+: RoundRobinGroupChat cho phép tranh luận tuần tự cùng orchestrator
+    - Convergence: dừng khi 3/3 đồng thuận hoặc 2/3 ổn định, hoặc tới max_rounds
 
-    Sử dụng RoundRobinGroupChat để đảm bảo TẤT CẢ 3 agents + orchestrator
-    đều được gọi đúng thứ tự trong mỗi round:
-    sentiment_agent → valuation_agent → fundamental_agent → debate_orchestrator
-
-    LLM tự chủ động gọi FunctionTools để lấy dữ liệu.
+    Mọi con số cuối cùng (action, confidence, target_weight, risk_level)
+    được tính toán DETERMINISTIC trong Python từ opinions của 3 agent,
+    orchestrator chỉ cung cấp reasoning/debate_summary.
     """
 
     def __init__(
@@ -156,22 +210,40 @@ class AgentDebate:
         self.orchestrator = create_debate_orchestrator(self.model_client)
 
     def _extract_json(self, text: str) -> Optional[Dict[str, Any]]:
-        """Trích xuất JSON từ text response."""
+        """Trích xuất JSON từ text response, handling markdown fences and junk text."""
         if not text:
             return None
 
+        # Step 1: Try direct parsing
         try:
             return json.loads(text)
         except json.JSONDecodeError:
             pass
 
-        json_match = re.search(r"\{.*\}", text, re.DOTALL)
-        if json_match:
-            try:
-                return json.loads(json_match.group())
-            except json.JSONDecodeError:
-                pass
+        # Step 2: Strip markdown fences (```json ... ```)
+        text_cleaned = re.sub(r'```json\s*', '', text, flags=re.IGNORECASE)
+        text_cleaned = re.sub(r'```\s*$', '', text_cleaned)
+        
+        try:
+            return json.loads(text_cleaned.strip())
+        except json.JSONDecodeError:
+            pass
 
+        # Step 3: Extract JSON blocks (find all { ... } patterns)
+        json_matches = re.finditer(r'\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}', text_cleaned, re.DOTALL)
+        json_blocks = list(json_matches)
+        
+        # Try parsing from last to first (most recent is usually the correct one)
+        for match in reversed(json_blocks):
+            try:
+                parsed = json.loads(match.group())
+                if isinstance(parsed, dict) and 'action' in parsed:  # Validate it's an agent response
+                    logger.info(f"✅ Extracted JSON successfully (found {len(json_blocks)} blocks, used last valid one)")
+                    return parsed
+            except json.JSONDecodeError:
+                continue
+
+        logger.warning(f"⚠️ Failed to extract JSON from text (length: {len(text)})")
         return None
 
     def _get_fallback_response(self) -> Dict[str, Any]:
@@ -231,7 +303,7 @@ class AgentDebate:
             termination_condition=termination,
         )
 
-    async def _run_single_agent_round1(self, agent, ticker: str) -> Dict[str, Any]:
+    async def _run_single_agent_round1(self, agent, ticker: str, question: str = None) -> Dict[str, Any]:
         """
         Chạy một agent độc lập cho Round 1 để đảm bảo phân tích độc lập.
         
@@ -247,25 +319,45 @@ class AgentDebate:
         """
         # Determine specific tool instruction based on agent name
         tool_instruction = "Call tools to fetch real data"
+        
         if agent.name == "sentiment_agent":
-            tool_instruction = f"Use tool `get_sentiment_data('{ticker}')` to fetch news"
+            tool_instruction = f"Use tool `get_sentiment_data('{ticker}')` to fetch news sentiment"
+            
         elif agent.name == "valuation_agent":
-            tool_instruction = f"Use tool `get_price_stats('{ticker}')` to fetch price data"
+            tool_instruction = f"Use tool `get_price_stats('{ticker}')` to fetch price data and valuation metrics"
+            
         elif agent.name == "fundamental_agent":
-            tool_instruction = f"Use tool `analyze_fundamental('{ticker}')` to fetch financial data"
+            # Pass the user's question to the tool, which will automatically generate
+            # multiple search queries internally via _generate_search_queries()
+            q_param = question if question else f"Phân tích tình hình tài chính và triển vọng của {ticker}"
+            tool_instruction = f"""Use tool `analyze_fundamental(ticker='{ticker}', question='{q_param}')` to fetch financial data.
 
-        from src.settings import SECTOR_MAP
+📋 NOTE: The tool will automatically generate multiple search queries from your question to retrieve comprehensive information from financial reports (BCTC, BCTN, Nghị quyết)."""
 
-        # Determine sector
-        sector = SECTOR_MAP.get(ticker, "Unknown")
+        user_intent = f"\nUser Question: '{question}'" if question else ""
+        
+        # Build task - SPECIAL HANDLING for fundamental_agent to inject optimized prompt
+        if agent.name == "fundamental_agent":
+            # Concise task that relies on the strong System Message
+            task = f"""🎯 ROUND 1 - INDEPENDENT ANALYSIS for {ticker}{user_intent}
 
-        task = f"""🎯 ROUND 1 - INDEPENDENT ANALYSIS for {ticker} (Sector: {sector})
+⚡ CRITICAL INSTRUCTIONS:
+1. Call tool `analyze_fundamental(ticker='{ticker}', question='{q_param}')` to get data
+2. Calculate FUNDAMENTAL HEALTH SCORE using the methodology in your System Message
+3. Return JSON exactly matching the schema in your System Message (including `fundamental_score`, `debt_equity`, `multi_year_analysis`)
+4. ⚠️ DOUBLE CHECK MATH: Ensure `fundamental_score` equals Sum(Components)
+
+ANALYZE INDEPENDENTLY. Return ONLY JSON."""
+        else:
+            # For other agents, use simple task
+            task = f"""🎯 ROUND 1 - INDEPENDENT ANALYSIS for {ticker}{user_intent}
 
 Your task:
-1. {tool_instruction} (MANDATORY STEP)
+1. {tool_instruction}
 2. Analyze INDEPENDENTLY (ignore other agents' opinions)
 3. Return recommendation JSON: {{"action": "BUY|HOLD|SELL", "confidence": 0.0-1.0, "target_weight": 0.0-1.0, "reasoning": "...", "risk_level": "LOW|MEDIUM|HIGH"}}
 """
+        
         try:
             # Create isolated team with single agent
             team = RoundRobinGroupChat(
@@ -294,6 +386,16 @@ Your task:
                         self.debate_logger.logger.info(f"DEBUG: Agent {agent.name} raw response: {content}")
                     parsed = self._extract_json(content)
                     if parsed:
+                        logger.info(f"✅ Successfully parsed JSON for {agent.name}")
+                        logger.info(f"🔍 Parsed keys: {list(parsed.keys())}")
+
+                        # SPECIAL HANDLING: đảm bảo Fundamental Score nhất quán với key_score_components
+                        if agent.name == "fundamental_agent":
+                            logger.info(
+                                "🎯 Fundamental agent detected, enforcing fundamental_score = sum(key_score_components)"
+                            )
+                            parsed = _recalculate_fundamental_score_if_needed(parsed)
+
                         return parsed
                         
         except Exception as e:
@@ -305,7 +407,7 @@ Your task:
         logger.warning(f"⚠️ Using fallback response for {agent.name}")
         return self._get_fallback_response()
 
-    async def _execute_round1_parallel(self, ticker: str) -> Dict[str, AgentOpinion]:
+    async def _execute_round1_parallel(self, ticker: str, question: str = None) -> Dict[str, AgentOpinion]:
         """
         Thực thi Round 1 với 3 agents chạy song song để đảm bảo phân tích độc lập.
         
@@ -317,9 +419,9 @@ Your task:
         """
         # Define parallel tasks for 3 agents
         tasks = [
-            self._run_single_agent_round1(self.sentiment_agent, ticker),
-            self._run_single_agent_round1(self.valuation_agent, ticker),
-            self._run_single_agent_round1(self.fundamental_agent, ticker)
+            self._run_single_agent_round1(self.sentiment_agent, ticker, question),
+            self._run_single_agent_round1(self.valuation_agent, ticker, question),
+            self._run_single_agent_round1(self.fundamental_agent, ticker, question)
         ]
         
         # Execute concurrently
@@ -370,7 +472,7 @@ Your task:
 
         return opinions
 
-    async def run_analysis_async(self, ticker: str, max_turns_per_round: int = 12) -> ConsensusResult:
+    async def run_analysis_async(self, ticker: str, question: str = None, max_turns_per_round: int = 12) -> ConsensusResult:
         """
         Chạy MULTI-ROUND DEBATE theo bài báo AlphaAgents.
 
@@ -398,10 +500,9 @@ Your task:
         # Reset state cho analysis mới
         self.debate_history = []
         self.current_round = 0
-        all_messages = []
+        all_messages: List[Any] = []
 
         previous_opinions: Optional[Dict[str, AgentOpinion]] = None
-        final_result = None
         convergence_reason = ""
 
         for round_num in range(1, self.max_debate_rounds + 1):
@@ -410,8 +511,6 @@ Your task:
             self.debate_logger.log_round_start(round_num, self.max_debate_rounds)
 
             current_opinions = {}
-            round_messages = []
-
             if round_num == 1:
                 # ---------------------------------------------------------
                 # ROUND 1: PARALLEL EXECUTION (INDEPENDENT ANALYSIS)
@@ -420,7 +519,7 @@ Your task:
                 logger.info("⚡ Running Round 1 in PARALLEL mode for independence")
                 
                 # Execute all agents concurrently
-                current_opinions = await self._execute_round1_parallel(ticker)
+                current_opinions = await self._execute_round1_parallel(ticker, question)
                 
                 # Log all opinions
                 for agent_name, opinion in current_opinions.items():
@@ -442,7 +541,7 @@ Your task:
                 )
 
                 # Tạo task với context từ round trước
-                task = self._build_round_task(ticker, round_num, previous_opinions)
+                task = self._build_round_task(ticker, round_num, previous_opinions, question)
 
                 # Chạy round
                 result = await team.run(task=task)
@@ -499,17 +598,6 @@ Your task:
                 round_summary.consensus_action = Counter(actions).most_common(1)[0][0]
                 break
 
-            # Kiểm tra nếu có FINAL_CONSENSUS trong messages (chỉ cho Round 2+, vì Round 1 không có result.messages)
-            if round_num > 1 and 'result' in locals():
-                for msg in result.messages:
-                    content = getattr(msg, 'content', '')
-                    if isinstance(content, str) and 'FINAL_CONSENSUS' in content:
-                        final_result = result
-                        break
-
-            if final_result:
-                break
-
             # Chuẩn bị cho round tiếp theo
             previous_opinions = current_opinions
 
@@ -525,7 +613,8 @@ Your task:
         self,
         ticker: str,
         round_num: int,
-        previous_opinions: Optional[Dict[str, AgentOpinion]]
+        previous_opinions: Optional[Dict[str, AgentOpinion]],
+        question: str = None
     ) -> str:
         """Xây dựng task prompt cho một round."""
         
@@ -535,6 +624,8 @@ Your task:
 
         is_first_round = round_num == 1
         is_final_round = round_num >= self.max_debate_rounds
+
+        user_intent = f"\\nUser Question: '{question}'" if question else ""
 
         if is_first_round:
             return f"""🎯 ROUND 1 - INITIAL ANALYSIS cho mã {ticker} (Sector: {sector})
@@ -548,7 +639,7 @@ THỨ TỰ: sentiment_agent → valuation_agent → fundamental_agent → debate
 """
         else:
             # Build context từ previous round
-            prev_context = "\n📋 KẾT QUẢ ROUND TRƯỚC:\n"
+            prev_context = "\\n📋 KẾT QUẢ ROUND TRƯỚC:\\n"
             if previous_opinions:
                 for agent_name, opinion in previous_opinions.items():
                     prev_context += f"""
@@ -557,15 +648,14 @@ THỨ TỰ: sentiment_agent → valuation_agent → fundamental_agent → debate
 """
 
             if is_final_round:
-                return f"""🎯 ROUND CUỐI ({round_num}) - FINAL CONSENSUS cho mã {ticker}
+                return f"""🎯 ROUND CUỐI ({round_num}) - FINAL CONSENSUS cho mã {ticker}{user_intent}
 {prev_context}
 
 ⚠️ ĐÂY LÀ ROUND CUỐI - PHẢI ĐƯA RA QUYẾT ĐỊNH CUỐI CÙNG
 
-Mỗi agent hãy:
-1. XEM XÉT arguments của các agents khác từ round trước
-2. CÓ THỂ thay đổi opinion nếu thấy arguments thuyết phục
-3. Đưa ra recommendation JSON (có thể giữ nguyên hoặc update)
+Mỗi agent:
+1. XEM XÉT lại tất cả arguments từ các round trước
+2. ĐƯA RA quyết định CUỐI CÙNG (BUY/SELL/HOLD) với target_weight
 
 QUY TẮC QUAN TRỌNG:
 - Nếu đồng thuận với Consensus thì PHẢI giải thích tại sao chấp nhận thỏa hiệp (ví dụ: "Tôi vẫn thấy tốt, nhưng đồng ý HOLD vì lo ngại rủi ro thị trường mà Valuation đã chỉ ra").
@@ -575,7 +665,9 @@ QUY TẮC QUAN TRỌNG:
 debate_orchestrator: PHẢI đưa ra "FINAL_CONSENSUS:" với JSON kết quả cuối cùng.
 """
             else:
-                return f"""🎯 ROUND {round_num} - DEBATE & CRITIQUE cho mã {ticker}
+                return f"""
+
+ 🎯 ROUND {round_num} - DEBATE & CRITIQUE cho mã {ticker}{user_intent}
 {prev_context}
 
 ⚠️ QUAN TRỌNG:
@@ -585,13 +677,28 @@ debate_orchestrator: PHẢI đưa ra "FINAL_CONSENSUS:" với JSON kết quả c
 - Nếu bạn là Fundamental Agent và thấy tiềm năng tốt, hãy tiếp tục bảo vệ.
 - TOÀN BỘ câu trả lời phải là TIẾNG VIỆT.
 
-Mỗi agent hãy:
-1. ĐỌC KỸ arguments của các agents khác.
-2. PHẢN BIỆN (Critique): Chỉ ra điểm yếu hoặc thiếu sót trong lập luận của đối phương.
-3. CẬP NHẬT hoặc BẢO LƯU:
-   - Chỉ thay đổi opinion nếu bị thuyết phục hoàn toàn.
-   - Nếu giữ nguyên, hãy đưa ra lý do mạnh mẽ hơn.
-4. Đưa ra recommendation JSON.
+1. **READ & ANALYZE:** Đọc kỹ opinions của các agents khác từ round trước
+
+2. **EVALUATE YOUR STANCE:**
+   - Nếu ĐỒNG Ý với consensus → Giữ nguyên hoặc điều chỉ nhẹ opinion
+   - Nếu PHẢN ĐỐI → Cần bằng chứng mạnh mẽ để phản biện
+
+3. **TOOL USAGE STRATEGY (Critical):**
+   ✅ DO: Gọi tool với TARGETED QUERY khi cần bằng chứng mới
+      Example: "Agent nói P/E cao = đắt, tôi nghi ngờ" 
+      → Call: analyze_fundamental(ticker, "Hợp đồng AI mới và tiềm năng tăng trưởng đột phá 2024-2025")
+   
+   ❌ DON'T: Gọi lại tool với câu hỏi tổng quát đã dùng Round 1
+      Example: "Phân tích toàn diện {ticker}" ← Waste of resources
+   
+   ℹ️ PRINCIPLE: Sử dụng data Round 1 làm nền tảng, chỉ tìm kiếm thông tin MỚI khi thực sự cần
+
+4. **BUILD YOUR ARGUMENT:**
+   - Cite specific data points from previous analyses
+   - If calling tool, explain WHY you need this NEW information
+   - Present clear logical reasoning
+
+5. **ORCHESTRATOR:** Check for consensus after all agents respond
 
 THỨ TỰ: sentiment_agent → valuation_agent → fundamental_agent → debate_orchestrator (đánh giá convergence)
 """
@@ -604,42 +711,119 @@ THỨ TỰ: sentiment_agent → valuation_agent → fundamental_agent → debate
         convergence_reason: str
     ) -> ConsensusResult:
         """Parse kết quả từ Multi-Round Debate."""
+        # ------------------------------------------------------------------ #
+        # 1) Thu thập thông tin từ debate_history (chỉ dùng opinions của 3 agents)
+        # ------------------------------------------------------------------ #
         final_response = self._get_fallback_response()
         agent_contributions = []
 
-        # Tìm FINAL_CONSENSUS từ messages
+        # Lưu reasoning từ FINAL_CONSENSUS (nếu có) nhưng KHÔNG tin các số trong đó
+        consensus_reasoning = None
         for msg in reversed(all_messages):
-            content = getattr(msg, 'content', '')
-            if isinstance(content, str) and 'FINAL_CONSENSUS' in content:
+            content = getattr(msg, "content", "")
+            if isinstance(content, str) and "FINAL_CONSENSUS" in content:
                 parsed = self._extract_json(content)
-                if parsed:
-                    final_response = parsed
-                    break
+                if parsed and isinstance(parsed, dict):
+                    consensus_reasoning = parsed.get("reasoning")
+                break
 
-        # Nếu không có FINAL_CONSENSUS nhưng có convergence, tạo từ opinions
-        if final_response.get('reasoning') == 'Không đủ dữ liệu để phân tích' and debate_history:
-            last_round = debate_history[-1]
-            if last_round.opinions:
-                # Lấy majority opinion
-                actions = [op.action for op in last_round.opinions.values()]
-                majority_action = Counter(actions).most_common(1)[0][0]
+        # Lấy round cuối (thường là round đạt convergence)
+        last_round = debate_history[-1] if debate_history else None
 
-                # Tính average confidence từ agents có cùng action
-                same_action_opinions = [op for op in last_round.opinions.values() if op.action == majority_action]
-                avg_confidence = sum(op.confidence for op in same_action_opinions) / len(same_action_opinions)
-                avg_weight = sum(op.target_weight for op in same_action_opinions) / len(same_action_opinions)
+        if last_round and last_round.opinions:
+            opinions = list(last_round.opinions.values())
 
-                # Tổng hợp reasoning
-                reasonings = [op.reasoning for op in same_action_opinions]
-                combined_reasoning = " | ".join(reasonings[:2])  # Lấy 2 reasoning đầu
+            # Actions & confidences cho consensus logic
+            actions = [op.action for op in opinions]
+            action_counts = Counter(actions)
+            majority_action, majority_count = action_counts.most_common(1)[0]
 
-                final_response = {
-                    "action": majority_action,
-                    "confidence": avg_confidence,
-                    "target_weight": avg_weight,
-                    "reasoning": f"[Multi-Round Consensus] {combined_reasoning}",
-                    "risk_level": same_action_opinions[0].risk_level if same_action_opinions else "MEDIUM"
-                }
+            # Xác định consensus_score (theo ORCHESTRATOR_SYSTEM_MESSAGE)
+            #  - 3/3 cùng action → 1.0
+            #  - 2/3 cùng action → 0.67
+            #  - conflict khác → 0.33
+            unique_actions = len(action_counts)
+            total_agents = len(opinions)
+
+            if unique_actions == 1 and total_agents == 3:
+                consensus_score = 1.0
+            elif majority_count >= 2:
+                consensus_score = 0.67
+            else:
+                consensus_score = 0.33
+
+            # Xác định final_action:
+            #  - Ưu tiên consensus_action nếu đã lưu
+            #  - Nếu không, dùng majority_action
+            final_action = last_round.consensus_action or majority_action
+
+            # Tập opinion theo final_action (cho tính confidence & weight)
+            majority_ops = [op for op in opinions if op.action == final_action]
+
+            # ---------------- CONFIDENCE (deterministic) ---------------- #
+            if consensus_score == 1.0:
+                # UNANIMOUS: dùng average(3) + 0.1 (bonus), theo ORCHESTRATOR_SYSTEM_MESSAGE
+                base_conf = sum(op.confidence for op in opinions) / total_agents
+                final_conf = min(1.0, base_conf + 0.1)
+            elif consensus_score == 0.67 and majority_ops:
+                # 2/3 majority: average(2 majority) * 0.9
+                base_conf = sum(op.confidence for op in majority_ops) / len(majority_ops)
+                final_conf = max(0.0, min(1.0, base_conf * 0.9))
+            else:
+                # Mâu thuẫn: ưu tiên agent có confidence cao nhất, confidence - 0.2 (penalty)
+                strongest = max(opinions, key=lambda o: o.confidence)
+                final_action = strongest.action
+                final_conf = max(0.0, min(1.0, strongest.confidence - 0.2))
+
+            # ---------------- TARGET WEIGHT (deterministic) ------------- #
+            # Base = average(3 target_weights), rồi nhân hệ số theo consensus_score
+            base_weight = sum(op.target_weight for op in opinions) / total_agents
+            if consensus_score == 1.0:
+                adj_weight = base_weight * 1.1
+            elif consensus_score == 0.67:
+                adj_weight = base_weight * 0.9
+            else:
+                adj_weight = base_weight * 0.7
+            final_weight = max(0.0, min(0.30, adj_weight))
+
+            # ---------------- RISK LEVEL (deterministic) ---------------- #
+            # - Nếu có agent nào HIGH → HIGH
+            # - Nếu >=2 MEDIUM → MEDIUM
+            # - Chỉ LOW khi cả 3 LOW, còn lại mặc định MEDIUM
+            risk_levels = [op.risk_level for op in opinions]
+            if "HIGH" in risk_levels:
+                final_risk = "HIGH"
+            else:
+                med_count = risk_levels.count("MEDIUM")
+                low_count = risk_levels.count("LOW")
+                if low_count == total_agents:
+                    final_risk = "LOW"
+                elif med_count >= 2:
+                    final_risk = "MEDIUM"
+                else:
+                    # Trường hợp lẫn lộn LOW/MEDIUM → bảo thủ MEDIUM
+                    final_risk = "MEDIUM"
+
+            # ---------------- Reasoning ---------------- #
+            if consensus_reasoning:
+                final_reasoning = consensus_reasoning
+            else:
+                # Ghép 2 reasoning đầu tiên cho hành động final_action
+                same_action_ops = [op for op in majority_ops] or opinions
+                reasonings = [op.reasoning for op in same_action_ops if op.reasoning]
+                combined_reasoning = " | ".join(reasonings[:2]) if reasonings else ""
+                final_reasoning = f"[Multi-Round Consensus] {combined_reasoning}".strip()
+
+            final_response = {
+                "action": final_action,
+                "confidence": float(final_conf),
+                "target_weight": float(final_weight),
+                "reasoning": final_reasoning,
+                "risk_level": final_risk,
+            }
+
+        # Đảm bảo fundamental_score (nếu có trong JSON) luôn nhất quán với key_score_components
+        final_response = _recalculate_fundamental_score_if_needed(final_response)
 
         # Thu thập contributions từ round cuối (final opinions)
         if debate_history:
@@ -741,18 +925,18 @@ THỨ TỰ: sentiment_agent → valuation_agent → fundamental_agent → debate
 
         return " | ".join(summary_parts)
 
-    def run_analysis(self, ticker: str) -> ConsensusResult:
+    def run_analysis(self, ticker: str, question: str = None) -> ConsensusResult:
         """
         Chạy phân tích cho một mã chứng khoán (sync wrapper).
 
         Sử dụng RoundRobinGroupChat để debate giữa các agents.
         """
         try:
-            return asyncio.run(self.run_analysis_async(ticker))
+            return asyncio.run(self.run_analysis_async(ticker, question))
         except RuntimeError:
             # Event loop đang chạy - dùng thread
             with concurrent.futures.ThreadPoolExecutor() as pool:
-                future = pool.submit(asyncio.run, self.run_analysis_async(ticker))
+                future = pool.submit(asyncio.run, self.run_analysis_async(ticker, question))
                 return future.result()
 
     def run_multi_ticker_analysis(self, tickers: List[str]) -> List[ConsensusResult]:
@@ -833,4 +1017,8 @@ async def run_team_debate(
         model_client=model_client,
         max_debate_rounds=max_debate_rounds
     )
-    return await debate_system.run_analysis_async(ticker, max_turns_per_round)
+    return await debate_system.run_analysis_async(
+        ticker=ticker,
+        question=None,
+        max_turns_per_round=max_turns_per_round,
+    )

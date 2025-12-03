@@ -1,0 +1,25 @@
+[
+  {
+    "id": "b93f5dc4fdf27e022a78a61aa5985108",
+    "published_at": "2025-11-19T04:00:00Z",
+    "published_ts": 1763524800,
+    "source": "CafeF Doanh nghiệp",
+    "title": "ELCOM “thần tốc” lắp hệ thống ITS trên các tuyến cao tốc Bắc – Nam",
+    "url": "https://cafef.vn/elcom-than-toc-lap-he-thong-its-tren-cac-tuyen-cao-toc-bac-nam-188251119110114224.chn",
+    "summary": [
+      "ELCOM triển khai nhanh hệ thống ITS trên các tuyến cao tốc Bắc – Nam.",
+      "Doanh nghiệp công nghệ Việt Nam tiên phong trong giao thông thông minh.",
+      "Dự án hạ tầng giao thông chạy đua tiến độ trước Tết Nguyên đán.",
+      "ELCOM ghi dấu ấn với tốc độ triển khai 'thần tốc' trên các tuyến trọng điểm."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.20637803470634478,
+    "tickers": [
+      "ELC"
+    ],
+    "category": "company"
+  }
+]

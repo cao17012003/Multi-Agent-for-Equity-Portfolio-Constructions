@@ -394,6 +394,74 @@ class FundamentalService:
                 "last_updated": datetime.utcnow().isoformat() + "Z",
             }
 
+        self._save_index(ticker, records)
+        return self._load_index(ticker)
+
+    def compute_financial_metrics(
+        self,
+        ticker: str,
+        period: str = "quarterly",
+        force_refresh: bool = False,
+    ) -> Dict[str, Any]:
+        """
+        [ENHANCED TOOL 1] Tính toán tất cả chỉ số tài chính từ vnstock data.
+
+        Trả về:
+        - Tất cả chỉ số từ vnstock ratio() (ROE, P/E, P/B, etc.)
+        - Chỉ số tính toán thêm (OCF/Net Income, FCF, Interest Coverage)
+        - Growth metrics (YoY, QoQ)
+        - Trend analysis (accelerating, stable, deteriorating)
+        - Data quality assessment
+
+        Args:
+            ticker: Mã cổ phiếu
+            period: "quarterly" hoặc "annual"
+            force_refresh: True để tải lại từ API
+
+        Returns:
+            Dict với tất cả metrics đã tính toán
+        """
+        ticker = ticker.upper()
+
+        # 1. Ensure data is fetched
+        self.get_financial_reports(ticker, period, force_refresh=force_refresh)
+
+        # 2. Load DataFrames from parquet files
+        ticker_dir = self._ticker_dir(ticker)
+        dataframes = {}
+
+        for statement_type in ["ratio", "balance_sheet", "income_statement", "cash_flow"]:
+            # Try to find parquet file
+            pattern = f"{ticker}_{statement_type}_*.parquet"
+            files = list(ticker_dir.glob(pattern))
+
+            if files:
+                # Get most recent file
+                latest_file = max(files, key=lambda p: p.stat().st_mtime)
+                try:
+                    df = pd.read_parquet(latest_file)
+                    dataframes[statement_type] = df
+                    logger.debug(f"  ✅ Loaded {statement_type}: {len(df)} rows, {len(df.columns)} columns")
+                except Exception as e:
+                    logger.warning(f"  ⚠️ Error loading {statement_type}: {e}")
+                    dataframes[statement_type] = None
+            else:
+                logger.warning(f"  ⚠️ No parquet file found for {ticker} {statement_type}")
+                dataframes[statement_type] = None
+
+        # 3. Compute metrics using MetricsCalculator
+        metrics = self.metrics_calculator.compute_all_metrics(
+            ticker=ticker,
+            ratio_df=dataframes.get("ratio"),
+            balance_sheet_df=dataframes.get("balance_sheet"),
+            income_statement_df=dataframes.get("income_statement"),
+            cash_flow_df=dataframes.get("cash_flow"),
+            period=period,
+        )
+
+        # 4. Return as dict
+        return metrics.to_dict()
+
     # ------------------------------------------------------------------ #
     # Public API - Tool 2: RAG Query
     # ------------------------------------------------------------------ #
@@ -470,15 +538,43 @@ class FundamentalService:
         ticker = ticker.upper()
         years = years or self.default_years
 
-        logger.info(f"🔍 Analyzing fundamentals for {ticker} ({len(years)} years)")
+        # Pipeline logging
+        logger.info(f"📊 FundamentalAgent analyzing {ticker}")
+        logger.info(f"   Question: '{question[:100]}...' (period={period}, use_rag={use_rag})")
+
+        # Validate ticker
+        if ticker not in self.watchlist:
+            logger.warning(f"❌ {ticker} not in whitelist: {self.watchlist}")
+            return {
+                "ticker": ticker,
+                "question": question,
+                "error": f"Ticker {ticker} không trong watchlist. Chỉ hỗ trợ: {', '.join(self.watchlist)}",
+            }
 
         try:
-            # Fetch annual reports
-            reports_data = self.get_financial_reports(
+            logger.info(f"🔄 Fetching vnstock data for {ticker}...")
+            result["vnstock_data"] = self.get_financial_reports(
                 ticker=ticker,
                 period="annual",
                 force_refresh=False
             )
+            reports_count = len(result["vnstock_data"].get("reports", []))
+            logger.info(f"✅ vnstock: {reports_count} reports fetched")
+            
+            logger.info(f"🧮 Computing financial metrics...")
+            result["financial_metrics"] = self.compute_financial_metrics(
+                ticker=ticker,
+                period=period,
+                force_refresh=False,
+            )
+            if "error" in result["financial_metrics"]:
+                logger.error(f"❌ Metrics computation failed: {result['financial_metrics']['error']}")
+            else:
+                logger.info(f"✅ Metrics computed successfully")
+        except Exception as e:
+            logger.error(f"❌ vnstock error for {ticker}: {e}")
+            result["vnstock_data"] = {"error": str(e)}
+            result["financial_metrics"] = {"error": str(e)}
 
             if not reports_data.get("reports"):
                 return {
@@ -507,13 +603,25 @@ class FundamentalService:
             calculator = MetricsCalculator()
 
             try:
-                metrics = calculator.calculate_multi_year_metrics(
-                    balance_sheet=reports_map.get("balance_sheet"),
-                    income_statement=reports_map.get("income_statement"),
-                    cash_flow=reports_map.get("cash_flow"),
-                    ratio=reports_map.get("ratio"),
+                logger.info(f"🔍 Querying RAG for: '{question[:80]}...'")
+                # Use multi-year query để lấy dữ liệu từ tất cả các năm
+                rag_result = self.rag_pipeline.query_multi_year(
+                    ticker=ticker,
+                    question=question,  # Pass user question for dynamic expansion
                     years=years,
                 )
+                result["rag_data"] = rag_result
+                
+                # Log RAG results
+                total_found = rag_result.get("total_found", 0)
+                year_stats = rag_result.get("year_stats", {})
+                generated_queries = rag_result.get("generated_queries", [])
+                logger.info(f"✅ RAG found {total_found} chunks")
+                logger.info(f"   Year distribution: {year_stats}")
+                if generated_queries:
+                    logger.info(f"   Generated queries: {generated_queries[:3]}...")
+                
+                narrative_chunks = rag_result.get("narrative_chunks", [])
 
                 return {
                     "ticker": ticker,
@@ -524,12 +632,8 @@ class FundamentalService:
                 }
 
             except Exception as e:
-                logger.error(f"Metrics calculation error for {ticker}: {e}")
-                return {
-                    "ticker": ticker,
-                    "error": f"Metrics calculation failed: {str(e)}",
-                    "reports_available": list(reports_map.keys()),
-                }
+                logger.error(f"❌ RAG error for {ticker}: {e}")
+                result["rag_data"] = {"error": str(e)}
 
         except Exception as exc:
             logger.exception(f"Error analyzing {ticker}")

@@ -1,9 +1,10 @@
-FROM python:3.12-slim
+FROM python:3.12-slim-bookworm
 
 WORKDIR /app
 
 # Install system dependencies
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN rm -rf /var/lib/apt/lists/* && \
+    apt-get update && apt-get install -y --no-install-recommends \
     gcc \
     g++ \
     && rm -rf /var/lib/apt/lists/*
@@ -27,4 +28,3 @@ HEALTHCHECK --interval=60s --timeout=10s --start-period=10s --retries=3 \
 
 # Run service
 CMD ["python", "-m", "uvicorn", "src.services.periodic_analysis_scheduler:app", "--host", "0.0.0.0", "--port", "8011"]
-

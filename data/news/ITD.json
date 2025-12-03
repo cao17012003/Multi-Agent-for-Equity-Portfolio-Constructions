@@ -1,0 +1,97 @@
+[
+  {
+    "id": "6f318cf7dc29b63f0b1b7cf648137b31",
+    "published_at": "2025-12-01T16:00:00Z",
+    "published_ts": 1764604800,
+    "source": "Tuổi Trẻ Kinh doanh",
+    "title": "Vì sao Masan Consumer chọn thời điểm này để công bố niêm yết HOSE?",
+    "url": "https://tuoitre.vn/vi-sao-masan-consumer-chon-thoi-diem-nay-de-cong-bo-niem-yet-hose-20251201151023405.htm",
+    "summary": [
+      "Masan Consumer (MCH) chuẩn bị chuyển niêm yết từ UPCoM sang HOSE vào ngày 4-12.",
+      "Việc niêm yết HOSE giúp nâng cao chuẩn quản trị, minh bạch và mở rộng tiếp cận vốn quốc tế.",
+      "MCH có doanh thu gần 1,2 tỉ USD, tăng trưởng ổn định và biên lợi nhuận cao trong ngành FMCG.",
+      "Niêm yết HOSE giúp MCH có cơ hội vào các rổ chỉ số lớn, thu hút dòng vốn ETF và quỹ ngoại.",
+      "Masan Consumer duy trì chính sách cổ tức tiền mặt ổn định, củng cố niềm tin nhà đầu tư dài hạn."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.7841425198065592,
+    "tickers": [
+      "ITD"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "51a65e6c8f7349854099edf57df3b35b",
+    "published_at": "2025-11-22T04:17:00Z",
+    "published_ts": 1763785020,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Nút thắt kìm chân nhà đầu tư khu công nghiệp",
+    "url": "https://nld.com.vn/nut-that-kim-chan-nha-dau-tu-khu-cong-nghiep-196251121215857439.htm",
+    "summary": [
+      "Nút thắt pháp lý và hạ tầng xã hội kìm chân nhà đầu tư khu công nghiệp.",
+      "Quỹ đất hạn chế, thủ tục cấp phép kéo dài gây khó khăn cho doanh nghiệp.",
+      "Nhà ở công nhân thiếu hụt nghiêm trọng, dự án nhà ở xã hội không hấp dẫn nhà đầu tư.",
+      "Tranh chấp giải phóng mặt bằng và hợp đồng thuê đất ngày càng tăng.",
+      "Nhu cầu đầu tư lớn nhưng rào cản pháp lý và hạ tầng làm giảm sức hút thị trường."
+    ],
+    "sentiment": {
+      "label": "neg",
+      "score": 0.85
+    },
+    "score_eff": -0.2781213181429207,
+    "tickers": [
+      "ITD"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "5d232f3bbcdc04d6a5ac1fa20fe03450",
+    "published_at": "2025-11-21T13:45:00Z",
+    "published_ts": 1763732700,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Thủ tục pháp lý \"kìm chân\" nhà đầu tư khu công nghiệp",
+    "url": "https://nld.com.vn/thu-tuc-phap-ly-kim-chan-nha-dau-tu-khu-cong-nghiep-19625112113253182.htm",
+    "summary": [
+      "Thủ tục pháp lý gây khó khăn cho nhà đầu tư khu công nghiệp tại Việt Nam.",
+      "Nhiều khu công nghiệp đạt tỉ lệ lấp đầy cao nhưng vẫn gặp vướng mắc về đất đai và cấp phép.",
+      "Rào cản pháp lý làm giảm sức hấp dẫn của bất động sản công nghiệp.",
+      "Nhà đầu tư nước ngoài băn khoăn giữa tự đầu tư và thuê lại hạ tầng.",
+      "Thiếu hụt nhà ở công nhân và cơ chế ưu đãi là thách thức lớn."
+    ],
+    "sentiment": {
+      "label": "neg",
+      "score": 0.8
+    },
+    "score_eff": -0.24652628370624866,
+    "tickers": [
+      "ITD"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "d4971557eaab204bc724c0691edb412f",
+    "published_at": "2025-11-17T12:59:00Z",
+    "published_ts": 1763384340,
+    "source": "CafeF Doanh nghiệp",
+    "title": "Highlands Coffee báo lãi kỷ lục 297 tỷ đồng: Vì sao chuỗi cà phê lớn nhất Việt Nam vẫn tăng tốc?",
+    "url": "https://cafef.vn/highlands-coffee-bao-lai-ky-luc-297-ty-dong-vi-sao-chuoi-ca-phe-lon-nhat-viet-nam-van-tang-toc-18825111720000761.chn",
+    "summary": [
+      "Highlands Coffee đạt lợi nhuận EBITDA kỷ lục trong năm 2025.",
+      "Doanh số cửa hàng của Highlands Coffee tăng cao.",
+      "Chuỗi cà phê lớn nhất Việt Nam duy trì đà tăng trưởng mạnh.",
+      "Thị trường F&B đang phân hóa nhưng Highlands Coffee vẫn bứt phá."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.9
+    },
+    "score_eff": 0.18602603087431374,
+    "tickers": [
+      "ITD"
+    ],
+    "category": "company"
+  }
+]

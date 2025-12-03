@@ -1,5 +1,360 @@
 [
   {
+    "id": "68f5270e0a773bf72de907397e3f8110",
+    "published_at": "2025-12-03T09:40:00Z",
+    "published_ts": 1764754800,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Đề xuất nhân sự cấp cao Gelex vào HĐQT FPT Telecom",
+    "url": "https://nld.com.vn/hang-loat-nhan-su-cap-cao-gelex-bat-ngo-xuat-hien-tai-fpt-telecom-196251203090912812.htm",
+    "summary": [
+      "FPT Telecom đề xuất bầu bổ sung ông Nguyễn Trọng Trung từ Gelex vào HĐQT nhiệm kỳ 2023-2028.",
+      "Bộ Công an tiếp nhận quyền đại diện vốn Nhà nước tại FPT Telecom từ SCIC.",
+      "Quý III/2025, FPT Telecom đạt doanh thu gần 4.930 tỉ đồng, tăng 8%, lợi nhuận sau thuế tăng 26%.",
+      "Lũy kế 9 tháng, doanh thu tăng 12%, lợi nhuận sau thuế tăng hơn 21%.",
+      "Công ty cải thiện hạ tầng, dịch vụ và tối ưu tài chính giúp kết quả kinh doanh tích cực."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.8451808814743417,
+    "tickers": [
+      "FPT",
+      "FOX",
+      "GEX"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "ec6a3866fd683613a4c193665ac7fa9d",
+    "published_at": "2025-12-02T21:38:54Z",
+    "published_ts": 1764711534,
+    "source": "Tuổi Trẻ Kinh doanh",
+    "title": "Nhân sự cấp cao GELEX bất ngờ xuất hiện tại FPT Telecom",
+    "url": "https://tuoitre.vn/nhan-su-cap-cao-gelex-bat-ngo-xuat-hien-tai-fpt-telecom-2025120219523091.htm",
+    "summary": "- FPT Telecom đề cử Phó tổng giám đốc GELEX vào HĐQT nhiệm kỳ 2023-2028.\n- Bộ Công an tiếp nhận quyền đại diện vốn nhà nước tại FPT Telecom từ SCIC.\n- Doanh thu quý 3 của FPT Telecom tăng 8%, lợi nhuận trước thuế tăng gần 25%.\n- Giá cổ phiếu FOX giảm hơn 5% so với đầu năm, giảm gần 23% so với đỉnh tháng 7.\n- Đại hội đồng cổ đông bất thường sẽ diễn ra ngày 24-12-2025 tại Hà Nội.",
+    "sentiment": {
+      "label": "neu",
+      "score": 0.55
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "FOX"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "541f8db1fac4240c3498cb1de223ec4e",
+    "published_at": "2025-11-27T21:36:00Z",
+    "published_ts": 1764279360,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Thẩm mỹ viện Mailisa bất ngờ thông báo ngừng hoạt động",
+    "url": "https://nld.com.vn/tham-my-vien-mailisa-bat-ngo-thong-bao-ngung-hoat-dong-196251127212546539.htm",
+    "summary": [
+      "Thẩm mỹ viện Mailisa bất ngờ thông báo ngừng hoạt động từ ngày 28-11-2025.",
+      "Giám đốc Mailisa và các liên quan bị khởi tố về tội buôn lậu.",
+      "Bộ Y tế thu hồi và đình chỉ lưu hành nhiều sản phẩm mỹ phẩm của Mailisa do không đảm bảo an toàn.",
+      "Mailisa là chuỗi thẩm mỹ lớn với 9 chi nhánh trên toàn quốc, nổi tiếng với mô hình 'hàng hiệu – giá bình dân'.",
+      "Tin tức gây ảnh hưởng tiêu cực đến uy tín và hoạt động của Mailisa."
+    ],
+    "sentiment": {
+      "label": "neg",
+      "score": 0.9
+    },
+    "score_eff": -0.5189437201705143,
+    "tickers": [
+      "FOX"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "036d0a4d01c1f7a6d2af72b665d84147",
+    "published_at": "2025-11-27T06:02:00Z",
+    "published_ts": 1764223320,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Hội tụ trí tuệ, củng cố niềm tin",
+    "url": "https://nld.com.vn/hoi-tu-tri-tue-cung-co-niem-tin-196251126215545422.htm",
+    "summary": [
+      "Diễn đàn Kinh tế Mùa thu 2025 tại TP HCM tập trung vào chuyển đổi xanh và chuyển đổi số như xu thế thời đại.",
+      "TP HCM đặt mục tiêu trở thành trung tâm kinh tế, tài chính, công nghệ và dịch vụ hàng đầu khu vực.",
+      "Thành phố hướng tới quản trị thông minh dựa trên công nghệ, AI và phát triển bền vững.",
+      "Chính quyền TP HCM sẽ thí điểm các cơ chế, chính sách mới để thúc đẩy đổi mới sáng tạo và hợp tác quốc tế.",
+      "Diễn đàn được tổ chức phối hợp với Diễn đàn Kinh tế Thế giới, tạo tiền đề sự kiện thường niên."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.45962317540501546,
+    "tickers": [
+      "FOX"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "37b295ac8c98041694ae1cee36625ec4",
+    "published_at": "2025-11-26T21:26:00Z",
+    "published_ts": 1764192360,
+    "source": "Người Lao Động Kinh tế",
+    "title": "TPHCM sẽ là nơi thí điểm những cơ chế, chính sách chưa từng có",
+    "url": "https://nld.com.vn/tp-hcm-se-la-noi-thi-diem-nhung-co-che-chinh-sach-chua-tung-co-196251126205822172.htm",
+    "summary": [
+      "TPHCM sẽ thí điểm các cơ chế, chính sách mới hướng tới kinh tế số và xanh.",
+      "Thủ tướng nhấn mạnh chuyển đổi kép xanh và số là ưu tiên chiến lược quốc gia.",
+      "TPHCM cam kết cải cách hành chính, thu hút đầu tư và phát triển đô thị sáng tạo.",
+      "Diễn đàn Kinh tế Mùa thu 2025 tại TPHCM đánh dấu bước phát triển hợp tác quốc tế.",
+      "TPHCM đặt mục tiêu trở thành trung tâm tài chính quốc tế và phòng thí nghiệm đổi mới sáng tạo."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.44360026766745786,
+    "tickers": [
+      "FOX"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "60f71b1a375378e016c4812da5f00462",
+    "published_at": "2025-11-26T20:39:00Z",
+    "published_ts": 1764189540,
+    "source": "Người Lao Động Kinh tế",
+    "title": "VIDEO: Phiên đối thoại đặc biệt giữa Thủ tướng Phạm Minh Chính với CEO Diễn đàn Kinh tế Thế giới",
+    "url": "https://nld.com.vn/video-phien-doi-thoai-dac-biet-giua-thu-tuong-pham-minh-chinh-voi-ceo-dien-dan-kinh-te-the-gioi-196251126202207498.htm",
+    "summary": [
+      "Thủ tướng Phạm Minh Chính đối thoại với CEO Diễn đàn Kinh tế Thế giới về kinh tế xanh, số và đổi mới sáng tạo.",
+      "Việt Nam tập trung đột phá thể chế, hạ tầng và nguồn nhân lực chất lượng cao.",
+      "Chính phủ thúc đẩy phát triển doanh nghiệp vừa và nhỏ, khởi nghiệp đổi mới sáng tạo.",
+      "Hợp tác giữa Việt Nam và WEF nhằm phát triển bền vững và thịnh vượng toàn cầu."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.4421687596474402,
+    "tickers": [
+      "FOX"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "08f6af13519437f46478967b7ce3e018",
+    "published_at": "2025-11-26T17:03:00Z",
+    "published_ts": 1764176580,
+    "source": "CafeF Doanh nghiệp",
+    "title": "Foxconn tăng thu 83% nhờ AI trong khi doanh nghiệp Việt Nam \"Excel vẫn là Vua\"",
+    "url": "https://cafef.vn/foxconn-tang-thu-83-nho-ai-trong-khi-doanh-nghiep-viet-nam-excel-van-la-vua-188251126225118603.chn",
+    "summary": [
+      "Foxconn tăng thu 83% nhờ ứng dụng AI và tự động hóa.",
+      "Doanh nghiệp Việt Nam vẫn phụ thuộc nhiều vào Excel trong quản lý.",
+      "Bài toán định vị doanh nghiệp Việt trong chuỗi giá trị toàn cầu được đặt ra.",
+      "Lộ trình số hóa cho khối SME Việt Nam là thách thức lớn.",
+      "Nguy cơ doanh nghiệp Việt chỉ dừng lại ở vị thế gia công được cảnh báo."
+    ],
+    "sentiment": {
+      "label": "neu",
+      "score": 0.5
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "FOX"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "1aafbb5a4670c9e3126f49f5fa6cd658",
+    "published_at": "2025-11-26T16:21:00Z",
+    "published_ts": 1764174060,
+    "source": "Người Lao Động Kinh tế",
+    "title": "TP HCM lấy đâu ra 34 tỉ USD để chuyển đổi thành đô thị xanh?",
+    "url": "https://nld.com.vn/tp-hcm-lay-dau-ra-34-ti-usd-de-chuyen-doi-thanh-do-thi-xanh-196251126160308873.htm",
+    "summary": [
+      "TP HCM cần 34 tỉ USD trong 10 năm để chuyển đổi thành đô thị xanh.",
+      "Bộ Tài chính và Ngân hàng Nhà nước thúc đẩy trái phiếu xanh và tín dụng xanh.",
+      "Nhiều doanh nghiệp lớn đã phát hành trái phiếu xanh, nhu cầu vốn tăng cao.",
+      "Bộ Tài chính xây dựng bộ tiêu chí xanh cho doanh nghiệp để hỗ trợ phát triển bền vững.",
+      "Chuyển đổi xanh tập trung vào công nghệ số, nâng cao chất lượng sống và phát triển kinh tế xanh."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.43439278914992935,
+    "tickers": [
+      "FOX"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "7e1c70047a6a89b07b59c4a1c61aa3e9",
+    "published_at": "2025-11-26T14:34:00Z",
+    "published_ts": 1764167640,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Chuyên gia Trung Quốc, Hàn Quốc chỉ ra con đường ngắn nhất để TP HCM thành siêu đô thị",
+    "url": "https://nld.com.vn/chuyen-gia-trung-quoc-han-quoc-chi-ra-con-duong-ngan-nhat-de-tp-hcm-thanh-sieu-do-thi-196251126140441236.htm",
+    "summary": [
+      "Chuyên gia Trung Quốc và Hàn Quốc đề xuất TP HCM phát triển thành siêu đô thị dựa trên chuyển đổi số và chuyển đổi xanh.",
+      "TP HCM cần xây dựng hệ sinh thái đổi mới sáng tạo, tăng cường hợp tác quốc tế và ưu tiên năng lượng sạch, giao thông điện hóa.",
+      "AI và dữ liệu lớn được xem là công cụ then chốt giúp quản lý đô thị hiệu quả và phát triển bền vững.",
+      "TP HCM có cơ hội học hỏi kinh nghiệm quốc tế để phát triển đô thị thông minh, hài hòa giữa môi trường, kinh tế và con người."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.4312077613134937,
+    "tickers": [
+      "FOX"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "f44e5d66d0a8973ad971238881c0bbc4",
+    "published_at": "2025-11-26T10:55:00Z",
+    "published_ts": 1764154500,
+    "source": "Người Lao Động Kinh tế",
+    "title": "TP HCM: Thủ tướng Phạm Minh Chính phát biểu khai mạc Diễn đàn Kinh tế Mùa thu 2025",
+    "url": "https://nld.com.vn/tp-hcm-thu-tuong-pham-minh-chinh-phat-bieu-khai-mac-dien-dan-kinh-te-mua-thu-2025-196251126103154422.htm",
+    "summary": [
+      "Diễn đàn Kinh tế Mùa thu 2025 tại TP HCM đánh dấu bước phát triển mới trong hợp tác và hội nhập quốc tế của Việt Nam.",
+      "Thủ tướng Phạm Minh Chính nhấn mạnh vai trò của diễn đàn trong thúc đẩy phát triển kinh tế xanh, chuyển đổi số và đổi mới sáng tạo.",
+      "TP HCM đặt mục tiêu trở thành trung tâm kinh tế, tài chính, công nghệ và dịch vụ hàng đầu khu vực với ba đột phá chiến lược.",
+      "Diễn đàn thu hút hơn 500 doanh nghiệp và nhiều đoàn quốc tế, tạo nền tảng đối thoại chiến lược toàn diện.",
+      "Sự kiện góp phần thúc đẩy hợp tác đa quốc gia và phát triển bền vững cho TP HCM và Việt Nam."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.42476203224613973,
+    "tickers": [
+      "FOX"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "6eda6d021bb7d8e8d5673717e959ccf8",
+    "published_at": "2025-11-25T19:54:00Z",
+    "published_ts": 1764100440,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Trung tâm tài chính quốc tế Việt Nam tại TP HCM sẽ đi vào hoạt động trong tháng 12",
+    "url": "https://nld.com.vn/trung-tam-tai-chinh-quoc-te-viet-nam-tai-tp-hcm-se-di-vao-hoat-dong-trong-thang-12-196251125193248975.htm",
+    "summary": [
+      "TP HCM sẽ đưa Trung tâm tài chính quốc tế vào hoạt động trong tháng 12 năm 2025.",
+      "Thành phố cam kết cải cách hành chính, thu hút đầu tư và tăng cường liên kết doanh nghiệp.",
+      "TP HCM định hướng phát triển đa trụ cột, trong đó có công nghiệp công nghệ cao và tài chính quốc tế.",
+      "Thủ tướng Phạm Minh Chính đánh giá cao và hỗ trợ các mục tiêu phát triển kinh tế của TP HCM.",
+      "TP HCM hướng tới trở thành siêu đô thị quốc tế, cạnh tranh toàn cầu."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.39924236141725084,
+    "tickers": [
+      "FOX"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "7ad77cf18f8e2148525f7b88ccc7df11",
+    "published_at": "2025-11-25T17:26:00Z",
+    "published_ts": 1764091560,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Hình ảnh Thủ tướng Chính phủ Phạm Minh Chính dự Diễn đàn kinh tế mùa thu 2025",
+    "url": "https://nld.com.vn/hinh-anh-thu-tuong-chinh-phu-pham-minh-chinh-du-dien-dan-kinh-te-mua-thu-2025-19625112514543851.htm",
+    "summary": [
+      "Thủ tướng Phạm Minh Chính tham dự và chủ trì Diễn đàn Kinh tế mùa thu 2025 tại TP HCM.",
+      "Diễn đàn tập trung vào chuyển đổi xanh và kỷ nguyên số với sự tham gia của hơn 500 doanh nghiệp và nhiều tổ chức quốc tế.",
+      "Các phiên thảo luận xoay quanh sản xuất thông minh, dịch vụ logistics và chính quyền thông minh.",
+      "Sự kiện thu hút nhiều đoàn quốc tế và các tập đoàn lớn, thúc đẩy hợp tác quốc tế và đổi mới sáng tạo.",
+      "Foxconn giới thiệu công nghệ robot tại diễn đàn, thể hiện sự phát triển công nghệ trong nước."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.39519949915020647,
+    "tickers": [
+      "FOX"
+    ],
+    "category": "macro"
+  },
+  {
+    "id": "d27c4209702933e338836642231e1fd7",
+    "published_at": "2025-11-25T17:02:00Z",
+    "published_ts": 1764090120,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Tập đoàn công nghệ của Đức đề xuất “bản thiết kế” cho siêu đô thị TP HCM",
+    "url": "https://nld.com.vn/tap-doan-cong-nghe-cua-duc-de-xuat-ban-thiet-ke-cho-sieu-do-thi-tp-hcm-196251125165615174.htm",
+    "summary": [
+      "Siemens đề xuất hợp tác xây dựng nền tảng số cho siêu đô thị TP HCM.",
+      "Tập trung phát triển hạ tầng đô thị, công nghiệp, chuyển đổi xanh và nhân lực công nghệ cao.",
+      "Siemens đã đồng hành cùng TP HCM hơn 30 năm với nhiều giải pháp công nghệ.",
+      "Chính phủ và lãnh đạo TP HCM tham dự diễn đàn CEO500 – TEA CONNECT.",
+      "WEF khuyến nghị giới trẻ Việt chuẩn bị kỹ năng hợp tác với máy móc trong tương lai."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.39454776172832073,
+    "tickers": [
+      "FOX"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "aa2d4ee081882614e23a07485fd21ad8",
+    "published_at": "2025-11-25T13:11:00Z",
+    "published_ts": 1764076260,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Loạt công nghệ tương lai xuất hiện tại Diễn đàn Kinh tế mùa Thu 2025, nhiều người trầm trồ",
+    "url": "https://nld.com.vn/loat-cong-nghe-tuong-lai-xuat-hien-tai-dien-dan-kinh-te-mua-thu-2025-nhieu-nguoi-tram-tro-196251125111954451.htm",
+    "summary": [
+      "Diễn đàn Kinh tế mùa Thu 2025 giới thiệu nhiều công nghệ tương lai, tập trung vào chuyển đổi xanh và số hóa.",
+      "Foxconn trưng bày robot hình người phục vụ sản xuất, thu hút sự chú ý tại sự kiện.",
+      "Realtime Robotics Việt Nam giới thiệu máy bay không người lái Hera với khả năng đa địa hình và xuất khẩu sang Mỹ.",
+      "Nền tảng thương mại số của Arobid giúp doanh nghiệp giảm chi phí và mở rộng thị trường xuất khẩu.",
+      "Sự kiện có sự tham gia của nhiều doanh nghiệp công nghệ cao, chuyên gia và đại diện quốc tế."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.3883293704577032,
+    "tickers": [
+      "FOX"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "fb1455541ef0db6df8ded4146c073fc8",
+    "published_at": "2025-11-20T13:57:00Z",
+    "published_ts": 1763647020,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Con trai cố Tổng thống Mỹ George H. W. Bush sẽ dự Diễn đàn Kinh tế Mùa thu 2025 ở TP HCM",
+    "url": "https://nld.com.vn/con-trai-co-tong-thong-my-george-h-w-bush-se-du-dien-dan-kinh-te-mua-thu-2025-o-tp-hcm-196251120124743812.htm",
+    "summary": [
+      "Con trai cố Tổng thống Mỹ George H.W. Bush, Neil Bush, sẽ tham dự Diễn đàn Kinh tế Mùa thu 2025 tại TP HCM.",
+      "Ông Neil Bush kỳ vọng đầu tư khoảng 5 tỷ USD vào các dự án năng lượng sạch tại TP HCM.",
+      "Diễn đàn tập trung vào chuyển đổi xanh và số, với sự tham gia của hơn 500 đại biểu và 45 tập đoàn, quỹ đầu tư quốc tế.",
+      "Nhiều tập đoàn công nghệ và tài chính lớn từ Mỹ, châu Âu, Nhật Bản, Hàn Quốc, Singapore và Trung Quốc xác nhận tham dự.",
+      "Phó Thủ tướng Bùi Thanh Sơn kiểm tra tiến độ tổ chức diễn đàn, nhấn mạnh phát triển sự kiện thành thương hiệu lâu dài."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.23743450984617423,
+    "tickers": [
+      "CTR",
+      "FOX"
+    ],
+    "category": "company"
+  },
+  {
     "id": "cfb293f46eeb569dd0331a6a0f752c4f",
     "published_at": "2025-11-19T21:56:13Z",
     "published_ts": 1763589373,
@@ -13,6 +368,25 @@
     },
     "score_eff": 0.7581203091757155,
     "tickers": [
+      "FOX"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "a3db8bf8687651637eee5f76084d27e2",
+    "published_at": "2025-11-09T18:11:00Z",
+    "published_ts": 1762711860,
+    "source": "CafeF Doanh nghiệp",
+    "title": "Làn sóng 'cắt' nhân sự 9T2025: 14 ngân hàng giảm gần 7.300 người, hai công ty họ FPT tuyển mạnh dù cả tập đoàn giảm",
+    "url": "https://cafef.vn/lan-song-cat-nhan-su-9t2025-1-cong-ty-giam-gan-2500-nguoi-3-ngan-hang-giam-hon-1000-nguoi-fpt-retail-tang-gan-2000-nguoi-188251110011152115.chn",
+    "summary": "14 ngân hàng giảm gần 7.300 nhân sự trong 9 tháng đầu năm 2025. FPT Retail tăng gần 2.000 nhân viên, FPT Telecom tăng gần 1.000 nhân viên dù tập đoàn FPT tổng thể giảm nhân sự.",
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "score_eff": 0.07650642303823452,
+    "tickers": [
+      "FPT",
       "FOX"
     ],
     "category": "company"

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "68f5270e0a773bf72de907397e3f8110",
+    "published_at": "2025-12-03T09:40:00Z",
+    "published_ts": 1764754800,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Đề xuất nhân sự cấp cao Gelex vào HĐQT FPT Telecom",
+    "url": "https://nld.com.vn/hang-loat-nhan-su-cap-cao-gelex-bat-ngo-xuat-hien-tai-fpt-telecom-196251203090912812.htm",
+    "summary": [
+      "FPT Telecom đề xuất bầu bổ sung ông Nguyễn Trọng Trung từ Gelex vào HĐQT nhiệm kỳ 2023-2028.",
+      "Bộ Công an tiếp nhận quyền đại diện vốn Nhà nước tại FPT Telecom từ SCIC.",
+      "Quý III/2025, FPT Telecom đạt doanh thu gần 4.930 tỉ đồng, tăng 8%, lợi nhuận sau thuế tăng 26%.",
+      "Lũy kế 9 tháng, doanh thu tăng 12%, lợi nhuận sau thuế tăng hơn 21%.",
+      "Công ty cải thiện hạ tầng, dịch vụ và tối ưu tài chính giúp kết quả kinh doanh tích cực."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.8451808814743417,
+    "tickers": [
+      "FPT",
+      "FOX",
+      "GEX"
+    ],
+    "category": "company"
+  }
+]

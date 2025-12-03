@@ -160,7 +160,7 @@ AUTOGEN_CONFIG = {
 # Cấu hình Qdrant Vector Database (cho Fundamental Agent RAG)
 # ------------------------------------------------------------------ #
 QDRANT_CONFIG = {
-    "url": os.getenv("QDRANT_URL", "https://9a7aa9edd118.ngrok-free.app/dashboard#/collections"),
+    "url": os.getenv("QDRANT_URL", "http://localhost:6333"),
     "collection": os.getenv("QDRANT_COLLECTION", "rag_chunks"),
     "embedding_model": os.getenv("QDRANT_EMBEDDING_MODEL", "text-embedding-3-small"),
     "embedding_dims": int(os.getenv("QDRANT_EMBEDDING_DIMS", "1536")),
@@ -190,32 +190,32 @@ FUNDAMENTAL_CONFIG = {
     "watchlist": None,  # Will use WATCHLIST
 }
 
-# Danh sách mã chứng khoán theo dõi
+# Danh sách mã chứng khoán theo dõi (Pure Technology Sector)
 WATCHLIST = [
-    "FPT",
-    "CMG",
-    "ELC",
-    "DGW",
-    "PET",
-    "CTR",
-    "VGI",
-    "VMS",
-    "FOX",
-    "VTP",
+    "FPT",  # FPT Corporation - IT Services/Software (Top tier)
+    "CMG",  # CMC Corporation - IT Services (Mid tier)
+    "ELC",  # Elcom Corporation - Telecom/Electronics
+    "DGW",  # Digiworld - IT Distribution
+    "SAM",  # SACOM - IT Services (replaced PET)
+    "CTR",  # Viettel Construction - ICT Infrastructure
+    "VGI",  # Viettel Global Investment - Telecom International
+    "SGT",  # Saigon Telecom & Tech - Telecom/IT (replaced VMS)
+    "FOX",  # FPT Telecom - Communication Services
+    "ITD",  # IT&T Development - IT Services (replaced VTP)
 ]
 
-# Mapping sector
+# Mapping sector (Unified Technology Sector for consistent thresholds)
 SECTOR_MAP = {
     "FPT": "Technology",
-    "CMG": "Consumer Discretionary",
-    "ELC": "Consumer Discretionary",
-    "DGW": "Technology",
-    "PET": "Energy",
-    "CTR": "Industrials",
-    "VGI": "Technology",
-    "VMS": "Communication Services",
-    "FOX": "Communication Services",
-    "VTP": "Technology",
+    "CMG": "Technology",  # IT Services
+    "ELC": "Technology",  # Telecom/Electronics
+    "DGW": "Technology",  # IT Distribution
+    "SAM": "Technology",  # IT Services (NEW)
+    "CTR": "Technology",  # ICT Infrastructure
+    "VGI": "Technology",  # Telecom International
+    "SGT": "Technology",  # Telecom/IT (NEW)
+    "FOX": "Communication Services",  # Telecom (keep separate for telecom-specific metrics)
+    "ITD": "Technology",  # IT Services (NEW)
 }
 
 

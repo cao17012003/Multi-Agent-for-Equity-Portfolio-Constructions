@@ -1,5 +1,42 @@
 [
   {
+    "id": "50cf038a0d4e7e712ce2d239c5af447f",
+    "published_at": "2025-12-03T15:14:23Z",
+    "published_ts": 1764774863,
+    "source": "Tuổi Trẻ Kinh doanh",
+    "title": "Cổ phiếu ngân hàng bất ngờ 'nổi sóng', chứng khoán bay cao",
+    "url": "https://tuoitre.vn/co-phieu-ngan-hang-bat-ngo-noi-song-chung-khoan-bay-cao-20251203150321046.htm",
+    "summary": [
+      "VN-Index tăng gần 15 điểm, vượt mốc 1.730 nhờ nhóm cổ phiếu ngân hàng và bán lẻ.",
+      "CTG tăng sát trần 6,01% với đợt phát hành cổ phiếu trả cổ tức lớn.",
+      "Nhiều cổ phiếu ngân hàng như MBB, VPB, VCB, BID đồng loạt tăng mạnh.",
+      "Nhóm bán lẻ cũng tăng vượt trội, với MWG và FRT tăng kịch trần.",
+      "Thanh khoản thị trường tăng, dòng tiền tập trung vào ngân hàng và bán lẻ."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.85,
+    "tickers": [
+      "CTG",
+      "MBB",
+      "VPB",
+      "VCB",
+      "BID",
+      "ACB",
+      "ABB",
+      "MSB",
+      "LPB",
+      "MSN",
+      "MWG",
+      "DWG",
+      "FRT",
+      "VGI"
+    ],
+    "category": "company"
+  },
+  {
     "id": "44677921397400a361c9f843fc856d02",
     "published_at": "2025-11-21T09:05:06Z",
     "published_ts": 1763715906,

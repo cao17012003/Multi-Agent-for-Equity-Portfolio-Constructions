@@ -1,5 +1,169 @@
 [
   {
+    "id": "a9b85d828b35ea379a9cf6ff79d9a345",
+    "published_at": "2025-12-02T21:50:04Z",
+    "published_ts": 1764712204,
+    "source": "Tuổi Trẻ Kinh doanh",
+    "title": "Samsung bất ngờ tung điện thoại gập ba đầu tiên, giá hơn 70 triệu đồng",
+    "url": "https://tuoitre.vn/samsung-bat-ngo-tung-dien-thoai-gap-ba-dau-tien-gia-hon-70-trieu-dong-2025120221303748.htm",
+    "summary": [
+      "Samsung ra mắt điện thoại gập ba Galaxy Z TriFold với màn hình gần 10 inch, giá hơn 70 triệu đồng.",
+      "Sản phẩm hướng đến nhóm khách hàng cao cấp, không nhằm doanh số đại trà.",
+      "Thiết bị có pin dung lượng lớn 5.600mAh và hỗ trợ sạc nhanh 45W.",
+      "Samsung kỳ vọng củng cố vị thế dẫn đầu công nghệ màn hình gập trong bối cảnh cạnh tranh gay gắt.",
+      "Sản phẩm sẽ mở bán tại Hàn Quốc trước, sau đó đến một số thị trường châu Á và Mỹ."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.75
+    },
+    "score_eff": 0.710286716060826,
+    "tickers": [
+      "CTR",
+      "SAM"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "8efd1043310a44593bf2df258fc71912",
+    "published_at": "2025-12-02T06:30:00Z",
+    "published_ts": 1764657000,
+    "source": "CafeF Doanh nghiệp",
+    "title": "SJ Group ký kết hợp tác với Viettel Construction và Vinaconex1",
+    "url": "https://cafef.vn/sj-group-ky-ket-hop-tac-voi-viettel-construction-va-vinaconex1-188251202122156323.chn",
+    "summary": "SJ Group ký kết hợp tác với Viettel Construction và Vinaconex1 để triển khai dự án Vista Nam An Khánh quy mô lớn.",
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "score_eff": 0.711018321152558,
+    "tickers": [
+      "CTR"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "c079c0760a922f337f9b3f2bb2e29442",
+    "published_at": "2025-12-01T17:03:20Z",
+    "published_ts": 1764608600,
+    "source": "Tuổi Trẻ Kinh doanh",
+    "title": "Samsung Việt Nam bổ nhiệm lãnh đạo cấp cao đầu tiên là người Việt Nam",
+    "url": "https://tuoitre.vn/samsung-viet-nam-bo-nhiem-lanh-dao-cap-cao-dau-tien-la-nguoi-viet-nam-2025120116255707.htm",
+    "summary": [
+      "Ông Nguyễn Hoàng Giang được bổ nhiệm Phó tổng giám đốc Samsung Electronics Việt Nam Thái Nguyên.",
+      "Ông là người Việt Nam đầu tiên giữ chức vụ cấp cao tại pháp nhân sản xuất điện thoại thông minh của Samsung toàn cầu.",
+      "Samsung đánh giá cao thành tựu và tầm nhìn chiến lược của ông Giang.",
+      "Bổ nhiệm thể hiện sự quan trọng của nhân lực tại Samsung Việt Nam.",
+      "Samsung cam kết tiếp tục đóng góp phát triển kinh tế và đào tạo nhân tài tại Việt Nam."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.787571054809087,
+    "tickers": [
+      "CTR",
+      "SAM"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "7a905b5848e51f8dd1977353b381385d",
+    "published_at": "2025-12-01T14:59:00Z",
+    "published_ts": 1764601140,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Bộ Công Thương nghiên cứu mô hình chuyển đổi gần 7.000 chợ truyền thống",
+    "url": "https://nld.com.vn/bo-cong-thuong-nghien-cuu-mo-hinh-chuyen-doi-gan-7000-cho-truyen-thong-196251201140938527.htm",
+    "summary": [
+      "Bộ Công Thương nghiên cứu mô hình chuyển đổi gần 7.000 chợ truyền thống thành cửa hàng tiện ích và trung tâm thương mại hiện đại.",
+      "Chiến lược nhằm cải thiện hạ tầng thương mại, nâng cao trải nghiệm người tiêu dùng và hiện đại hóa thị trường bán lẻ Việt Nam.",
+      "Central Retail Việt Nam nâng cấp Big C Thăng Long thành Trung tâm thương mại GO! Thăng Long với tổng vốn đầu tư 650 tỉ đồng.",
+      "Sự kiện diễn ra trong bối cảnh Hà Nội triển khai chiến dịch thúc đẩy sản xuất, kinh doanh và tiêu dùng để đạt tăng trưởng trên 8% năm 2025."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.7087026261945968,
+    "tickers": [
+      "CTR"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "d3fa570ac6ec4e62ba4803ed7ba74a51",
+    "published_at": "2025-12-01T08:15:32Z",
+    "published_ts": 1764576932,
+    "source": "VnExpress Kinh doanh",
+    "title": "Samsung Việt Nam lần đầu có lãnh đạo cấp cao người Việt",
+    "url": "https://vnexpress.net/samsung-viet-nam-lan-dau-co-lanh-dao-cap-cao-nguoi-viet-4988362.html",
+    "summary": [
+      "Ông Nguyễn Hoàng Giang là lãnh đạo cấp cao người Việt đầu tiên tại Samsung Việt Nam.",
+      "Samsung Việt Nam là nhà đầu tư FDI lớn nhất với vốn hơn 23 tỷ USD.",
+      "4 nhà máy tại Việt Nam đạt doanh thu 45,86 tỷ USD, tăng 5,5%.",
+      "SEVT là nhà máy lớn nhất, doanh thu tăng 10%, lợi nhuận ổn định.",
+      "Samsung tiếp tục giữ vị thế quan trọng trong chuỗi cung ứng toàn cầu."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "score_eff": 0.6488384917038977,
+    "tickers": [
+      "CTR",
+      "SAM"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "19fafedbc3fb241a7f5742fc8f4a1e64",
+    "published_at": "2025-12-01T05:45:00Z",
+    "published_ts": 1764567900,
+    "source": "CafeF Doanh nghiệp",
+    "title": "Samsung Việt Nam lần đầu bổ nhiệm người Việt vào vị trí lãnh đạo cấp cao",
+    "url": "https://cafef.vn/samsung-viet-nam-lan-dau-bo-nhiem-nguoi-viet-vao-vi-tri-lanh-dao-cap-cao-188251201124524861.chn",
+    "summary": [
+      "Samsung Việt Nam lần đầu bổ nhiệm người Việt vào vị trí lãnh đạo cấp cao.",
+      "Ông Nguyễn Hoàng Giang được bổ nhiệm làm Phó Tổng Giám đốc SEVT.",
+      "Sự kiện đánh dấu bước tiến trong quản lý nhân sự của Samsung tại Việt Nam."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "score_eff": 0.6419948218083606,
+    "tickers": [
+      "CTR",
+      "SAM"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "fb1455541ef0db6df8ded4146c073fc8",
+    "published_at": "2025-11-20T13:57:00Z",
+    "published_ts": 1763647020,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Con trai cố Tổng thống Mỹ George H. W. Bush sẽ dự Diễn đàn Kinh tế Mùa thu 2025 ở TP HCM",
+    "url": "https://nld.com.vn/con-trai-co-tong-thong-my-george-h-w-bush-se-du-dien-dan-kinh-te-mua-thu-2025-o-tp-hcm-196251120124743812.htm",
+    "summary": [
+      "Con trai cố Tổng thống Mỹ George H.W. Bush, Neil Bush, sẽ tham dự Diễn đàn Kinh tế Mùa thu 2025 tại TP HCM.",
+      "Ông Neil Bush kỳ vọng đầu tư khoảng 5 tỷ USD vào các dự án năng lượng sạch tại TP HCM.",
+      "Diễn đàn tập trung vào chuyển đổi xanh và số, với sự tham gia của hơn 500 đại biểu và 45 tập đoàn, quỹ đầu tư quốc tế.",
+      "Nhiều tập đoàn công nghệ và tài chính lớn từ Mỹ, châu Âu, Nhật Bản, Hàn Quốc, Singapore và Trung Quốc xác nhận tham dự.",
+      "Phó Thủ tướng Bùi Thanh Sơn kiểm tra tiến độ tổ chức diễn đàn, nhấn mạnh phát triển sự kiện thành thương hiệu lâu dài."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.23743450984617423,
+    "tickers": [
+      "CTR",
+      "FOX"
+    ],
+    "category": "company"
+  },
+  {
     "id": "3a9ecd4520c232954f1e98c11a543cb5",
     "published_at": "2025-11-19T22:05:52Z",
     "published_ts": 1763589952,
@@ -18,6 +182,68 @@
       "score": 0.75
     },
     "score_eff": -0.6321863096590981,
+    "tickers": [
+      "CTR"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "9ff73345352c095ec53528876a026753",
+    "published_at": "2025-11-13T07:34:00Z",
+    "published_ts": 1763019240,
+    "source": "CafeF Thị trường",
+    "title": "GELEX Electric có tân Phó Tổng Giám đốc",
+    "url": "https://cafef.vn/gelex-electric-co-tan-pho-tong-giam-doc-188251113143442254.chn",
+    "summary": "GELEX Electric bổ nhiệm bà Lê Việt Hà làm Phó Tổng Giám đốc từ ngày 14/11/2025.",
+    "sentiment": {
+      "label": "neu",
+      "score": 0.5
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "CTR"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "ec7cce5af56ead2df5f516ca7e59a1dc",
+    "published_at": "2025-11-13T01:00:00Z",
+    "published_ts": 1762995600,
+    "source": "CafeF Doanh nghiệp",
+    "title": "GELEX Electric bổ nhiệm Phó Tổng Giám đốc mới",
+    "url": "https://cafef.vn/gelex-electric-bo-nhiem-pho-tong-giam-doc-moi-188251113081357441.chn",
+    "summary": [
+      "GELEX Electric bổ nhiệm bà Lê Việt Hà làm Phó Tổng Giám đốc từ 14/11/2025.",
+      "Thông tin được công bố chính thức bởi công ty.",
+      "Sự kiện liên quan đến thay đổi nhân sự cấp cao."
+    ],
+    "sentiment": {
+      "label": "neu",
+      "score": 0.5
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "CTR"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "a917577af6605690817549e609ffae24",
+    "published_at": "2025-10-29T13:30:00Z",
+    "published_ts": 1761744600,
+    "source": "Thanh Niên Doanh nghiệp",
+    "title": "Viettel Construction - 30 năm gắn kết, dựng xây cuộc sống mới",
+    "url": "https://thanhnien.vn/viettel-construction-30-nam-gan-ket-dung-xay-cuoc-song-moi-185251029213034073.htm",
+    "summary": [
+      "Viettel Construction kỷ niệm 30 năm hoạt động với nhiều công trình bền vững.",
+      "Doanh nghiệp phát triển gắn bó chặt chẽ với cộng đồng trên nhiều vùng miền.",
+      "Hành trình xây dựng và phát triển qua nhiều giai đoạn khó khăn và thuận lợi."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "score_eff": 0.027823596726600747,
     "tickers": [
       "CTR"
     ],

@@ -15,6 +15,9 @@ import logging
 from dataclasses import dataclass
 from typing import Dict, List, Any, Optional
 import re
+import json
+from pathlib import Path
+from datetime import datetime
 
 from src.settings import (
     OPENAI_API_KEY,
@@ -392,7 +395,9 @@ Yêu cầu quan trọng:
 
 Câu hỏi gốc: "{question}"
 
-Output: Trả về danh sách 3-5 query, mỗi query trên 1 dòng. Không đánh số, không giải thích thêm."""
+Output: Trả về danh sách 3-5 query, mỗi query trên 1 dòng.
+TUYỆT ĐỐI KHÔNG dùng dấu gạch đầu dòng (-), dấu sao (*), hay đánh số (1., 2.).
+Chỉ trả về text thuần túy."""
 
         try:
             response = self._openai.chat.completions.create(
@@ -405,90 +410,134 @@ Output: Trả về danh sách 3-5 query, mỗi query trên 1 dòng. Không đán
                 max_tokens=200,
             )
             content = response.choices[0].message.content.strip()
-            queries = [line.strip() for line in content.split('\\n') if line.strip()]
+            # Robust parsing: remove bullets, numbers, and extra whitespace
+            lines = content.split('\n')
+            queries = []
+            for line in lines:
+                # Remove leading non-alphanumeric chars (bullets, numbers, dots, spaces)
+                clean_line = re.sub(r'^[\d\-\*\.\s]+', '', line).strip()
+                if clean_line:
+                    queries.append(clean_line)
+            
             logger.info(f"Generated dynamic queries for '{question}': {queries}")
+            print(f"\n🔍 [RAG] Generated Queries for '{question}':")
+            for q in queries:
+                print(f"   - {q}")
             return queries
         except Exception as e:
             logger.error(f"Failed to generate search queries: {e}")
             return [question]  # Fallback to original question
+
+    def _save_rag_debug_log(self, ticker: str, data: Dict[str, Any]):
+        """Lưu log chi tiết quá trình RAG vào file JSON"""
+        try:
+            log_dir = Path("logs/rag")
+            log_dir.mkdir(parents=True, exist_ok=True)
+            
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            filename = log_dir / f"rag_debug_{ticker}_{timestamp}.json"
+            
+            # Convert non-serializable objects if any (though currently mostly dicts/lists)
+            with open(filename, "w", encoding="utf-8") as f:
+                json.dump(data, f, ensure_ascii=False, indent=2)
+            
+            print(f"📁 [RAG] Detailed log saved to: {filename}")
+        except Exception as e:
+            logger.error(f"Failed to save RAG debug log: {e}")
 
     def query_multi_year(
         self,
         ticker: str,
         question: str = None,
         years: List[int] = None,
-        top_k_per_year: int = 5,
+        top_k_per_year: int = 2,  # OPTIMIZATION: Reduced from 5 to 2
         min_score: float = 0.20,
     ) -> Dict[str, Any]:
         """
         Query dữ liệu từ NHIỀU NĂM để phân tích xu hướng.
-
-        Thiết kế theo kiến trúc 3+1: 3 năm lịch sử + năm hiện tại.
         
-        UPDATED (Level 3): Sử dụng Dynamic Query Expansion nếu có `question`.
+        OPTIMIZATIONS:
+        1. Reduced top_k: Chỉ lấy 2 chunks tốt nhất mỗi query.
+        2. Strong Deduplication: Loại bỏ chunk trùng lặp nội dung.
+        3. Max Chunks Limit: Giới hạn tổng số chunks để tránh context overflow.
         """
         self._ensure_initialized()
         ticker = ticker.upper()
 
         if years is None:
-            years = self.default_years  # 3+1 strategy (configurable)
+            years = self.default_years
 
         # 1. Determine queries
         if question:
-            # Dynamic mode: Generate queries from user question
             topic_queries = self._generate_search_queries(question, ticker)
-            # Add some base financial queries just in case
+            # Add base queries but limit count
             topic_queries.extend(["kết quả kinh doanh", "kế hoạch kinh doanh"])
         else:
-            # Static mode: Use fixed topics (fallback)
             topic_queries = [
-                "financial statements",
-                "KPIs",
-                "profitability ratio",
-                "cash flow",
-                "liquidity ratio",
-                "leverage ratio",
-                "valuation multiples",
+                "kết quả kinh doanh doanh thu lợi nhuận",
+                "kế hoạch kinh doanh và triển vọng",
+                "rủi ro và thách thức",
             ]
 
         all_contexts = []
-        seen_texts = set()
-        year_stats = {}
+        seen_contents = set()  # Deduplication based on content hash
         metric_chunks = []
         narrative_chunks = []
+        year_stats = {}
 
+        # 2. Execute Queries
         for year in years:
             year_contexts = []
             for query in topic_queries:
-                result = self.query(
-                    ticker=ticker,
-                    question=query,
-                    year=year,
-                    top_k=top_k_per_year,
-                    min_score=min_score,
-                )
-                for ctx in result.get("contexts", []):
-                    # Dedupe by text hash
-                    text_hash = hash(ctx.get("text", "")[:200])
-                    if text_hash not in seen_texts:
-                        seen_texts.add(text_hash)
-                        year_contexts.append(ctx)
-                        all_contexts.append(ctx)
-                        if ctx.get("is_metric"):
-                            metric_chunks.append(ctx)
-                        else:
-                            narrative_chunks.append(ctx)
-
+                try:
+                    results = self.query(
+                        ticker=ticker,
+                        question=query,
+                        year=year,
+                        top_k=top_k_per_year,
+                        min_score=min_score,
+                    )
+                    
+                    if results and "results" in results:
+                        for item in results["results"]:
+                            content = item.get("payload", {}).get("content", "")
+                            
+                            # DEDUPLICATION
+                            content_hash = hash(content.strip())
+                            if content_hash not in seen_contents:
+                                seen_contents.add(content_hash)
+                                year_contexts.append(item)
+                                all_contexts.append(item)
+                                
+                                # Classify (simple heuristic)
+                                if any(k in content.lower() for k in ["%", "tỷ", "triệu", "vnd"]):
+                                    metric_chunks.append(item)
+                                else:
+                                    narrative_chunks.append(item)
+                                
+                except Exception as e:
+                    logger.warning(f"Query failed for {year}/{query}: {e}")
+                    continue
+            
             year_stats[year] = len(year_contexts)
 
-        # Sort by score
-        all_contexts.sort(key=lambda x: x.get("score", 0), reverse=True)
-        metric_chunks.sort(key=lambda x: x.get("score", 0), reverse=True)
-        narrative_chunks.sort(key=lambda x: x.get("score", 0), reverse=True)
+        # 3. Limit Total Chunks (Critical for Context Window)
+        MAX_TOTAL_CHUNKS = 25  # Giới hạn cứng để an toàn cho GPT-4o-mini
+        if len(all_contexts) > MAX_TOTAL_CHUNKS:
+            # Sort by score if available
+            try:
+                all_contexts.sort(key=lambda x: x.get("score", 0), reverse=True)
+            except:
+                pass
+            all_contexts = all_contexts[:MAX_TOTAL_CHUNKS]
+            
+            # Re-filter metric/narrative based on limited contexts
+            metric_chunks = [c for c in metric_chunks if c in all_contexts]
+            narrative_chunks = [c for c in narrative_chunks if c in all_contexts]
 
-        logger.info(f"Multi-year query for {ticker}: {year_stats}, total={len(all_contexts)}")
+        logger.info(f"Multi-year query for {ticker}: {year_stats}, total={len(all_contexts)} (limited to {MAX_TOTAL_CHUNKS})")
 
-        return {
+        result = {
             "ticker": ticker,
             "question": question,
             "generated_queries": topic_queries if question else [],
@@ -499,3 +548,8 @@ Output: Trả về danh sách 3-5 query, mỗi query trên 1 dòng. Không đán
             "narrative_chunks": narrative_chunks,
             "total_found": len(all_contexts),
         }
+        
+        # Save detailed log
+        self._save_rag_debug_log(ticker, result)
+        
+        return result

@@ -375,9 +375,9 @@ async def ask_question(request: QuestionRequest):
 
     Ví dụ câu hỏi:
     - "Giá hiện tại của FPT là bao nhiêu?"
-    - "Tin tức gần đây về CMG như thế nào?"
+    - "Tin tức gần đây về SAM như thế nào?"
     - "FPT có nên mua không?"
-    - "So sánh giá của FPT và CMG"
+    - "So sánh giá của FPT và SAM"
     """
     try:
         import re

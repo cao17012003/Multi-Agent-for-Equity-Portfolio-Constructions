@@ -1,0 +1,29 @@
+{
+  "ticker": "FPT",
+  "question": "Phân tích tình hình tài chính và triển vọng của FPT",
+  "generated_queries": [
+    "Tình hình tài chính của FPT trong báo cáo tài chính năm gần nhất",
+    "Triển vọng tăng trưởng doanh thu và lợi nhuận của FPT trong báo cáo thường niên",
+    "Các rủi ro tiềm ẩn ảnh hưởng đến hoạt động kinh doanh của FPT trong nghị quyết ĐHĐCĐ",
+    "Kế hoạch đầu tư và phát triển của FPT trong giai đoạn tới",
+    "Phân tích chỉ số tài chính chủ chốt của FPT trong báo cáo tài chính quý gần nhất",
+    "kết quả kinh doanh",
+    "kế hoạch kinh doanh"
+  ],
+  "years_queried": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "year_stats": {
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+  },
+  "contexts": [],
+  "metric_chunks": [],
+  "narrative_chunks": [],
+  "total_found": 0
+}

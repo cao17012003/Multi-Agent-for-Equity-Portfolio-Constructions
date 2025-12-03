@@ -1,0 +1,29 @@
+{
+  "ticker": "FPT",
+  "question": "Hợp đồng AI mới và tiềm năng tăng trưởng đột phá 2024-2025 của FPT",
+  "generated_queries": [
+    "Hợp đồng AI mới của FPT trong báo cáo tài chính 2023",
+    "Tiềm năng tăng trưởng đột phá của FPT giai đoạn 2024-2025 trong báo cáo thường niên",
+    "Nghị quyết ĐHĐCĐ FPT về chiến lược phát triển công nghệ AI",
+    "Lợi nhuận dự kiến từ hợp đồng AI của FPT trong các năm tới",
+    "Rủi ro và cơ hội từ hợp đồng AI mới của FPT trong báo cáo tài chính",
+    "kết quả kinh doanh",
+    "kế hoạch kinh doanh"
+  ],
+  "years_queried": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "year_stats": {
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+  },
+  "contexts": [],
+  "metric_chunks": [],
+  "narrative_chunks": [],
+  "total_found": 0
+}

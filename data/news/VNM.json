@@ -1,5 +1,139 @@
 [
   {
+    "id": "01b2cf4004598ce5f4ca4bbafbd0a1c8",
+    "published_at": "2025-12-02T08:29:44Z",
+    "published_ts": 1764664184,
+    "source": "VnExpress Kinh doanh",
+    "title": "Chứng khoán lên mức cao nhất 6 tuần",
+    "url": "https://vnexpress.net/chung-khoan-hom-nay-2-12-vn-index-len-muc-cao-nhat-6-tuan-4988866.html",
+    "summary": [
+      "VN-Index tăng hơn 15 điểm, đạt mức cao nhất trong 6 tuần qua.",
+      "Cổ phiếu VIC của Vingroup tăng 1,9%, thiết lập kỷ lục mới với thanh khoản cao nhất thị trường.",
+      "Các bluechip như VJC, TCB, VHM, GEE hỗ trợ tích cực cho thị trường.",
+      "VPB giảm 1,4%, ảnh hưởng tiêu cực đến chỉ số chung.",
+      "Nhà đầu tư nước ngoài mua ròng gần 637 tỷ đồng, mức cao nhất gần một tháng."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.75
+    },
+    "score_eff": 0.6722594231962198,
+    "tickers": [
+      "VIC",
+      "VJC",
+      "TCB",
+      "VHM",
+      "GEE",
+      "VPB",
+      "MBB",
+      "VNM",
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "85b8f923c5b9233b70de305c227607b7",
+    "published_at": "2025-12-01T16:57:00Z",
+    "published_ts": 1764608220,
+    "source": "Người Lao Động Kinh tế",
+    "title": "VN-Index vượt 1.700 điểm, tài khoản nhà đầu tư vẫn \"bốc hơi\"",
+    "url": "https://nld.com.vn/vn-index-vuot-1700-diem-tai-khoan-nha-dau-tu-van-boc-hoi-196251201165738414.htm",
+    "summary": [
+      "VN-Index vượt ngưỡng 1.700 điểm, đạt mức cao nhất từ tháng 10.",
+      "Nhóm cổ phiếu trụ như VIC, VPL, VHM đóng góp lớn vào đà tăng.",
+      "Dòng tiền vẫn yếu, thanh khoản thấp so với kỳ vọng.",
+      "Khối ngoại bán ròng mạnh ở nhóm bất động sản, mua ròng ở FPT, MSN, VNM.",
+      "Thị trường phân hóa rõ rệt, nhiều nhà đầu tư vẫn chịu lỗ dù chỉ số tăng."
+    ],
+    "sentiment": {
+      "label": "neu",
+      "score": 0.55
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "FPT",
+      "VNM"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "b4fdd28c8b30b80c156786ff2ed5028c",
+    "published_at": "2025-11-28T15:34:00Z",
+    "published_ts": 1764344040,
+    "source": "Người Lao Động Kinh tế",
+    "title": "VN-Index lên sát 1.700 điểm, tỉ phú Phạm Nhật Vượng vào tốp 98 người giàu nhất thế giới",
+    "url": "https://nld.com.vn/vn-index-len-sat-1700-diem-ti-phu-pham-nhat-vuong-vao-top-98-nguoi-giau-nhat-the-gioi-196251128153338772.htm",
+    "summary": [
+      "VN-Index tăng 0,40% lên gần 1.700 điểm, đạt mức cao nhất gần một tháng.",
+      "Cổ phiếu Vingroup (VIC) tăng mạnh 5%, đóng góp lớn vào đà tăng của VN-Index.",
+      "Tỉ phú Phạm Nhật Vượng vào tốp 98 người giàu nhất thế giới với tài sản 23,3 tỉ USD.",
+      "Nhiều bluechip như FPT, VCB bị bán ròng mạnh, thị trường có sự phân hóa rõ nét.",
+      "Dòng tiền thận trọng trước vùng kháng cự 1.700 điểm, thanh khoản giảm nhẹ."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.75
+    },
+    "score_eff": 0.46573007907117026,
+    "tickers": [
+      "FPT",
+      "VNM"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "6e7d2fa0f3704d611b635a66ab34ac1a",
+    "published_at": "2025-11-28T08:57:36Z",
+    "published_ts": 1764320256,
+    "source": "VnExpress Kinh doanh",
+    "title": "Cổ phiếu Vingroup đỡ thị trường",
+    "url": "https://vnexpress.net/chung-khoan-hom-nay-28-11-co-phieu-vingroup-do-thi-truong-4987407.html",
+    "summary": [
+      "VN-Index tăng gần 7 điểm, đạt mức cao nhất hơn một tháng.",
+      "Cổ phiếu Vingroup (VIC) tăng 5%, đóng góp gần 10,8 điểm vào VN-Index.",
+      "Vinpearl (VPL) và Vinamilk (VNM) cũng hỗ trợ tích cực thị trường.",
+      "Thanh khoản sàn HoSE đạt trên 23.700 tỷ đồng, nhà đầu tư nước ngoài mua ròng chủ yếu VIC, VNM.",
+      "Tâm lý nhà đầu tư vẫn thận trọng, thị trường dao động giằng co quanh vùng 1.680-1.700 điểm."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "score_eff": 0.5326630539245423,
+    "tickers": [
+      "VIC",
+      "VPL",
+      "VNM",
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "882b7fe4ce5650fc32a3c20fe506bcc9",
+    "published_at": "2025-11-25T15:33:00Z",
+    "published_ts": 1764084780,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Chứng khoán giảm, tài sản tỉ phú Phạm Nhật Vượng vẫn tăng mạnh, vào tốp 100 thế giới",
+    "url": "https://nld.com.vn/chung-khoan-giam-tai-san-ti-phu-pham-nhat-vuong-van-tang-manh-vao-top-100-the-gioi-196251125153523504.htm",
+    "summary": [
+      "Thị trường chứng khoán Việt Nam giảm điểm với VN-Index mất 7,62 điểm.",
+      "Tài sản tỉ phú Phạm Nhật Vượng tăng mạnh, vào tốp 100 người giàu thế giới.",
+      "Cổ phiếu VIC của Vingroup duy trì sắc xanh, vốn hóa gần 950.000 tỉ đồng.",
+      "Khối ngoại bán ròng mạnh nhưng vẫn mua ròng cổ phiếu FPT, VNM.",
+      "Cổ phiếu VJC tăng mạnh, dòng tiền lớn đổ vào nhóm hàng không – du lịch."
+    ],
+    "sentiment": {
+      "label": "neu",
+      "score": 0.55
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "FPT",
+      "VNM"
+    ],
+    "category": "company"
+  },
+  {
     "id": "d5a8e7971f38699f4359fd8aafe4bf67",
     "published_at": "2025-11-16T09:48:44Z",
     "published_ts": 1763286524,
