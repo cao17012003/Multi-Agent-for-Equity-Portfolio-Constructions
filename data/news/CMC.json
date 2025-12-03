@@ -1,0 +1,20 @@
+[
+  {
+    "id": "1a66a6d0777fb237e8c16e3f36bc49e3",
+    "published_at": "2025-11-20T01:43:00Z",
+    "published_ts": 1763602980,
+    "source": "CafeF Doanh nghiệp",
+    "title": "Bộ trưởng Nguyễn Mạnh Hùng \"chỉ thẳng\" CMC: Không ai thành công khi đi lại con đường cũ, quyết định đúng không bằng một quyết định được làm tới cùng",
+    "url": "https://cafef.vn/bo-truong-nguyen-manh-hung-chi-thang-cmc-khong-ai-thanh-cong-khi-di-lai-con-duong-cu-quyet-dinh-dung-khong-bang-mot-quyet-dinh-duoc-lam-toi-cung-188251120084314476.chn",
+    "summary": "Bộ trưởng Nguyễn Mạnh Hùng nhấn mạnh CMC cần đổi mới và dám thực hiện quyết định đến cùng thay vì đi lại con đường cũ. Ông cho rằng việc chọn AI hay bán dẫn không quan trọng bằng sự quyết tâm thực hiện.",
+    "sentiment": {
+      "label": "pos",
+      "score": 0.75
+    },
+    "score_eff": 0.19916801896255332,
+    "tickers": [
+      "CMC"
+    ],
+    "category": "company"
+  }
+]

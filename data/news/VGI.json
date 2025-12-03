@@ -1,5 +1,66 @@
 [
   {
+    "id": "50cf038a0d4e7e712ce2d239c5af447f",
+    "published_at": "2025-12-03T15:14:23Z",
+    "published_ts": 1764774863,
+    "source": "Tuổi Trẻ Kinh doanh",
+    "title": "Cổ phiếu ngân hàng bất ngờ 'nổi sóng', chứng khoán bay cao",
+    "url": "https://tuoitre.vn/co-phieu-ngan-hang-bat-ngo-noi-song-chung-khoan-bay-cao-20251203150321046.htm",
+    "summary": [
+      "VN-Index tăng gần 15 điểm, vượt mốc 1.730 nhờ nhóm cổ phiếu ngân hàng và bán lẻ.",
+      "CTG tăng sát trần 6,01% với đợt phát hành cổ phiếu trả cổ tức lớn.",
+      "Nhiều cổ phiếu ngân hàng như MBB, VPB, VCB, BID đồng loạt tăng mạnh.",
+      "Nhóm bán lẻ cũng tăng vượt trội, với MWG và FRT tăng kịch trần.",
+      "Thanh khoản thị trường tăng, dòng tiền tập trung vào ngân hàng và bán lẻ."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.85,
+    "tickers": [
+      "CTG",
+      "MBB",
+      "VPB",
+      "VCB",
+      "BID",
+      "ACB",
+      "ABB",
+      "MSB",
+      "LPB",
+      "MSN",
+      "MWG",
+      "DWG",
+      "FRT",
+      "VGI"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "44f15d3e2903a04766ec6c0fdd188000",
+    "published_at": "2025-11-28T10:09:00Z",
+    "published_ts": 1764324540,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Không liên lạc được với doanh nghiệp tuyên bố có 100 tỉ USD làm đường sắt tốc độ cao Bắc - Nam",
+    "url": "https://nld.com.vn/khong-lien-lac-duoc-voi-doanh-nghiep-tuyen-bo-co-100-ti-usd-lam-duong-sat-toc-do-cao-bac-nam-196251128095959656.htm",
+    "summary": [
+      "Liên minh nhà đầu tư Mekolor và Great (USA) tuyên bố huy động 100 tỉ USD cho dự án đường sắt tốc độ cao Bắc - Nam nhưng không liên lạc được.",
+      "Nhiều doanh nghiệp tham gia dự án có năng lực tài chính và hồ sơ chưa rõ ràng, thiếu minh bạch.",
+      "Vingroup thông qua công ty Vinspeed mong muốn đầu tư dự án với tổng mức trên 61 tỉ USD, đề nghị vay 80% vốn đầu tư.",
+      "Phó Thủ tướng yêu cầu các bộ ngành hoàn thiện phương án đầu tư minh bạch, khách quan cho dự án.",
+      "Dự án có 3 phương thức đầu tư: công, PPP và tư nhân, cần lựa chọn hình thức tối ưu nhất."
+    ],
+    "sentiment": {
+      "label": "neg",
+      "score": 0.75
+    },
+    "score_eff": -0.45543627185141433,
+    "tickers": [
+      "VGI"
+    ],
+    "category": "company"
+  },
+  {
     "id": "aa6196cfac4ff410ca299a724381fcaa",
     "source": "CafeF Doanh nghiệp",
     "title": "Viettel Global báo lãi kỷ lục Quý 3/2025, doanh thu tăng trưởng trên 20% suốt 8 quý liên tiếp",

@@ -26,7 +26,7 @@ def get_sentiment_data(ticker: str) -> Dict[str, Any]:
     Lấy dữ liệu sentiment từ tin tức cho mã cổ phiếu.
 
     Args:
-        ticker: Mã cổ phiếu (VD: FPT, CMG, VTP)
+        ticker: Mã cổ phiếu (VD: FPT, CMG, SAM)
 
     Returns:
         Dict chứa phân tích sentiment
@@ -63,7 +63,7 @@ def get_price_stats(ticker: str, lookback_days: int = 252) -> Dict[str, Any]:
     Lấy thống kê giá và các chỉ số định giá cho mã cổ phiếu.
 
     Args:
-        ticker: Mã cổ phiếu (VD: FPT, CMG, VTP)
+        ticker: Mã cổ phiếu (VD: FPT, CMG, SAM)
         lookback_days: Số ngày lookback (mặc định 252 = 1 năm)
 
     Returns:
@@ -104,7 +104,7 @@ def get_financial_reports(ticker: str, period: str = "annual") -> Dict[str, Any]
     MULTI-YEAR: Trả về metrics 4 năm (2022-2025) theo kiến trúc 3+1.
 
     Args:
-        ticker: Mã cổ phiếu (VD: FPT, CMG, VTP)
+        ticker: Mã cổ phiếu (VD: FPT, CMG, SAM)
         period: Kỳ báo cáo ("quarterly" hoặc "annual") - mặc định annual cho trend analysis
 
     Returns:
@@ -137,7 +137,7 @@ def query_rag_reports(ticker: str, question: str, top_k: int = 18) -> Dict[str, 
     Query báo cáo PDF từ Qdrant Vector Database (RAG) - MULTI-YEAR.
 
     Args:
-        ticker: Mã cổ phiếu (VD: FPT, CMG, VTP)
+        ticker: Mã cổ phiếu (VD: FPT, CMG, SAM)
         question: Câu hỏi dạng topic-based tiếng Việt
         top_k: Số chunks trả về (mặc định 18 cho multi-year)
 
@@ -152,6 +152,7 @@ def query_rag_reports(ticker: str, question: str, top_k: int = 18) -> Dict[str, 
         if service.rag_pipeline:
             return service.rag_pipeline.query_multi_year(
                 ticker=ticker,
+                question=question,  # Enable dynamic query expansion
                 years=None,  # dùng default config (có thể bao gồm năm mới)
                 top_k_per_year=5,
                 min_score=0.20,
@@ -167,8 +168,10 @@ def analyze_fundamental(ticker: str, question: str) -> Dict[str, Any]:
     Phân tích cơ bản tổng hợp MULTI-YEAR (vnstock + RAG) - Kiến trúc 3+1.
 
     Args:
-        ticker: Mã cổ phiếu (VD: FPT, CMG, VTP)
+        ticker: Mã cổ phiếu (VD: FPT, CMG, SAM)
+                ⚠️ CHỈ HỖ TRỢ: FPT, CMG, ELC, DGW, SAM, CTR, VGI, SGT, FOX, ITD
         question: Câu hỏi dạng topic-based tiếng Việt
+                  (VD: "phân tích toàn diện các chỉ tiêu tài chính giai đoạn 2022-2025")
 
     Returns:
         Dict chứa:

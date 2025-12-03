@@ -1,21 +1,819 @@
 [
   {
-    "id": "96d6cc8cee05cc3591b79b7d51701136",
+    "id": "37f84d3df55315798c9b35ebd2529b05",
+    "published_at": "2025-12-03T15:30:00Z",
+    "published_ts": 1764775800,
+    "source": "Tuổi Trẻ Kinh doanh",
+    "title": "Cà Mau: Thủy sản xanh thu hút làn sóng đầu tư mới",
+    "url": "https://tuoitre.vn/ca-mau-thuy-san-xanh-thu-hut-lan-song-dau-tu-moi-20251203125237637.htm",
+    "summary": [
+      "Cà Mau tập trung phát triển thủy sản xanh, thu hút làn sóng đầu tư mới.",
+      "CamaUP'25 thu hút nhiều dự án khởi nghiệp đổi mới sáng tạo trong lĩnh vực thủy sản.",
+      "Tỉnh cam kết hỗ trợ thủ tục, vốn và chính sách ưu đãi cho doanh nghiệp.",
+      "Hợp nhất Cà Mau và Bạc Liêu tạo động lực phát triển kinh tế - tài chính vùng cực Nam.",
+      "Chính quyền tăng cường cải cách hành chính, nâng cao môi trường đầu tư kinh doanh."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.85,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "a43e697dc9310811633539f7971ee155",
+    "published_at": "2025-12-03T15:27:00Z",
+    "published_ts": 1764775620,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Chứng khoán ngày 3-12: Cổ phiếu \"vua\" nổi sóng, VN-Index bứt phá dũng mãnh",
+    "url": "https://nld.com.vn/chung-khoan-ngay-3-12-co-phieu-vua-noi-song-vn-index-but-pha-dung-manh-196251203153204061.htm",
+    "summary": [
+      "VN-Index tăng 14,71 điểm, đạt 1.731,77 điểm nhờ dòng tiền lớn đổ vào nhóm cổ phiếu vốn hóa lớn.",
+      "Nhóm cổ phiếu ngân hàng 'vua' đồng loạt tăng mạnh, dẫn đầu bởi CTG tăng 6%, VPB 4,7%, BID và MBB 4,2%.",
+      "Nhóm bán lẻ cũng tăng tích cực với FRT tăng kịch trần 7%, MWG tăng 5,9%, DGW tăng 3,7%.",
+      "Nhóm bất động sản phân hóa, VIC giảm 2%, VRE giảm 1,1%, trong khi các mã Mid-cap tăng nhẹ.",
+      "Áp lực chốt lời có thể xuất hiện trong các phiên tới, nhà đầu tư nên thận trọng và ưu tiên nắm giữ cổ phiếu nhóm dẫn dắt."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.85,
+    "tickers": [
+      "FPT",
+      "DGW",
+      "VCB",
+      "CTG",
+      "VPB",
+      "BID",
+      "MBB",
+      "FRT",
+      "MWG"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "46adedd71a22933d14b0d65b3868faaf",
+    "published_at": "2025-12-03T14:24:00Z",
+    "published_ts": 1764771840,
+    "source": "Tuổi Trẻ Kinh doanh",
+    "title": "SCIC muốn chuyển đổi mô hình kinh doanh, quản lý vốn như Temasek của Singapore",
+    "url": "https://tuoitre.vn/scic-muon-chuyen-doi-mo-hinh-kinh-doanh-quan-ly-von-nhu-temasek-cua-singapore-20251203124258073.htm",
+    "summary": [
+      "SCIC muốn chuyển đổi mô hình kinh doanh, quản lý vốn theo mô hình Temasek của Singapore.",
+      "SCIC đã đạt nhiều kết quả kinh doanh tích cực trong 19 năm qua với lợi nhuận và vốn tăng mạnh.",
+      "Mục tiêu là phát triển SCIC thành quỹ đầu tư Chính phủ chuyên nghiệp, tập trung tái cơ cấu vốn nhà nước.",
+      "SCIC sẽ đẩy mạnh thoái vốn, cổ phần hóa và mở rộng đầu tư, trong đó có bán vốn tại FPT.",
+      "Chuyển đổi nhằm nâng cao hiệu quả đầu tư, minh bạch và thu hút đầu tư nước ngoài."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.85,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "238e66d8b5b3a2b9101ddfac9e36ea69",
+    "published_at": "2025-12-03T12:59:00Z",
+    "published_ts": 1764766740,
+    "source": "Tuổi Trẻ Kinh doanh",
+    "title": "Khi người Việt sẵn sàng chi đậm cho smartphone: Một cuộc chơi lifestyle mới?",
+    "url": "https://tuoitre.vn/khi-nguoi-viet-san-sang-chi-dam-cho-smartphone-mot-cuoc-choi-lifestyle-moi-20251203124149577.htm",
+    "summary": [
+      "Người Việt ngày càng ưa chuộng iPhone, thị phần Apple tại Việt Nam đạt trên 40% vào tháng 10-2025.",
+      "Việt Nam trở thành thị trường mở bán iPhone mới đầu tiên trên thế giới.",
+      "Doanh số Apple trên sàn thương mại điện tử tăng 72,2% quý 3-2025 so với cùng kỳ.",
+      "Người dùng đánh giá cao độ bền, bảo mật và hệ sinh thái sản phẩm của Apple.",
+      "Xu hướng tiêu dùng smartphone cao cấp phản ánh thu nhập tăng và phong cách sống hiện đại."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.85,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "68f5270e0a773bf72de907397e3f8110",
+    "published_at": "2025-12-03T09:40:00Z",
+    "published_ts": 1764754800,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Đề xuất nhân sự cấp cao Gelex vào HĐQT FPT Telecom",
+    "url": "https://nld.com.vn/hang-loat-nhan-su-cap-cao-gelex-bat-ngo-xuat-hien-tai-fpt-telecom-196251203090912812.htm",
+    "summary": [
+      "FPT Telecom đề xuất bầu bổ sung ông Nguyễn Trọng Trung từ Gelex vào HĐQT nhiệm kỳ 2023-2028.",
+      "Bộ Công an tiếp nhận quyền đại diện vốn Nhà nước tại FPT Telecom từ SCIC.",
+      "Quý III/2025, FPT Telecom đạt doanh thu gần 4.930 tỉ đồng, tăng 8%, lợi nhuận sau thuế tăng 26%.",
+      "Lũy kế 9 tháng, doanh thu tăng 12%, lợi nhuận sau thuế tăng hơn 21%.",
+      "Công ty cải thiện hạ tầng, dịch vụ và tối ưu tài chính giúp kết quả kinh doanh tích cực."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.8451808814743417,
+    "tickers": [
+      "FPT",
+      "FOX",
+      "GEX"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "36065dfb016c2009afbc60a7c2dea783",
+    "published_at": "2025-12-03T04:39:00Z",
+    "published_ts": 1764736740,
     "source": "CafeF Doanh nghiệp",
-    "title": "OCBS VÀ FPT ký kết hợp tác, kiến tạo hệ sinh thái tài chính số hiện đại với AI",
-    "summary": "OCBS và FPT ký kết hợp tác về hệ sinh thái tài chính số",
+    "title": "Chưa từng có: FPT bắt tay Vietnam Airlines tổ chức ngày hẹn hò se duyên cho 100 nhân sự độc thân",
+    "url": "https://cafef.vn/chua-tung-co-fpt-bat-tay-vietnam-airlines-to-chuc-ngay-hen-ho-se-duyen-cho-100-nhan-su-doc-than-188251203113938036.chn",
+    "summary": [
+      "FPT hợp tác với Vietnam Airlines tổ chức sự kiện hẹn hò cho 100 nhân sự độc thân.",
+      "Sự kiện dành cho 50 cán bộ phần mềm FPT và 50 nhân viên Vietnam Airlines tuổi 24-35.",
+      "Hoạt động nhằm tăng cường kết nối và gắn kết nhân sự giữa hai công ty."
+    ],
     "sentiment": {
       "label": "pos",
       "score": 0.8
     },
+    "score_eff": 0.7790612583824457,
     "tickers": [
       "FPT"
     ],
-    "category": "company",
+    "category": "company"
+  },
+  {
+    "id": "7868dd3910a8ca046d241a6263c6d51f",
+    "published_at": "2025-12-03T03:54:00Z",
+    "published_ts": 1764734040,
+    "source": "CafeF Thị trường",
+    "title": "Chưa từng có: FPT bắt tay Vietnam Airlines mở \"chuyến bay hẹn hò\" mai mối cho nhân viên còn độc thân",
+    "url": "https://cafef.vn/chua-tung-co-fpt-bat-tay-vietnam-airlines-mo-chuyen-bay-hen-ho-mai-moi-cho-nhan-vien-con-doc-than-188251203105450027.chn",
+    "summary": [
+      "FPT hợp tác với Vietnam Airlines tổ chức chuyến bay hẹn hò cho nhân viên độc thân.",
+      "Sự kiện nhằm tạo cơ hội kết nối và gặp gỡ thú vị cho nhân viên hai bên.",
+      "Hy vọng các cuộc gặp gỡ sẽ dẫn đến những mối quan hệ bền vững dịp Tết.",
+      "Hoạt động mang tính nhân văn, tăng sự gắn kết nội bộ và hình ảnh doanh nghiệp."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "score_eff": 0.7766886291286147,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "f21f183bfbdebfe36cde0cdb2c305daf",
+    "published_at": "2025-12-03T03:47:00Z",
+    "published_ts": 1764733620,
+    "source": "CafeF Doanh nghiệp",
+    "title": "Hàng loạt nhân sự cấp cao Gelex bất ngờ xuất hiện tại FPT Telecom",
+    "url": "https://cafef.vn/hang-loat-nhan-su-cap-cao-gelex-bat-ngo-xuat-hien-tai-fpt-telecom-188251203103755845.chn",
+    "summary": [
+      "FPT Telecom đề xuất bầu bổ sung ông Nguyễn Trọng Trung từ Gelex vào HĐQT nhiệm kỳ 2023-2028.",
+      "Sự xuất hiện của nhân sự cấp cao Gelex tại FPT Telecom gây chú ý.",
+      "Điều này có thể tăng cường hợp tác giữa FPT và Gelex."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.75
+    },
+    "score_eff": 0.7277629401007597,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "159579ea453e140282ef311591fd34e6",
+    "published_at": "2025-12-03T00:27:22Z",
+    "published_ts": 1764721642,
+    "source": "VnExpress Kinh doanh",
+    "title": "Sếp Gelex được đề cử vào Hội đồng quản trị FPT Telecom",
+    "url": "https://vnexpress.net/sep-gelex-duoc-de-cu-vao-hoi-dong-quan-tri-fpt-telecom-4989018.html",
+    "summary": [
+      "FPT Telecom dự kiến bầu bổ sung 3 thành viên HĐQT, trong đó có ông Nguyễn Trọng Trung từ Gelex.",
+      "Bộ Công an tiếp nhận quyền đại diện vốn Nhà nước tại FPT Telecom từ SCIC.",
+      "FPT Telecom đạt doanh thu 14.287 tỷ đồng, tăng 12% trong 9 tháng đầu năm.",
+      "Lợi nhuận trước thuế tăng 21%, hoàn thành 77% kế hoạch năm.",
+      "FPT vẫn giữ vai trò công ty mẹ của FPT Telecom."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.8137550471460884,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "54315a3789574d861a89ea9be3732bcd",
+    "published_at": "2025-12-02T19:43:00Z",
+    "published_ts": 1764704580,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Du khách Trung Quốc uống cà phê Highlands, đi siêu thị có thể quét mã QR tại Việt Nam",
+    "url": "https://nld.com.vn/du-khach-trung-quoc-uong-ca-phe-highland-di-sieu-thi-co-the-quet-ma-qr-tai-viet-nam-19625120219305773.htm",
+    "summary": [
+      "NAPAS phối hợp với UnionPay, ICBC và Vietcombank ra mắt kết nối thanh toán QR song phương Việt - Trung.",
+      "Du khách Trung Quốc có thể thanh toán tại Highlands Coffee, siêu thị thuộc Center Retail và Sun World bằng mã QR Việt Nam.",
+      "Dự án thúc đẩy thanh toán không dùng tiền mặt, tăng cường giao lưu kinh tế và sử dụng đồng nội tệ giữa hai nước.",
+      "Việt Nam đón hơn 3,9 triệu khách Trung Quốc trong 9 tháng đầu năm 2025, tăng 43,9%.",
+      "NAPAS và UPI dự kiến hoàn tất kết nối thanh toán ngược cho người Việt tại Trung Quốc đầu năm 2026."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.7979072718630241,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "166850dcb4e77774d88de277854c5b51",
+    "published_at": "2025-12-02T18:00:00Z",
+    "published_ts": 1764698400,
+    "source": "Tuổi Trẻ Kinh doanh",
+    "title": "Agribank ‘bắt tay’ với VNPAY hỗ trợ hộ kinh doanh, chuẩn hóa quản lý thuế",
+    "url": "https://tuoitre.vn/agribank-bat-tay-voi-vnpay-ho-tro-ho-kinh-doanh-chuan-hoa-quan-ly-thue-20251202173549666.htm",
+    "summary": [
+      "Agribank hợp tác với VNPAY triển khai giải pháp số hỗ trợ hộ kinh doanh chuyển đổi số và chuẩn hóa quản lý thuế.",
+      "Bộ giải pháp bao gồm phần mềm quản lý bán hàng, hóa đơn điện tử, chữ ký số và các công cụ thanh toán đa dạng.",
+      "Hợp tác giúp hộ kinh doanh giảm chi phí, nâng cao hiệu quả vận hành và tuân thủ quy định thuế mới.",
+      "VNPAY tặng bộ giải pháp chuyển đổi số đến hết năm 2028 nhằm hỗ trợ doanh nghiệp làm quen với mô hình quản lý hiện đại.",
+      "Tin tức liên quan đến hợp tác giữa Agribank, VNPAY và Thuế TP.HCM, không đề cập cụ thể đến các công ty trong danh sách mã chứng khoán."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.7923555908403387,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "d5b6f04bf257295242d288700706ce80",
+    "published_at": "2025-12-02T13:53:00Z",
+    "published_ts": 1764683580,
+    "source": "CafeF Thị trường",
+    "title": "Về với Bộ Công an, FPT Telecom muốn bổ nhiệm \"sếp\" GELEX vào HĐQT",
+    "url": "https://cafef.vn/ve-voi-bo-cong-an-fpt-telecom-muon-bo-nhiem-sep-gelex-vao-hdqt-18825120220535338.chn",
+    "summary": [
+      "FPT Telecom tổ chức ĐHĐCĐ đầu tiên dưới sự quản lý của Bộ Công an.",
+      "Sẽ xem xét miễn nhiệm và bầu bổ sung thành viên HĐQT, Ban Kiểm soát nhiệm kỳ 2023-2028.",
+      "FPT Telecom đề xuất bổ nhiệm 'sếp' GELEX vào HĐQT.",
+      "Sự kiện đánh dấu bước chuyển đổi quản lý vốn Nhà nước tại FPT Telecom."
+    ],
+    "sentiment": {
+      "label": "neu",
+      "score": 0.5
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "ebd7cea2f73a335718806ba888e4590c",
+    "published_at": "2025-12-02T13:49:00Z",
+    "published_ts": 1764683340,
+    "source": "CafeF Doanh nghiệp",
+    "title": "Bất ngờ tại FPT Telecom: Phó Tổng Giám đốc GELEX được GTEL - Bộ Công An đề cử vào Hội đồng quản trị",
+    "url": "https://cafef.vn/bat-ngo-tai-fpt-telecom-pho-tong-giam-doc-gelex-duoc-gtel-bo-cong-an-de-cu-vao-hoi-dong-quan-tri-188251202204527193.chn",
+    "summary": [
+      "FPT Telecom kiện toàn bộ máy nhân sự cấp cao.",
+      "Phó Tổng Giám đốc GELEX được GTEL - Bộ Công An đề cử vào Hội đồng quản trị.",
+      "Chuyển giao quyền đại diện vốn Nhà nước từ SCIC sang Bộ Công an.",
+      "Sự xuất hiện của các ứng viên đến từ GTEL và GELEX tại FPT Telecom."
+    ],
+    "sentiment": {
+      "label": "neu",
+      "score": 0.5
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "01b2cf4004598ce5f4ca4bbafbd0a1c8",
+    "published_at": "2025-12-02T08:29:44Z",
+    "published_ts": 1764664184,
+    "source": "VnExpress Kinh doanh",
+    "title": "Chứng khoán lên mức cao nhất 6 tuần",
+    "url": "https://vnexpress.net/chung-khoan-hom-nay-2-12-vn-index-len-muc-cao-nhat-6-tuan-4988866.html",
+    "summary": [
+      "VN-Index tăng hơn 15 điểm, đạt mức cao nhất trong 6 tuần qua.",
+      "Cổ phiếu VIC của Vingroup tăng 1,9%, thiết lập kỷ lục mới với thanh khoản cao nhất thị trường.",
+      "Các bluechip như VJC, TCB, VHM, GEE hỗ trợ tích cực cho thị trường.",
+      "VPB giảm 1,4%, ảnh hưởng tiêu cực đến chỉ số chung.",
+      "Nhà đầu tư nước ngoài mua ròng gần 637 tỷ đồng, mức cao nhất gần một tháng."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.75
+    },
+    "score_eff": 0.6722594231962198,
+    "tickers": [
+      "VIC",
+      "VJC",
+      "TCB",
+      "VHM",
+      "GEE",
+      "VPB",
+      "MBB",
+      "VNM",
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "85b8f923c5b9233b70de305c227607b7",
+    "published_at": "2025-12-01T16:57:00Z",
+    "published_ts": 1764608220,
+    "source": "Người Lao Động Kinh tế",
+    "title": "VN-Index vượt 1.700 điểm, tài khoản nhà đầu tư vẫn \"bốc hơi\"",
+    "url": "https://nld.com.vn/vn-index-vuot-1700-diem-tai-khoan-nha-dau-tu-van-boc-hoi-196251201165738414.htm",
+    "summary": [
+      "VN-Index vượt ngưỡng 1.700 điểm, đạt mức cao nhất từ tháng 10.",
+      "Nhóm cổ phiếu trụ như VIC, VPL, VHM đóng góp lớn vào đà tăng.",
+      "Dòng tiền vẫn yếu, thanh khoản thấp so với kỳ vọng.",
+      "Khối ngoại bán ròng mạnh ở nhóm bất động sản, mua ròng ở FPT, MSN, VNM.",
+      "Thị trường phân hóa rõ rệt, nhiều nhà đầu tư vẫn chịu lỗ dù chỉ số tăng."
+    ],
+    "sentiment": {
+      "label": "neu",
+      "score": 0.55
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "FPT",
+      "VNM"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "24c70feecf07dd1ac877de182d2c0e0f",
+    "published_at": "2025-12-01T09:32:25Z",
+    "published_ts": 1764581545,
+    "source": "VnExpress Kinh doanh",
+    "title": "Cổ phiếu 'họ Vin' kéo VN-Index trở lại mốc 1.700 điểm",
+    "url": "https://vnexpress.net/chung-khoan-hom-nay-co-phieu-ho-vin-keo-vn-index-tro-lai-moc-1-700-diem-4988406.html",
+    "summary": [
+      "VN-Index trở lại mốc 1.700 điểm sau hơn một tháng rưỡi nhờ cổ phiếu 'họ Vin'.",
+      "VIC tăng 3,6%, đóng góp hơn 8 điểm cho VN-Index với thanh khoản cao nhất thị trường.",
+      "VPL và VHM cũng tăng mạnh, hỗ trợ tích cực cho chỉ số.",
+      "Thị trường vẫn có nhiều cổ phiếu giảm và thanh khoản giảm, thể hiện tâm lý thận trọng.",
+      "Khối ngoại bán ròng mạnh VHM và VIC, gom hàng FPT và MSN."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.75
+    },
+    "score_eff": 0.6115107307165911,
+    "tickers": [
+      "VIC",
+      "VPL",
+      "VHM",
+      "FPT",
+      "MSN"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "592461995dfcaeb23b9f4fa87c778d10",
+    "published_at": "2025-12-01T08:45:00Z",
+    "published_ts": 1764578700,
+    "source": "CafeF Thị trường",
+    "title": "Phiên 1/12: Khối ngoại quay đầu bán ròng hàng trăm tỷ đồng, cổ phiếu nào bị \"xả\" mạnh nhất?",
+    "url": "https://cafef.vn/phien-1-12-khoi-ngoai-quay-dau-ban-rong-hang-tram-ty-dong-co-phieu-nao-bi-xa-manh-nhat-188251201153125148.chn",
+    "summary": [
+      "Khối ngoại quay đầu bán ròng hàng trăm tỷ đồng trong phiên 1/12.",
+      "Cổ phiếu FPT được khối ngoại mua mạnh nhất với giá trị khoảng 93 tỷ đồng.",
+      "Tác động tích cực đến cổ phiếu FPT nhờ lực cầu từ nhà đầu tư nước ngoài."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "score_eff": 0.650020823188932,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "f5b51954f0207d2911c842dbc78425de",
+    "published_at": "2025-12-01T06:00:00Z",
+    "published_ts": 1764568800,
+    "source": "Tuổi Trẻ Kinh doanh",
+    "title": "Tin tức sáng 1-12: Trợ cấp thất nghiệp có tăng khi lương tối thiểu tăng?",
+    "url": "https://tuoitre.vn/tin-tuc-sang-1-12-tro-cap-that-nghiep-co-tang-khi-luong-toi-thieu-tang-20251130054952399.htm",
+    "summary": [
+      "Quốc hội thảo luận các cơ chế tháo gỡ khó khăn trong Luật Đất đai và chuyển đổi số.",
+      "Từ 1-1-2026, trợ cấp thất nghiệp tối đa tăng theo lương tối thiểu vùng, tăng từ 1,25 đến 1,75 triệu đồng/tháng.",
+      "Nhiều quỹ cổ phiếu ghi nhận lợi nhuận giảm và có xu hướng rút ròng trong tháng 10-2025.",
+      "FPT, MSN, IJC được các quỹ mua ròng trong khi nhóm tài chính bị bán ròng mạnh.",
+      "Vợ ông Bùi Thành Nhơn không bán hết cổ phiếu NVL do thay đổi kế hoạch."
+    ],
+    "sentiment": {
+      "label": "neu",
+      "score": 0.55
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "0120e757c6169b9ed0da579c2dc050a7",
+    "published_at": "2025-11-30T06:53:00Z",
+    "published_ts": 1764485580,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Giải phóng hàng điện máy tồn kho trước Tết",
+    "url": "https://nld.com.vn/giai-phong-hang-dien-may-ton-kho-truoc-tet-196251129212638421.htm",
+    "summary": [
+      "Thị trường điện máy tồn kho lớn, sức mua thấp do kinh tế khó khăn và thắt chặt chi tiêu.",
+      "Các hệ thống bán lẻ như FPT Shop, Điện máy Xanh đồng loạt giảm giá sâu 30%-60% để giải phóng hàng tồn.",
+      "Ngành hàng điện máy rơi vào điểm bão hòa, thay đổi chiến lược kinh doanh tập trung vào dịch vụ hậu mãi và bán hàng trả góp.",
+      "Sản phẩm cao cấp tích hợp AI tăng trưởng tốt, trong khi sản phẩm giá thấp giảm sút.",
+      "Dự báo giá hàng điện máy dịp Tết giảm nhẹ để kích cầu, nhưng sức mua chưa cải thiện đáng kể."
+    ],
+    "sentiment": {
+      "label": "neg",
+      "score": 0.75
+    },
+    "score_eff": -0.5477549336787654,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "937503d8391090da59d8d314f884411f",
+    "published_at": "2025-11-29T17:01:00Z",
+    "published_ts": 1764435660,
+    "source": "CafeF Thị trường",
+    "title": "Lịch chốt quyền cổ tức 1/12– 5/12: FPT, CTD, MSH đồng loạt \"lăn chốt\", cổ tức tiền mặt cao nhất 40%",
+    "url": "https://cafef.vn/lich-chot-quyen-co-tuc-1-12-5-12-fpt-ctd-msh-dong-loat-lan-chot-co-tuc-tien-mat-cao-nhat-40-188251129222543652.chn",
+    "summary": [
+      "Tuần này có 16 doanh nghiệp trả cổ tức tiền mặt.",
+      "Mức cổ tức cao nhất là 40%, thấp nhất là 1,3%.",
+      "FPT, CTD, MSH đồng loạt chốt quyền cổ tức từ 1/12 đến 5/12."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "score_eff": 0.551734765788872,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "aa4d9e2870abc6c02e7d143828a763cb",
+    "published_at": "2025-11-29T09:21:00Z",
+    "published_ts": 1764408060,
+    "source": "CafeF Doanh nghiệp",
+    "title": "FPT tham gia liên minh bán dẫn, thúc đẩy hợp tác đại học, doanh nghiệp",
+    "url": "https://cafef.vn/fpt-tham-gia-lien-minh-ban-dan-thuc-day-hop-tac-dai-hoc-doanh-nghiep-18825112915220236.chn",
+    "summary": [
+      "FPT tham gia liên minh bán dẫn tại Đại học Quốc gia Hà Nội.",
+      "Liên minh giúp khắc phục hai khoảng trống lớn trong hệ sinh thái bán dẫn Việt Nam.",
+      "Tạo cơ hội hợp tác giữa đại học, viện nghiên cứu và doanh nghiệp.",
+      "Đẩy mạnh phát triển ngành công nghiệp bán dẫn chiến lược của thế kỷ 21."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.5679383066395043,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "b4fdd28c8b30b80c156786ff2ed5028c",
+    "published_at": "2025-11-28T15:34:00Z",
+    "published_ts": 1764344040,
+    "source": "Người Lao Động Kinh tế",
+    "title": "VN-Index lên sát 1.700 điểm, tỉ phú Phạm Nhật Vượng vào tốp 98 người giàu nhất thế giới",
+    "url": "https://nld.com.vn/vn-index-len-sat-1700-diem-ti-phu-pham-nhat-vuong-vao-top-98-nguoi-giau-nhat-the-gioi-196251128153338772.htm",
+    "summary": [
+      "VN-Index tăng 0,40% lên gần 1.700 điểm, đạt mức cao nhất gần một tháng.",
+      "Cổ phiếu Vingroup (VIC) tăng mạnh 5%, đóng góp lớn vào đà tăng của VN-Index.",
+      "Tỉ phú Phạm Nhật Vượng vào tốp 98 người giàu nhất thế giới với tài sản 23,3 tỉ USD.",
+      "Nhiều bluechip như FPT, VCB bị bán ròng mạnh, thị trường có sự phân hóa rõ nét.",
+      "Dòng tiền thận trọng trước vùng kháng cự 1.700 điểm, thanh khoản giảm nhẹ."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.75
+    },
+    "score_eff": 0.46573007907117026,
+    "tickers": [
+      "FPT",
+      "VNM"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "6e7d2fa0f3704d611b635a66ab34ac1a",
+    "published_at": "2025-11-28T08:57:36Z",
+    "published_ts": 1764320256,
+    "source": "VnExpress Kinh doanh",
+    "title": "Cổ phiếu Vingroup đỡ thị trường",
+    "url": "https://vnexpress.net/chung-khoan-hom-nay-28-11-co-phieu-vingroup-do-thi-truong-4987407.html",
+    "summary": [
+      "VN-Index tăng gần 7 điểm, đạt mức cao nhất hơn một tháng.",
+      "Cổ phiếu Vingroup (VIC) tăng 5%, đóng góp gần 10,8 điểm vào VN-Index.",
+      "Vinpearl (VPL) và Vinamilk (VNM) cũng hỗ trợ tích cực thị trường.",
+      "Thanh khoản sàn HoSE đạt trên 23.700 tỷ đồng, nhà đầu tư nước ngoài mua ròng chủ yếu VIC, VNM.",
+      "Tâm lý nhà đầu tư vẫn thận trọng, thị trường dao động giằng co quanh vùng 1.680-1.700 điểm."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "score_eff": 0.5326630539245423,
+    "tickers": [
+      "VIC",
+      "VPL",
+      "VNM",
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "27c4881af9480b7754a77b19196d96d8",
+    "published_at": "2025-11-26T15:40:00Z",
+    "published_ts": 1764171600,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Chứng khoán ngày 26-11: VN-Index bật mạnh hơn 20 điểm",
+    "url": "https://nld.com.vn/chung-khoan-ngay-26-11-vn-index-bat-manh-hon-20-diem-196251126154044271.htm",
+    "summary": [
+      "VN-Index tăng 20,01 điểm lên 1.680,36 điểm, tương ứng 1,20%.",
+      "Dòng tiền mạnh, khối ngoại mua ròng hơn 622 tỉ đồng, tập trung vào VPB, SHB, FPT, MSN.",
+      "Nhóm ngân hàng và chứng khoán dẫn dắt thị trường với nhiều mã tăng giá mạnh.",
+      "Thanh khoản cao với hơn 782 triệu cổ phiếu khớp lệnh, giá trị 22.767 tỉ đồng.",
+      "Thị trường có triển vọng tiếp tục tăng, hướng đến vùng kháng cự 1.700 điểm."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.9
+    },
+    "score_eff": 0.45865017966518984,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "macro"
+  },
+  {
+    "id": "af0186e0b1c68c31b7464ac2de13c398",
+    "published_at": "2025-11-26T11:56:00Z",
+    "published_ts": 1764158160,
+    "source": "CafeF Doanh nghiệp",
+    "title": "Gặp Phó Thủ tướng, Tổng giám đốc FPT kiến nghị về UAV, Hiếu PC đề xuất lập TT quốc gia phòng chống lừa đảo",
+    "url": "https://cafef.vn/gap-pho-thu-tuong-tong-giam-doc-fpt-kien-nghi-ve-uav-hieu-pc-de-xuat-lap-tt-quoc-gia-phong-chong-lua-dao-188251126185653938.chn",
+    "summary": [
+      "Tổng giám đốc FPT kiến nghị về UAV trong cuộc gặp Phó Thủ tướng.",
+      "Hiếu PC đề xuất lập Trung tâm quốc gia phòng chống lừa đảo.",
+      "Cuộc làm việc tập trung vào phát triển các ngành công nghệ chiến lược.",
+      "Sự kiện thể hiện vai trò của FPT trong đổi mới sáng tạo và công nghệ."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.42649601935563475,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "3f1c8afa07337b18f4e965e4f0d5ac1f",
+    "published_at": "2025-11-26T07:37:00Z",
+    "published_ts": 1764142620,
+    "source": "Thanh Niên Doanh nghiệp",
+    "title": "FPT hợp tác với Thuế TP.HCM ứng dụng AI để hỗ trợ người nộp thuế",
+    "url": "https://thanhnien.vn/fpt-hop-tac-voi-thue-tphcm-ung-dung-ai-de-ho-tro-nguoi-nop-thue-185251126142737858.htm",
+    "summary": [
+      "FPT hợp tác với Thuế TP.HCM ứng dụng AI hỗ trợ người nộp thuế.",
+      "Thỏa thuận nhằm nâng cao hiệu quả vận hành và phục vụ.",
+      "Ứng dụng trí tuệ nhân tạo trong công tác thuế tại TP.HCM."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.46167648809216144,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "4d9de12803c58b64c1a033a75b8ccd58",
+    "published_at": "2025-11-25T20:03:00Z",
+    "published_ts": 1764100980,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Thuế TP HCM tăng cường chuyển đổi số",
+    "url": "https://nld.com.vn/thue-tp-hcm-tang-cuong-chuyen-doi-so-196251125200012687.htm",
+    "summary": [
+      "Thuế TP HCM ký kết hợp tác với FPT và VNPAY để đẩy mạnh chuyển đổi số.",
+      "Ứng dụng AI giúp phân tích rủi ro và dự báo nguồn thu ngân sách chính xác.",
+      "Chuyển đổi số nhằm tối ưu hóa nguồn lực, nâng cao chất lượng dịch vụ thuế.",
+      "Hỗ trợ người nộp thuế và tăng cường quản lý hiệu quả tại TP HCM."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.39948960014464996,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "882b7fe4ce5650fc32a3c20fe506bcc9",
+    "published_at": "2025-11-25T15:33:00Z",
+    "published_ts": 1764084780,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Chứng khoán giảm, tài sản tỉ phú Phạm Nhật Vượng vẫn tăng mạnh, vào tốp 100 thế giới",
+    "url": "https://nld.com.vn/chung-khoan-giam-tai-san-ti-phu-pham-nhat-vuong-van-tang-manh-vao-top-100-the-gioi-196251125153523504.htm",
+    "summary": [
+      "Thị trường chứng khoán Việt Nam giảm điểm với VN-Index mất 7,62 điểm.",
+      "Tài sản tỉ phú Phạm Nhật Vượng tăng mạnh, vào tốp 100 người giàu thế giới.",
+      "Cổ phiếu VIC của Vingroup duy trì sắc xanh, vốn hóa gần 950.000 tỉ đồng.",
+      "Khối ngoại bán ròng mạnh nhưng vẫn mua ròng cổ phiếu FPT, VNM.",
+      "Cổ phiếu VJC tăng mạnh, dòng tiền lớn đổ vào nhóm hàng không – du lịch."
+    ],
+    "sentiment": {
+      "label": "neu",
+      "score": 0.55
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "FPT",
+      "VNM"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "c5da86c9a2333d8ce49db99fa1477f18",
+    "published_at": "2025-11-25T02:58:00Z",
+    "published_ts": 1764039480,
+    "source": "CafeF Thị trường",
+    "title": "FPT sẵn sàng làm 'tổng công trình sư' phát triển KHCN, đổi mới sáng tạo ở Quảng Ninh",
+    "url": "https://cafef.vn/fpt-san-sang-lam-tong-cong-trinh-su-phat-trien-khcn-doi-moi-sang-tao-o-quang-ninh-188251125095839113.chn",
+    "summary": [
+      "FPT cam kết làm 'tổng công trình sư' phát triển khoa học công nghệ và đổi mới sáng tạo tại Quảng Ninh.",
+      "Ông Nguyễn Văn Khoa, Tổng Giám đốc FPT, chia sẻ tầm nhìn hợp tác giữa doanh nghiệp và địa phương.",
+      "FPT tham gia thúc đẩy chuyển đổi số và kiến tạo tương lai số cho tỉnh Quảng Ninh."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.3722732924235314,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "ae64295164cbb11e60fa032a5db66ca9",
+    "published_at": "2025-11-25T02:58:00Z",
+    "published_ts": 1764039480,
+    "source": "CafeF Thị trường",
+    "title": "FPTS bán thành công gần 1,2 triệu cổ phiếu MSH",
+    "url": "https://cafef.vn/fpts-ban-thanh-cong-gan-12-trieu-co-phieu-msh-188251125095819886.chn",
+    "summary": "FPTS đã bán thành công gần 1,2 triệu cổ phiếu MSH, giảm tỷ lệ sở hữu xuống còn 10,665% vốn tại May Sông Hồng.",
+    "sentiment": {
+      "label": "neu",
+      "score": 0.5
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "a12f2c15a5ce84bb0ae7d2cf1e1ab979",
+    "published_at": "2025-11-24T08:45:00Z",
+    "published_ts": 1763973900,
+    "source": "CafeF Thị trường",
+    "title": "Khối ngoại thẳng tay bán ròng hơn 1.200 tỷ phiên đầu tuần, cổ phiếu nào bị \"xả\" mạnh nhất?",
+    "url": "https://cafef.vn/khoi-ngoai-thang-tay-ban-rong-hon-1200-ty-phien-dau-tuan-co-phieu-nao-bi-xa-manh-nhat-188251124153219057.chn",
+    "summary": [
+      "Khối ngoại bán ròng hơn 1.200 tỷ đồng trong phiên đầu tuần.",
+      "Cổ phiếu FPT được khối ngoại mua vào mạnh nhất với giá trị khoảng 157 tỷ đồng.",
+      "Dòng vốn ngoại có sự phân hóa rõ rệt giữa các cổ phiếu.",
+      "Tác động thị trường trung tính do có cả bán ròng và gom mua cổ phiếu."
+    ],
+    "sentiment": {
+      "label": "neu",
+      "score": 0.5
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "c327963d56c8972120de193261afe766",
+    "published_at": "2025-11-24T03:13:00Z",
+    "published_ts": 1763953980,
+    "source": "CafeF Thị trường",
+    "title": "FPT thiết lập quan hệ hợp tác với ITIDA, thúc đẩy chuyển đổi số tại Ai Cập",
+    "url": "https://cafef.vn/fpt-thiet-lap-quan-he-hop-tac-voi-itida-thuc-day-chuyen-doi-so-tai-ai-cap-18825112410112079.chn",
+    "summary": [
+      "FPT hợp tác với ITIDA thúc đẩy chuyển đổi số tại Ai Cập.",
+      "Hai bên phối hợp ứng dụng công nghệ số trong nhiều lĩnh vực.",
+      "Thỏa thuận mở rộng thị trường và tăng cường ảnh hưởng của FPT tại quốc tế."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.3375242305928667,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "9aa02ec7895d4786d96cec0db6ff8c39",
+    "published_at": "2025-11-23T11:12:00Z",
+    "published_ts": 1763896320,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Doanh số xe máy điện tăng chóng mặt",
+    "url": "https://nld.com.vn/doanh-so-xe-may-dien-tang-chong-mat-196251123104115866.htm",
+    "summary": [
+      "Doanh số xe máy điện tăng mạnh, đặc biệt VinFast đạt gần 235.000 xe trong 9 tháng đầu năm, tăng 489% so với cùng kỳ.",
+      "Các hãng như Yadea, Dat Bike, Selex cũng ghi nhận mức tăng doanh số đáng kể nhờ nhà máy trong nước và chính sách ưu đãi.",
+      "Xe máy xăng giảm doanh số, tồn kho lớn, chịu ảnh hưởng tiêu cực từ xu hướng chuyển đổi sang xe máy điện.",
+      "Chính sách hạn chế xe máy xăng tại Hà Nội và TPHCM thúc đẩy người tiêu dùng chuyển sang xe máy điện.",
+      "Giá xe máy điện ngày càng cạnh tranh, phù hợp với nhiều đối tượng khách hàng."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.3159617458419242,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "96d6cc8cee05cc3591b79b7d51701136",
     "published_at": "2025-11-21T14:30:00Z",
     "published_ts": 1763735400,
-    "score_eff": 0.7448649752922049,
-    "url": "https://cafef.vn/ocbs-va-fpt-ky-ket-hop-tac-kien-tao-he-sinh-thai-tai-chinh-so-hien-dai-voi-ai-188251121212649064.chn"
+    "source": "CafeF Doanh nghiệp",
+    "title": "OCBS VÀ FPT ký kết hợp tác, kiến tạo hệ sinh thái tài chính số hiện đại với AI",
+    "url": "https://cafef.vn/ocbs-va-fpt-ky-ket-hop-tac-kien-tao-he-sinh-thai-tai-chinh-so-hien-dai-voi-ai-188251121212649064.chn",
+    "summary": [
+      "OCBS và FPT ký kết biên bản ghi nhớ hợp tác toàn diện.",
+      "Hợp tác xây dựng hệ sinh thái tài chính số hiện đại.",
+      "Ứng dụng trí tuệ nhân tạo (AI) và dữ liệu lớn (Big Data).",
+      "Sự kiện diễn ra tại TP. Hồ Chí Minh ngày 20/11/2025."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.2627174388301755,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
   },
   {
     "id": "44677921397400a361c9f843fc856d02",
@@ -66,25 +864,26 @@
   },
   {
     "id": "772a610cf0fcefba4d40f473b2d455b1",
+    "published_at": "2025-11-20T13:43:00Z",
+    "published_ts": 1763646180,
     "source": "CafeF Doanh nghiệp",
     "title": "Nhóm kỹ sư FPT thức trắng đêm làm phần mềm miễn phí giúp dự báo mưa lũ, theo dõi ngập và gửi tín hiệu kêu cứu",
+    "url": "https://cafef.vn/nhom-ky-su-fpt-thuc-trang-dem-lam-phan-mem-mien-phi-giup-du-bao-mua-lu-theo-doi-ngap-va-gui-tin-hieu-keu-cuu-18825112020432926.chn",
     "summary": [
-      "FPT phát triển phần mềm miễn phí dự báo mưa lũ",
-      "Theo dõi ngập và gửi tín hiệu kêu cứu",
-      "Dự báo tốt cho khu vực Gia Lai"
+      "Nhóm kỹ sư FPT phát triển phần mềm miễn phí dự báo mưa lũ, theo dõi ngập và gửi tín hiệu kêu cứu.",
+      "Hệ thống hiện dự báo hiệu quả cho khu vực Gia Lai.",
+      "Đang mở rộng sang các tỉnh khác và nâng cao độ chính xác.",
+      "Sáng kiến hỗ trợ cộng đồng trong phòng chống thiên tai."
     ],
     "sentiment": {
       "label": "pos",
-      "score": 0.8
+      "score": 0.9
     },
+    "score_eff": 0.25113293818207894,
     "tickers": [
       "FPT"
     ],
-    "category": "company",
-    "published_at": "2025-11-20T13:43:00Z",
-    "published_ts": 1763646180,
-    "score_eff": 0.6724642431179975,
-    "url": "https://cafef.vn/nhom-ky-su-fpt-thuc-trang-dem-lam-phan-mem-mien-phi-giup-du-bao-mua-lu-theo-doi-ngap-va-gui-tin-hieu-keu-cuu-18825112020432926.chn"
+    "category": "company"
   },
   {
     "id": "702bc8ecc48c030806c9dba2ce26df04",
@@ -137,6 +936,24 @@
     "category": "company"
   },
   {
+    "id": "3a87fa317f768d710ce4fd10603aebe6",
+    "published_at": "2025-11-20T02:22:00Z",
+    "published_ts": 1763605320,
+    "source": "CafeF Doanh nghiệp",
+    "title": "Từ bục giảng đến thương trường: Loạt doanh nhân đình đám cùng chung xuất phát điểm từ ‘nghề giáo’",
+    "url": "https://cafef.vn/tu-buc-giang-den-thuong-truong-loat-doanh-nhan-dinh-dam-cung-chung-xuat-phat-diem-tu-nghe-giao-188251120092308912.chn",
+    "summary": "Nhiều doanh nhân nổi tiếng như Chủ tịch FPT Trương Gia Bình từng là nhà giáo trước khi chuyển sang kinh doanh.",
+    "sentiment": {
+      "label": "neu",
+      "score": 0.6
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
     "id": "a3ca17157e4443dfc994c89c32854054",
     "published_at": "2025-11-19T09:26:58Z",
     "published_ts": 1763544418,
@@ -161,6 +978,100 @@
     "category": "company"
   },
   {
+    "id": "9cd66af2153a1f5d38fa35878780e6b6",
+    "published_at": "2025-11-18T15:17:00Z",
+    "published_ts": 1763479020,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Chứng khoán Việt Nam ngày 18-11 ngược dòng thế giới, cổ phiếu Vingroup tiếp tục tăng",
+    "url": "https://nld.com.vn/chung-khoan-viet-nam-ngay-18-11-nguoc-dong-the-gioi-co-phieu-vingroup-tiep-tuc-tang-196251118151714841.htm",
+    "summary": [
+      "Thị trường chứng khoán Việt Nam ngày 18-11 tăng nhẹ, VN-Index đạt 1.659,92 điểm.",
+      "Nhóm cổ phiếu vốn hóa lớn như VIC, VHM, VPB, TPB góp phần giữ nhịp thị trường.",
+      "Dòng tiền tập trung vào nhóm cổ phiếu tăng giá với thanh khoản cao, bất chấp khối ngoại bán ròng.",
+      "Cổ phiếu ngân hàng và bất động sản có diễn biến tích cực, trong khi dầu khí điều chỉnh nhẹ.",
+      "Áp lực bán ròng của khối ngoại vẫn là yếu tố cần theo dõi trong các phiên tới."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.75
+    },
+    "score_eff": 0.17280733069395238,
+    "tickers": [
+      "FPT",
+      "DGW"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "4d5006934dd088271680fc42c98fd029",
+    "published_at": "2025-11-17T10:43:00Z",
+    "published_ts": 1763376180,
+    "source": "CafeF Thị trường",
+    "title": "FPT báo lãi ròng 10 tháng tăng trưởng hơn 19%, cổ đông chuẩn bị nhận hơn 1.700 tỷ đồng tiền cổ tức",
+    "url": "https://cafef.vn/fpt-bao-lai-rong-10-thang-tang-truong-hon-19-co-dong-chuan-bi-nhan-hon-1700-ty-dong-tien-co-tuc-188251117174113682.chn",
+    "summary": [
+      "FPT báo lãi ròng 10 tháng tăng trưởng hơn 19%.",
+      "Doanh thu tháng 10/2025 đạt 6.010 tỷ đồng.",
+      "Lợi nhuận sau thuế tháng 10 đạt 1.098 tỷ đồng.",
+      "Cổ đông chuẩn bị nhận hơn 1.700 tỷ đồng tiền cổ tức."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.9
+    },
+    "score_eff": 0.18430268533162553,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "dde2ee194b781b6521e5a5491e2a288e",
+    "published_at": "2025-11-16T17:08:00Z",
+    "published_ts": 1763312880,
+    "source": "CafeF Thị trường",
+    "title": "FPT Telecom họp bất thường lần đầu tiên sau khi chuyển phần vốn Nhà nước về Bộ Công an tiếp quản",
+    "url": "https://cafef.vn/fpt-telecom-hop-bat-thuong-lan-dau-tien-sau-khi-chuyen-phan-von-nha-nuoc-ve-bo-cong-an-tiep-quan-188251116230629169.chn",
+    "summary": [
+      "FPT Telecom tổ chức họp bất thường lần đầu tiên sau khi phần vốn Nhà nước được chuyển về Bộ Công an tiếp quản.",
+      "Cuộc họp nhằm thảo luận các vấn đề quan trọng liên quan đến quản lý và hoạt động công ty.",
+      "Danh sách cổ đông tham dự sẽ được chốt vào ngày 1/12/2025."
+    ],
+    "sentiment": {
+      "label": "neu",
+      "score": 0.5
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "b5688808b8f85e4722b43eae6545b16e",
+    "published_at": "2025-11-16T06:53:00Z",
+    "published_ts": 1763275980,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Tín hiệu mới cho thị trường xe hybrid",
+    "url": "https://nld.com.vn/tin-hieu-moi-cho-thi-truong-xe-hybrid-196251115200841985.htm",
+    "summary": [
+      "VinFast đang phát triển xe hybrid, dự kiến ra mắt năm 2026 với mẫu VF 8 và VF 9.",
+      "Chiến lược hybrid giúp VinFast mở rộng khách hàng và giải quyết lo ngại về hạ tầng trạm sạc.",
+      "Thuế tiêu thụ đặc biệt ưu đãi cho xe hybrid từ 2026 tạo động lực cho thị trường.",
+      "Xe hybrid được đánh giá là giải pháp 'quá độ' phù hợp với điều kiện hạ tầng Việt Nam và khu vực.",
+      "Thị trường xe hybrid tại Việt Nam tăng trưởng mạnh, với lượng xe bán ra tăng 71% trong 6 tháng đầu 2025."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.1551872675627549,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
     "id": "b74f5f63f1b5d27ba9a0089c4e316ed6",
     "published_at": "2025-11-16T04:26:00Z",
     "published_ts": 1763267160,
@@ -179,25 +1090,132 @@
     "category": "company"
   },
   {
-    "id": "38c12092e3ac4f3959bbd9626200a570",
-    "source": "CafeF Thị trường",
-    "title": "Loạt cổ phiếu ngân hàng và chứng khoán gây áp lực lên danh mục, Pyn Elite Fund chi tiền \"gom mạnh\" FPT",
+    "id": "de5b2b5d7f507f857a1e345739486d6f",
+    "published_at": "2025-11-15T08:23:00Z",
+    "published_ts": 1763194980,
+    "source": "CafeF Doanh nghiệp",
+    "title": "FPT chi 1.700 tỷ đồng tạm ứng cổ tức vào tháng 12",
+    "url": "https://cafef.vn/fpt-chi-1700-ty-dong-tam-ung-co-tuc-vao-thang-12-188251115142317955.chn",
+    "summary": "FPT sẽ chi hơn 1.700 tỷ đồng để tạm ứng cổ tức năm 2025 cho cổ đông vào ngày 12/12 tới.",
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.1414157705547512,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "b09e9ef41c0138db39c3d65caf5bf75e",
+    "published_at": "2025-11-14T05:05:00Z",
+    "published_ts": 1763096700,
+    "source": "CafeF Doanh nghiệp",
+    "title": "Ông Trương Gia Bình: Cầm 1 triệu USD đi tìm khách ở Mỹ, Ấn Độ đều mất tiền, cảm ơn Nhật Bản đã hồi sinh FPT Software",
+    "url": "https://cafef.vn/ong-truong-gia-binh-cam-1-trieu-usd-di-tim-khach-o-my-an-do-deu-mat-tien-cam-on-nhat-ban-da-hoi-sinh-fpt-software-188251114120518676.chn",
     "summary": [
-      "Pyn Elite Fund chi tiền \"gom mạnh\" FPT",
-      "Quy mô danh mục quản lý lên đến 940 triệu EUR"
+      "Ông Trương Gia Bình chia sẻ về hành trình toàn cầu hóa của FPT Software.",
+      "FPT Software mất tiền khi tìm kiếm khách hàng tại Mỹ và Ấn Độ.",
+      "Nhật Bản là thị trường đầu tiên mang lại hợp đồng thành công cho FPT Software.",
+      "Hợp đồng từ Nhật Bản giúp FPT Software hồi sinh và phát triển."
     ],
     "sentiment": {
       "label": "pos",
       "score": 0.8
     },
+    "score_eff": 0.11891880100800818,
     "tickers": [
       "FPT"
     ],
-    "category": "company",
+    "category": "company"
+  },
+  {
+    "id": "f8e5898a1a2b47a86a92db36f37dd882",
+    "published_at": "2025-11-13T04:00:00Z",
+    "published_ts": 1763006400,
+    "source": "CafeF Doanh nghiệp",
+    "title": "Thắng giải tại ASOCIO Award 2025, FPT.AI chứng minh năng lực phát triển AI",
+    "url": "https://cafef.vn/thang-giai-tai-asocio-award-2025-fptai-chung-minh-nang-luc-phat-trien-ai-188251113104428186.chn",
+    "summary": "FPT.AI của tập đoàn FPT giành giải thưởng AI Service Provider tại ASOCIO Award 2025, khẳng định năng lực phát triển trí tuệ nhân tạo của công ty.",
+    "sentiment": {
+      "label": "pos",
+      "score": 0.9
+    },
+    "score_eff": 0.12063023152882867,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "ab6ed9b9aaae797434bf83d573d5ff5f",
+    "published_at": "2025-11-12T17:06:00Z",
+    "published_ts": 1762967160,
+    "source": "CafeF Thị trường",
+    "title": "Ngành bán lẻ Việt Nam trước cơ hội vươn mình, MWG \"mơ\" phủ sóng Đông Nam Á",
+    "url": "https://cafef.vn/nganh-ban-le-viet-nam-truoc-co-hoi-vuon-minh-mwg-mo-phu-song-dong-nam-a-18825111222411906.chn",
+    "summary": [
+      "Ngành bán lẻ Việt Nam có cơ hội phát triển lớn trong thời gian tới.",
+      "Các doanh nghiệp lớn như Thế Giới Di Động, Masan, FPT Retail, PNJ, Digiworld, Vinamilk được hưởng lợi.",
+      "Chiến lược mở rộng thị trường giúp các công ty này tăng sức cạnh tranh.",
+      "MWG có kế hoạch mở rộng sang thị trường Đông Nam Á."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.10892354494441261,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "10187ce165688416faddd3e007b1d885",
+    "published_at": "2025-11-12T14:59:00Z",
+    "published_ts": 1762959540,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Chứng khoán tăng điểm \"tưng bừng\", cổ phiếu lại đồng loạt xanh - tím",
+    "url": "https://nld.com.vn/chung-khoan-tang-diem-tung-bung-co-phieu-lai-dong-loat-xanh-tim-196251112144944648.htm",
+    "summary": [
+      "Thị trường chứng khoán Việt Nam tăng điểm mạnh với VN-Index tăng 1,63%.",
+      "Thanh khoản sàn HoSE đạt mức cao nhất trong nhiều phiên với hơn 21.800 tỉ đồng.",
+      "Cổ phiếu vốn hóa lớn như FPT, VRE, VIC đồng loạt tăng giá từ 4,5% đến 5,6%.",
+      "Dòng tiền lớn đổ vào thị trường, kỳ vọng nâng hạng thị trường chứng khoán Việt Nam năm 2026.",
+      "Các cải cách như nới room ngoại, T+0 được kỳ vọng củng cố niềm tin nhà đầu tư."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.9
+    },
+    "score_eff": 0.1259066345200095,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "38c12092e3ac4f3959bbd9626200a570",
     "published_at": "2025-11-11T03:17:00Z",
     "published_ts": 1762831020,
-    "score_eff": 0.26420530170311607,
-    "url": "https://cafef.vn/loat-co-phieu-ngan-hang-va-chung-khoan-gay-ap-luc-len-danh-muc-pyn-elite-fund-chi-tien-gom-manh-fpt-18825111110152013.chn"
+    "source": "CafeF Thị trường",
+    "title": "Loạt cổ phiếu ngân hàng và chứng khoán gây áp lực lên danh mục, Pyn Elite Fund chi tiền \"gom mạnh\" FPT",
+    "url": "https://cafef.vn/loat-co-phieu-ngan-hang-va-chung-khoan-gay-ap-luc-len-danh-muc-pyn-elite-fund-chi-tien-gom-manh-fpt-18825111110152013.chn",
+    "summary": [
+      "Pyn Elite Fund là quỹ ngoại lớn với danh mục quản lý 940 triệu EUR.",
+      "Quỹ chi tiền mạnh để gom cổ phiếu FPT.",
+      "Loạt cổ phiếu ngân hàng và chứng khoán gây áp lực lên danh mục quỹ."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "score_eff": 0.08770604333041243,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
   },
   {
     "id": "41826bf218020169cb45e7d5f786c8eb",
@@ -241,21 +1259,67 @@
   },
   {
     "id": "4aefdd7d78a7eefd25758306dd2c88d5",
+    "published_at": "2025-11-10T04:30:00Z",
+    "published_ts": 1762749000,
     "source": "Thanh Niên Doanh nghiệp",
     "title": "FPT được cấp bằng sáng chế tại Mỹ cho công nghệ phát hiện âm thanh bất thường",
-    "summary": "FPT được cấp bằng sáng chế tại Mỹ",
+    "url": "https://thanhnien.vn/fpt-duoc-cap-bang-sang-che-tai-my-cho-cong-nghe-phat-hien-am-thanh-bat-thuong-185251110111410468.htm",
+    "summary": [
+      "FPT được cấp bằng sáng chế tại Mỹ cho công nghệ phát hiện âm thanh bất thường.",
+      "Công nghệ có tính mới và khả năng ứng dụng cao.",
+      "Bằng sáng chế giúp bảo hộ quyền sở hữu trí tuệ của FPT tại thị trường Mỹ."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.09347020494692765,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "175228824274bc82f7c5fd3789bead65",
+    "published_at": "2025-11-10T03:31:00Z",
+    "published_ts": 1762745460,
+    "source": "CafeF Thị trường",
+    "title": "Công nghệ AI mới “made by FPT” vừa được cấp bằng sáng chế tại Mỹ",
+    "url": "https://cafef.vn/cong-nghe-ai-moi-made-by-fpt-vua-duoc-cap-bang-sang-che-tai-my-188251110102725935.chn",
+    "summary": [
+      "FPT vừa được cấp bằng sáng chế công nghệ AI mới tại Mỹ.",
+      "Hệ thống AI có khả năng nhận diện âm thanh bất thường.",
+      "Ứng dụng giúp báo hiệu sự cố thiết bị, lỗi vận hành và rủi ro an ninh.",
+      "Công nghệ này nâng cao hiệu quả giám sát và an toàn vận hành."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.9
+    },
+    "score_eff": 0.09850384844798947,
+    "tickers": [
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "a3db8bf8687651637eee5f76084d27e2",
+    "published_at": "2025-11-09T18:11:00Z",
+    "published_ts": 1762711860,
+    "source": "CafeF Doanh nghiệp",
+    "title": "Làn sóng 'cắt' nhân sự 9T2025: 14 ngân hàng giảm gần 7.300 người, hai công ty họ FPT tuyển mạnh dù cả tập đoàn giảm",
+    "url": "https://cafef.vn/lan-song-cat-nhan-su-9t2025-1-cong-ty-giam-gan-2500-nguoi-3-ngan-hang-giam-hon-1000-nguoi-fpt-retail-tang-gan-2000-nguoi-188251110011152115.chn",
+    "summary": "14 ngân hàng giảm gần 7.300 nhân sự trong 9 tháng đầu năm 2025. FPT Retail tăng gần 2.000 nhân viên, FPT Telecom tăng gần 1.000 nhân viên dù tập đoàn FPT tổng thể giảm nhân sự.",
     "sentiment": {
       "label": "pos",
       "score": 0.8
     },
+    "score_eff": 0.07650642303823452,
     "tickers": [
-      "FPT"
+      "FPT",
+      "FOX"
     ],
-    "category": "company",
-    "published_at": "2025-11-10T04:30:00Z",
-    "published_ts": 1762749000,
-    "score_eff": 0.24050798589944808,
-    "url": "https://thanhnien.vn/fpt-duoc-cap-bang-sang-che-tai-my-cho-cong-nghe-phat-hien-am-thanh-bat-thuong-185251110111410468.htm"
+    "category": "company"
   },
   {
     "id": "cb9af57f7604c3dba8e388c04dc1e635",
@@ -318,187 +1382,25 @@
   },
   {
     "id": "879202b8567963c7613252a580561156",
-    "source": "Thanh Niên Doanh nghiệp",
-    "title": "Internet FPT, FPT Camera và F-Safe được vinh danh tại Vietnam Top 10 Tech and Map 2025",
-    "summary": "FPT được vinh danh tại Vietnam Top 10 Tech and Map 2025",
-    "sentiment": {
-      "label": "pos",
-      "score": 0.8
-    },
-    "tickers": [
-      "FPT"
-    ],
-    "category": "company",
     "published_at": "2025-10-10T07:35:00Z",
     "published_ts": 1760081700,
-    "score_eff": 0.011311458633466952,
-    "url": "https://thanhnien.vn/internet-fpt-fpt-camera-va-f-safe-duoc-vinh-danh-tai-vietnam-top-10-tech-and-map-2025-185251010144448883.htm"
-  },
-  {
-    "id": "34f6d5c0f164cbaa6919408eb3293057",
-    "published_at": "2025-09-26T11:17:00Z",
-    "published_ts": 1758885420,
-    "source": "Thanh Nien Doanh nghiep",
-    "title": "CEO FPT kêu gọi tiếp cận AI theo hướng nâng tầm con người",
-    "url": "https://thanhnien.vn/ceo-fpt-keu-goi-tiep-can-ai-theo-huong-nang-tam-con-nguoi-185250926170901614.htm",
+    "source": "Thanh Niên Doanh nghiệp",
+    "title": "Internet FPT, FPT Camera và F-Safe được vinh danh tại Vietnam Top 10 Tech and Map 2025",
+    "url": "https://thanhnien.vn/internet-fpt-fpt-camera-va-f-safe-duoc-vinh-danh-tai-vietnam-top-10-tech-and-map-2025-185251010144448883.htm",
     "summary": [
-      "CEO FPT Nguyễn Văn Khoa nhấn mạnh AI cần được triển khai có trách nhiệm và nhân văn.",
-      "FPT kêu gọi tiếp cận AI nhằm nâng tầm con người.",
-      "Quan điểm này thể hiện tầm nhìn tích cực về công nghệ AI trong doanh nghiệp."
+      "FPT được vinh danh tại Vietnam Top 10 Tech & Map 2025.",
+      "Các giải pháp Internet FPT, FPT Camera và F-Safe được công nhận.",
+      "Sản phẩm của FPT nổi bật trong các hạng mục công nghệ và bảo mật.",
+      "Sự kiện diễn ra vào ngày 9.10, khẳng định vị thế công nghệ của FPT."
     ],
     "sentiment": {
       "label": "pos",
-      "score": 0.8
+      "score": 0.85
     },
-    "score_eff": 0.0030707883509618213,
+    "score_eff": 0.004395928773588479,
     "tickers": [
       "FPT"
     ],
     "category": "company"
-  },
-  {
-    "id": "5fa9ca9ac7d3584ea3184d7a43baef6c",
-    "source": "Thanh Niên Doanh nghiệp",
-    "title": "CEO FPT kêu gọi tiếp cận AI theo hướng nâng tầm con người",
-    "summary": [
-      "CEO FPT kêu gọi tiếp cận AI",
-      "nâng tầm con người",
-      "triển khai AI bằng trách nhiệm"
-    ],
-    "sentiment": {
-      "label": "pos",
-      "score": 0.8
-    },
-    "tickers": [
-      "FPT"
-    ],
-    "category": "company",
-    "published_at": "2025-09-26T11:17:00Z",
-    "published_ts": 1758885420,
-    "score_eff": 0.002871362274820694,
-    "url": "https://thanhnien.vn/ceo-fpt-keu-goi-tiep-can-ai-theo-huong-nang-tam-con-nguoi-185250926170901614.htm"
-  },
-  {
-    "id": "9bc5191552ee3c5bb4771b0777a2dd87",
-    "source": "Thanh Niên Doanh nghiệp",
-    "title": "FPT ký hợp đồng giá trị kỷ lục với tập đoàn năng lượng hàng đầu châu Á",
-    "summary": [
-      "FPT ký hợp đồng giá trị kỷ lục",
-      "Tập đoàn năng lượng hàng đầu châu Á",
-      "Giá trị hợp đồng: 256 triệu USD"
-    ],
-    "sentiment": {
-      "label": "pos",
-      "score": 0.9
-    },
-    "tickers": [
-      "FPT"
-    ],
-    "category": "company",
-    "published_at": "2025-09-16T03:32:00Z",
-    "published_ts": 1757993520,
-    "score_eff": 0.0011622778267365251,
-    "url": "https://thanhnien.vn/fpt-ky-hop-dong-gia-tri-ky-luc-voi-tap-doan-nang-luong-hang-dau-chau-a-185250916095800997.htm"
-  },
-  {
-    "id": "78567f8e1c6ca63cb7df01bd6955a8d7",
-    "source": "Thanh Niên Doanh nghiệp",
-    "title": "FPT ký kết hợp đồng chuyển đổi số 100 triệu USD với khách hàng Mỹ",
-    "summary": [
-      "FPT ký kết hợp đồng chuyển đổi số",
-      "Giá trị hợp đồng: 100 triệu USD",
-      "Khách hàng đến từ Mỹ"
-    ],
-    "sentiment": {
-      "label": "pos",
-      "score": 0.8
-    },
-    "tickers": [
-      "FPT"
-    ],
-    "category": "company",
-    "published_at": "2025-08-29T04:30:00Z",
-    "published_ts": 1756441800,
-    "score_eff": 0.00017450664698147645,
-    "url": "https://thanhnien.vn/fpt-ky-ket-hop-dong-chuyen-doi-so-100-trieu-usd-voi-khach-hang-my-185250829111844838.htm"
-  },
-  {
-    "id": "70e2cf9dfdc94d96ff156b9c1b2d8e0d",
-    "source": "Thanh Niên Doanh nghiệp",
-    "title": "FPT giành Giải Vàng Stevie Award - Khẳng định vị thế Nhà tuyển dụng xuất sắc",
-    "summary": [
-      "FPT giành Giải Vàng Stevie Award",
-      "Khẳng định vị thế Nhà tuyển dụng xuất sắc"
-    ],
-    "sentiment": {
-      "label": "pos",
-      "score": 0.9
-    },
-    "tickers": [
-      "FPT"
-    ],
-    "category": "company",
-    "published_at": "2025-08-19T03:00:00Z",
-    "published_ts": 1755572400,
-    "score_eff": 7.248239324968408e-05,
-    "url": "https://thanhnien.vn/fpt-gianh-giai-vang-stevie-award-khang-dinh-vi-the-nha-tuyen-dung-xuat-sac-185250818160942174.htm"
-  },
-  {
-    "id": "27e1f06ef2d7aa6f879a452634e97c88",
-    "source": "Thanh Niên Chứng khoán",
-    "title": "Ngân hàng Lộc Phát muốn chi gần 10.000 tỉ đồng mua cổ phiếu FPT",
-    "summary": [
-      "Ngân hàng Lộc Phát muốn mua cổ phiếu FPT",
-      "Số tiền gần 10.000 tỉ đồng"
-    ],
-    "sentiment": {
-      "label": "pos",
-      "score": 0.8
-    },
-    "tickers": [
-      "FPT"
-    ],
-    "category": "company",
-    "published_at": "2024-09-22T08:52:00Z",
-    "published_ts": 1726995120,
-    "score_eff": 3.8475391027389564e-19,
-    "url": "https://thanhnien.vn/ngan-hang-loc-phat-muon-chi-gan-10000-ti-dong-mua-co-phieu-fpt-185240922094847817.htm"
-  },
-  {
-    "id": "a5ba442127261e6ccb6a1849555e9d52",
-    "source": "Thanh Niên Chứng khoán",
-    "title": "FPT ghi nhận 15 đơn hàng trên 5 triệu USD từ thị trường nước ngoài",
-    "summary": "FPT ghi nhận 15 đơn hàng trên 5 triệu USD",
-    "sentiment": {
-      "label": "pos",
-      "score": 0.8
-    },
-    "tickers": [
-      "FPT"
-    ],
-    "category": "company",
-    "published_at": "2024-04-22T10:27:00Z",
-    "published_ts": 1713781620,
-    "score_eff": 1.0194445167247112e-25,
-    "url": "https://thanhnien.vn/fpt-ghi-nhan-15-don-hang-tren-5-trieu-usd-tu-thi-truong-nuoc-ngoai-185240422161514271.htm"
-  },
-  {
-    "id": "fef80c6cb6a0ed3675bfb9516ac48f5a",
-    "source": "Thanh Niên Chứng khoán",
-    "title": "Cổ phiếu Thế Giới Di Động, chứng khoán FPT, Vietcap... kéo nhau nằm sàn",
-    "summary": "Cổ phiếu MWG, FPT giảm mạnh",
-    "sentiment": {
-      "label": "neg",
-      "score": 0.8
-    },
-    "tickers": [
-      "MWG",
-      "FPT"
-    ],
-    "category": "company",
-    "published_at": "2023-10-31T11:17:00Z",
-    "published_ts": 1698751020,
-    "score_eff": -3.365973545990572e-33,
-    "url": "https://thanhnien.vn/co-phieu-the-gioi-di-dong-chung-khoan-fpt-vietcap-keo-nhau-nam-san-185231031151540329.htm"
   }
 ]

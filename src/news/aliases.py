@@ -7,13 +7,14 @@ VN_COMPANY_ALIASES = {
         "FPT Software",
         "FPT Telecom",
     ],
-    "CMG": ["CMG", "Công ty Cổ phần CMG", "CMG Corporation"],
-    "ELC": ["ELC", "Công ty Cổ phần ELC", "ELC Corporation"],
-    "DGW": ["DGW", "Công ty Cổ phần DGW", "DGW Corporation"],
-    "PET": ["PET", "Công ty Cổ phần PET", "PET Corporation"],
-    "CTR": ["CTR", "Công ty Cổ phần CTR", "CTR Corporation"],
-    "VGI": ["VGI", "Công ty Cổ phần VGI", "VGI Corporation"],
-    "VMS": ["VMS", "Công ty Cổ phần VMS", "VMS Corporation"],
-    "FOX": ["FOX", "Công ty Cổ phần FOX", "FOX Corporation"],
-    "VTP": ["VTP", "Công ty Cổ phần VTP", "VTP Corporation"],
+    "CMG": ["CMG", "CMC", "Công ty Cổ phần Tập đoàn Công nghệ CMC", "CMC Corporation"],
+    "ELC": ["ELC", "Elcom", "Công ty Cổ phần Đầu tư Phát triển Công nghệ Điện tử - Viễn thông", "Elcom Corporation"],
+    "DGW": ["DGW", "Digiworld", "Công ty Cổ phần Thế Giới Số", "Digiworld Corporation"],
+    "SAM": ["SAM", "SACOM", "Công ty Cổ phần Tư vấn Đầu tư SACOM", "SACOM Corporation"],  # NEW - IT Services
+    "CTR": ["CTR", "Viettel Construction", "Tổng Công ty Cổ phần Công trình Viettel", "Viettel Construction JSC"],
+    "VGI": ["VGI", "Viettel Global", "Tổng Công ty Cổ phần Đầu tư Quốc tế Viettel", "Viettel Global Investment"],
+    "SGT": ["SGT", "Saigon Telecom", "Công ty Cổ phần Công nghệ Viễn thông Sài Gòn", "Saigon Telecommunications"],  # NEW - Telecom/IT
+    "FOX": ["FOX", "FPT Telecom", "Công ty Cổ phần Viễn thông FPT", "FPT Telecom JSC"],
+    "ITD": ["ITD", "IT&T Development", "Công ty Cổ phần Đầu tư và Phát triển IT&T", "IT&T Dev Corp"],  # NEW - IT Services
 }
+

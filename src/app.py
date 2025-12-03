@@ -17,6 +17,9 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+# Fix encoding for Windows console
+sys.stdout.reconfigure(encoding='utf-8')
+
 # Thêm src vào path
 sys.path.append(str(Path(__file__).parent))
 
@@ -45,7 +48,7 @@ class InvestmentAnalyzer:
     def __init__(self):
         self.debate_system = create_debate_system()
     
-    def analyze_single_ticker(self, ticker: str, risk_profile: str = "risk_neutral") -> Optional[ConsensusResult]:
+    def analyze_single_ticker(self, ticker: str, risk_profile: str = "risk_neutral", question: str = None) -> Optional[ConsensusResult]:
         """Phân tích một mã chứng khoán"""
         # Validate ticker
         if not validate_ticker(ticker):
@@ -54,7 +57,7 @@ class InvestmentAnalyzer:
         
         # Chạy phân tích
         try:
-            result = self.debate_system.run_analysis(ticker)
+            result = self.debate_system.run_analysis(ticker, question=question)
             
             # Áp dụng compliance constraints
             adjusted_weight, violations = apply_compliance_constraints(
@@ -197,6 +200,7 @@ def main():
                        help="Hồ sơ rủi ro")
     parser.add_argument("--output", type=str, help="File output JSON")
     parser.add_argument("--watchlist", action="store_true", help="Phân tích toàn bộ watchlist")
+    parser.add_argument("--question", type=str, help="Câu hỏi cụ thể của người dùng")
     
     args = parser.parse_args()
     
@@ -223,7 +227,7 @@ def main():
     # Chạy phân tích
     if len(tickers) == 1:
         # Phân tích đơn lẻ
-        result = analyzer.analyze_single_ticker(tickers[0], args.risk_profile)
+        result = analyzer.analyze_single_ticker(tickers[0], args.risk_profile, question=args.question)
         if result:
             analyzer.print_analysis_report(result)
             

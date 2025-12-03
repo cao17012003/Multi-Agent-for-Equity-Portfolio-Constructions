@@ -1,0 +1,26 @@
+[
+  {
+    "id": "d5a00814bc3a33c2a187b562c841d8c6",
+    "published_at": "2025-11-21T10:54:00Z",
+    "published_ts": 1763722440,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Chủ xe \"rối não\" không biết mua ghế an toàn nào cho trẻ",
+    "url": "https://nld.com.vn/chu-xe-roi-nao-khong-biet-mua-ghe-an-toan-nao-cho-tre-196251121093831341.htm",
+    "summary": [
+      "Từ 1-1-2026, ô tô chở trẻ em bắt buộc phải trang bị ghế an toàn chuyên dụng.",
+      "Thị trường có nhiều loại ghế an toàn với chất lượng và giá cả rất khác nhau, gây khó khăn cho phụ huynh lựa chọn.",
+      "Nhiều phụ huynh bối rối vì không biết tiêu chuẩn, cách chọn và lắp đặt ghế đúng cách.",
+      "Ghế an toàn giá rẻ chỉ vài trăm nghìn đồng, trong khi phân khúc cao cấp lên tới hơn 20 triệu đồng.",
+      "Chuyên gia cảnh báo nhiều ghế bị lắp sai, làm giảm hiệu quả bảo vệ trẻ."
+    ],
+    "sentiment": {
+      "label": "neu",
+      "score": 0.55
+    },
+    "score_eff": 0.0,
+    "tickers": [
+      "SGT"
+    ],
+    "category": "company"
+  }
+]

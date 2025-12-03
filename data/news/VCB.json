@@ -1,5 +1,74 @@
 [
   {
+    "id": "a43e697dc9310811633539f7971ee155",
+    "published_at": "2025-12-03T15:27:00Z",
+    "published_ts": 1764775620,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Chứng khoán ngày 3-12: Cổ phiếu \"vua\" nổi sóng, VN-Index bứt phá dũng mãnh",
+    "url": "https://nld.com.vn/chung-khoan-ngay-3-12-co-phieu-vua-noi-song-vn-index-but-pha-dung-manh-196251203153204061.htm",
+    "summary": [
+      "VN-Index tăng 14,71 điểm, đạt 1.731,77 điểm nhờ dòng tiền lớn đổ vào nhóm cổ phiếu vốn hóa lớn.",
+      "Nhóm cổ phiếu ngân hàng 'vua' đồng loạt tăng mạnh, dẫn đầu bởi CTG tăng 6%, VPB 4,7%, BID và MBB 4,2%.",
+      "Nhóm bán lẻ cũng tăng tích cực với FRT tăng kịch trần 7%, MWG tăng 5,9%, DGW tăng 3,7%.",
+      "Nhóm bất động sản phân hóa, VIC giảm 2%, VRE giảm 1,1%, trong khi các mã Mid-cap tăng nhẹ.",
+      "Áp lực chốt lời có thể xuất hiện trong các phiên tới, nhà đầu tư nên thận trọng và ưu tiên nắm giữ cổ phiếu nhóm dẫn dắt."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.85,
+    "tickers": [
+      "FPT",
+      "DGW",
+      "VCB",
+      "CTG",
+      "VPB",
+      "BID",
+      "MBB",
+      "FRT",
+      "MWG"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "50cf038a0d4e7e712ce2d239c5af447f",
+    "published_at": "2025-12-03T15:14:23Z",
+    "published_ts": 1764774863,
+    "source": "Tuổi Trẻ Kinh doanh",
+    "title": "Cổ phiếu ngân hàng bất ngờ 'nổi sóng', chứng khoán bay cao",
+    "url": "https://tuoitre.vn/co-phieu-ngan-hang-bat-ngo-noi-song-chung-khoan-bay-cao-20251203150321046.htm",
+    "summary": [
+      "VN-Index tăng gần 15 điểm, vượt mốc 1.730 nhờ nhóm cổ phiếu ngân hàng và bán lẻ.",
+      "CTG tăng sát trần 6,01% với đợt phát hành cổ phiếu trả cổ tức lớn.",
+      "Nhiều cổ phiếu ngân hàng như MBB, VPB, VCB, BID đồng loạt tăng mạnh.",
+      "Nhóm bán lẻ cũng tăng vượt trội, với MWG và FRT tăng kịch trần.",
+      "Thanh khoản thị trường tăng, dòng tiền tập trung vào ngân hàng và bán lẻ."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.85,
+    "tickers": [
+      "CTG",
+      "MBB",
+      "VPB",
+      "VCB",
+      "BID",
+      "ACB",
+      "ABB",
+      "MSB",
+      "LPB",
+      "MSN",
+      "MWG",
+      "DWG",
+      "FRT",
+      "VGI"
+    ],
+    "category": "company"
+  },
+  {
     "id": "44677921397400a361c9f843fc856d02",
     "published_at": "2025-11-21T09:05:06Z",
     "published_ts": 1763715906,

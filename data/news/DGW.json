@@ -1,0 +1,151 @@
+[
+  {
+    "id": "a43e697dc9310811633539f7971ee155",
+    "published_at": "2025-12-03T15:27:00Z",
+    "published_ts": 1764775620,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Chứng khoán ngày 3-12: Cổ phiếu \"vua\" nổi sóng, VN-Index bứt phá dũng mãnh",
+    "url": "https://nld.com.vn/chung-khoan-ngay-3-12-co-phieu-vua-noi-song-vn-index-but-pha-dung-manh-196251203153204061.htm",
+    "summary": [
+      "VN-Index tăng 14,71 điểm, đạt 1.731,77 điểm nhờ dòng tiền lớn đổ vào nhóm cổ phiếu vốn hóa lớn.",
+      "Nhóm cổ phiếu ngân hàng 'vua' đồng loạt tăng mạnh, dẫn đầu bởi CTG tăng 6%, VPB 4,7%, BID và MBB 4,2%.",
+      "Nhóm bán lẻ cũng tăng tích cực với FRT tăng kịch trần 7%, MWG tăng 5,9%, DGW tăng 3,7%.",
+      "Nhóm bất động sản phân hóa, VIC giảm 2%, VRE giảm 1,1%, trong khi các mã Mid-cap tăng nhẹ.",
+      "Áp lực chốt lời có thể xuất hiện trong các phiên tới, nhà đầu tư nên thận trọng và ưu tiên nắm giữ cổ phiếu nhóm dẫn dắt."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.85,
+    "tickers": [
+      "FPT",
+      "DGW",
+      "VCB",
+      "CTG",
+      "VPB",
+      "BID",
+      "MBB",
+      "FRT",
+      "MWG"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "5d7387a8959499ef536ba0dac07fd34c",
+    "published_at": "2025-11-29T13:47:00Z",
+    "published_ts": 1764424020,
+    "source": "Người Lao Động Kinh tế",
+    "title": "\"Đại gia\" bán lẻ phía Nam cùng lúc mở 20 siêu thị ở một tỉnh phía Bắc",
+    "url": "https://nld.com.vn/dai-gia-ban-le-phia-nam-cung-luc-mo-20-sieu-thi-o-mot-tinh-phia-bac-196251128125009809.htm",
+    "summary": [
+      "Thế Giới Di Động đồng loạt khai trương 20 siêu thị Bách Hóa Xanh tại Ninh Bình.",
+      "Đây là bước mở rộng đầu tiên của chuỗi ra miền Bắc, tận dụng hạ tầng và chuỗi cung ứng hiện đại.",
+      "Bách Hóa Xanh cam kết duy trì nguồn hàng và giữ giá bình ổn trong bối cảnh thời tiết bất lợi.",
+      "Chuỗi tiếp tục mở rộng mạng lưới tại các tỉnh lân cận và duy trì các chương trình ưu đãi thường xuyên."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.85
+    },
+    "score_eff": 0.5784988234317285,
+    "tickers": [
+      "DGW"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "df06da84af9c2cc917e69ee280fe02eb",
+    "published_at": "2025-11-24T16:12:00Z",
+    "published_ts": 1764000720,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Một nhà phân phối hàng công nghệ bị phạt và truy thu thuế hàng tỉ đồng",
+    "url": "https://nld.com.vn/mot-nha-phan-phoi-hang-cong-nghe-bi-phat-va-truy-thu-thue-hang-ti-dong-196251124154221749.htm",
+    "summary": [
+      "DigiWorld (DGW) bị phạt và truy thu thuế tổng cộng gần 7,67 tỉ đồng do kê khai đúng nhưng nộp lệch kỳ.",
+      "Công ty đã nộp đầy đủ số tiền phạt và truy thu ngay trong ngày nhận quyết định.",
+      "DGW là nhà phân phối công nghệ lớn tại Việt Nam, hoạt động trong nhiều lĩnh vực.",
+      "Cổ phiếu DGW giảm nhẹ 1.000 đồng trong phiên giao dịch ngày 24-11 nhưng vẫn tăng gần 10% trong hơn một tuần qua."
+    ],
+    "sentiment": {
+      "label": "neg",
+      "score": 0.7
+    },
+    "score_eff": -0.29327769698587286,
+    "tickers": [
+      "DGW"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "2a8c849a0a9eb92ed7d5fd4460de3dae",
+    "published_at": "2025-11-24T10:19:00Z",
+    "published_ts": 1763979540,
+    "source": "CafeF Thị trường",
+    "title": "Một nhà phân phối hàng công nghệ bị phạt và truy thu thuế hàng tỉ đồng",
+    "url": "https://cafef.vn/mot-nha-phan-phoi-hang-cong-nghe-bi-phat-va-truy-thu-thue-hang-ti-dong-188251124165544439.chn",
+    "summary": [
+      "DigiWorld bị cơ quan thuế phạt và truy thu thuế gần 7,67 tỉ đồng.",
+      "Công ty phải khắc phục khoản tiền thuế bị truy thu.",
+      "Sự việc ảnh hưởng tiêu cực đến hình ảnh và tài chính của DigiWorld."
+    ],
+    "sentiment": {
+      "label": "neg",
+      "score": 0.85
+    },
+    "score_eff": -0.34755810023339706,
+    "tickers": [
+      "DGW"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "9cd66af2153a1f5d38fa35878780e6b6",
+    "published_at": "2025-11-18T15:17:00Z",
+    "published_ts": 1763479020,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Chứng khoán Việt Nam ngày 18-11 ngược dòng thế giới, cổ phiếu Vingroup tiếp tục tăng",
+    "url": "https://nld.com.vn/chung-khoan-viet-nam-ngay-18-11-nguoc-dong-the-gioi-co-phieu-vingroup-tiep-tuc-tang-196251118151714841.htm",
+    "summary": [
+      "Thị trường chứng khoán Việt Nam ngày 18-11 tăng nhẹ, VN-Index đạt 1.659,92 điểm.",
+      "Nhóm cổ phiếu vốn hóa lớn như VIC, VHM, VPB, TPB góp phần giữ nhịp thị trường.",
+      "Dòng tiền tập trung vào nhóm cổ phiếu tăng giá với thanh khoản cao, bất chấp khối ngoại bán ròng.",
+      "Cổ phiếu ngân hàng và bất động sản có diễn biến tích cực, trong khi dầu khí điều chỉnh nhẹ.",
+      "Áp lực bán ròng của khối ngoại vẫn là yếu tố cần theo dõi trong các phiên tới."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.75
+    },
+    "score_eff": 0.17280733069395238,
+    "tickers": [
+      "FPT",
+      "DGW"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "31421e6da69c64781679814e6455b54e",
+    "published_at": "2025-11-17T18:38:00Z",
+    "published_ts": 1763404680,
+    "source": "Người Lao Động Kinh tế",
+    "title": "Chứng khoán ngày 18-11: Cơ hội chuyển vốn sang cổ phiếu thu hút dòng tiền",
+    "url": "https://nld.com.vn/chung-khoan-ngay-18-11-co-hoi-chuyen-von-sang-co-phieu-thu-hut-dong-tien-196251117171713849.htm",
+    "summary": [
+      "VN-Index tăng 1,16% lên 1.654 điểm trong phiên 17-11 với nhiều cổ phiếu bật mạnh.",
+      "Dòng tiền tập trung vào các nhóm bất động sản, bán lẻ và xây dựng như DGW, NVL, HAG.",
+      "Cổ phiếu ngân hàng như TCB, SHB gây áp lực giảm chỉ số.",
+      "Chứng khoán có xu hướng hồi phục, nhà đầu tư được khuyến nghị tận dụng nhịp tăng để cơ cấu danh mục.",
+      "Dự báo thị trường tiếp tục tăng điểm nhưng có thể rung lắc, cần cân nhắc chốt lời ngắn hạn."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.8
+    },
+    "score_eff": 0.1692729850913397,
+    "tickers": [
+      "DGW"
+    ],
+    "category": "macro"
+  }
+]

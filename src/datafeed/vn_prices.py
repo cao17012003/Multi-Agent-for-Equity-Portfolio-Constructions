@@ -245,18 +245,107 @@ def _merge_with_cache(
 # ============================================================================
 
 def is_us_ticker(ticker: str) -> bool:
-    """Check if ticker is likely a US stock"""
-    if len(ticker) >= 4:
-        return True
-
-    # Check if not in common VN stocks
-    if len(ticker) == 3:
+    """Detect if ticker is a US stock (format: 1-5 uppercase letters)"""
+    # US tickers are typically 1-5 uppercase letters (AAPL, MSFT, NVDA, etc.)
+    # VN tickers are typically 3 uppercase letters (VNM, VCB, FPT, etc.) but can have numbers
+    # Simple heuristic: if ticker is 1-5 letters and matches US format
+    if re.match(r"^[A-Z]{1,5}$", ticker.upper()):
+        # Common US tickers (can be extended)
+        common_us = [
+            "AAPL",
+            "MSFT",
+            "NVDA",
+            "AMZN",
+            "GOOGL",
+            "GOOG",
+            "META",
+            "TSLA",
+            "NFLX",
+            "AMD",
+            "INTC",
+            "CSCO",
+            "ORCL",
+            "IBM",
+            "DIS",
+            "JPM",
+            "BAC",
+            "WMT",
+            "V",
+            "MA",
+            "PG",
+            "JNJ",
+            "UNH",
+            "HD",
+            "PYPL",
+            "ADBE",
+            "CRM",
+            "NKE",
+            "COST",
+            "TMO",
+            "AVGO",
+            "ABBV",
+            "LLY",
+            "PEP",
+            "ABT",
+            "DHR",
+            "ACN",
+            "TXN",
+            "NEE",
+            "LIN",
+            "MRK",
+            "VZ",
+            "CMCSA",
+            "HON",
+            "PM",
+            "RTX",
+            "UPS",
+            "QCOM",
+            "BMY",
+            "LOW",
+            "SPGI",
+            "INTU",
+            "AMGN",
+            "DE",
+            "CAT",
+            "AXP",
+            "BKNG",
+            "ADI",
+            "GE",
+            "ISRG",
+            "SYK",
+            "ZTS",
+            "ADP",
+            "GILD",
+            "C",
+            "MO",
+            "CI",
+            "WM",
+            "CL",
+            "SHW",
+            "ITW",
+            "APH",
+            "AON",
+            "ICE",
+            "ETN",
+            "GD",
+            "KLAC",
+            "MCO",
+        ]
+        if ticker.upper() in common_us:
+            return True
+        # If it's a 3-5 letter ticker and not in common VN list, assume US
+        # Common VN tickers are typically 3 letters: FPT, CMG, ELC, DGW, SAM, etc.
         common_vn = [
-            "FPT", "VNM", "VIC", "VHM", "HPG", "MSN", "MWG", "VCB", "BID", "CTG",
-            "TCB", "VPB", "STB", "ACB", "MBB", "SSI", "HDB", "VRE", "PLX", "GAS",
-            "SAB", "VJC", "POW", "NT2", "REE", "PNJ", "VIB", "TPB", "PVD", "DPM",
-            "HSG", "HNG", "KDH", "NVL", "PDR", "GEX", "DIG", "VCS", "HCM", "VMS",
-            "FOX", "VTP",
+            "FPT",
+            "CMG",
+            "ELC",
+            "DGW",
+            "SAM",  # SACOM - IT Services
+            "CTR",
+            "VGI",
+            "SGT",  # Saigon Telecom
+            "FOX",
+            "ITD",  # IT&T Development
         ]
         if ticker.upper() not in common_vn:
             return True

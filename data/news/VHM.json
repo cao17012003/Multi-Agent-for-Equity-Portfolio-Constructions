@@ -1,5 +1,65 @@
 [
   {
+    "id": "01b2cf4004598ce5f4ca4bbafbd0a1c8",
+    "published_at": "2025-12-02T08:29:44Z",
+    "published_ts": 1764664184,
+    "source": "VnExpress Kinh doanh",
+    "title": "Chứng khoán lên mức cao nhất 6 tuần",
+    "url": "https://vnexpress.net/chung-khoan-hom-nay-2-12-vn-index-len-muc-cao-nhat-6-tuan-4988866.html",
+    "summary": [
+      "VN-Index tăng hơn 15 điểm, đạt mức cao nhất trong 6 tuần qua.",
+      "Cổ phiếu VIC của Vingroup tăng 1,9%, thiết lập kỷ lục mới với thanh khoản cao nhất thị trường.",
+      "Các bluechip như VJC, TCB, VHM, GEE hỗ trợ tích cực cho thị trường.",
+      "VPB giảm 1,4%, ảnh hưởng tiêu cực đến chỉ số chung.",
+      "Nhà đầu tư nước ngoài mua ròng gần 637 tỷ đồng, mức cao nhất gần một tháng."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.75
+    },
+    "score_eff": 0.6722594231962198,
+    "tickers": [
+      "VIC",
+      "VJC",
+      "TCB",
+      "VHM",
+      "GEE",
+      "VPB",
+      "MBB",
+      "VNM",
+      "FPT"
+    ],
+    "category": "company"
+  },
+  {
+    "id": "24c70feecf07dd1ac877de182d2c0e0f",
+    "published_at": "2025-12-01T09:32:25Z",
+    "published_ts": 1764581545,
+    "source": "VnExpress Kinh doanh",
+    "title": "Cổ phiếu 'họ Vin' kéo VN-Index trở lại mốc 1.700 điểm",
+    "url": "https://vnexpress.net/chung-khoan-hom-nay-co-phieu-ho-vin-keo-vn-index-tro-lai-moc-1-700-diem-4988406.html",
+    "summary": [
+      "VN-Index trở lại mốc 1.700 điểm sau hơn một tháng rưỡi nhờ cổ phiếu 'họ Vin'.",
+      "VIC tăng 3,6%, đóng góp hơn 8 điểm cho VN-Index với thanh khoản cao nhất thị trường.",
+      "VPL và VHM cũng tăng mạnh, hỗ trợ tích cực cho chỉ số.",
+      "Thị trường vẫn có nhiều cổ phiếu giảm và thanh khoản giảm, thể hiện tâm lý thận trọng.",
+      "Khối ngoại bán ròng mạnh VHM và VIC, gom hàng FPT và MSN."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.75
+    },
+    "score_eff": 0.6115107307165911,
+    "tickers": [
+      "VIC",
+      "VPL",
+      "VHM",
+      "FPT",
+      "MSN"
+    ],
+    "category": "company"
+  },
+  {
     "id": "44677921397400a361c9f843fc856d02",
     "published_at": "2025-11-21T09:05:06Z",
     "published_ts": 1763715906,

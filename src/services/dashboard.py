@@ -153,7 +153,7 @@ async def trigger_analysis(request: Optional[TriggerAnalysisRequest] = None):
         if completed_count == 0:
             analysis_tickers = (
                 request.tickers if request and request.tickers else None
-            ) or ["FPT", "CMG", "ELC"]  # Default watchlist
+            ) or ["FPT", "SAM", "ELC"]  # Default watchlist (pure tech)
 
             try:
                 response = await http_client.post(
@@ -368,7 +368,7 @@ async def get_recent_analyses(limit: int = 10, auto_trigger: bool = False):
                     await http_client.post(
                         "http://agent-orchestrator:8001/analyze",
                         json={
-                            "tickers": ["FPT", "CMG"],
+                            "tickers": ["FPT", "SAM"],
                             "risk_profile": "risk_neutral",
                         },
                         timeout=5.0,

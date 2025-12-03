@@ -1,0 +1,34 @@
+[
+  {
+    "id": "01b2cf4004598ce5f4ca4bbafbd0a1c8",
+    "published_at": "2025-12-02T08:29:44Z",
+    "published_ts": 1764664184,
+    "source": "VnExpress Kinh doanh",
+    "title": "Chứng khoán lên mức cao nhất 6 tuần",
+    "url": "https://vnexpress.net/chung-khoan-hom-nay-2-12-vn-index-len-muc-cao-nhat-6-tuan-4988866.html",
+    "summary": [
+      "VN-Index tăng hơn 15 điểm, đạt mức cao nhất trong 6 tuần qua.",
+      "Cổ phiếu VIC của Vingroup tăng 1,9%, thiết lập kỷ lục mới với thanh khoản cao nhất thị trường.",
+      "Các bluechip như VJC, TCB, VHM, GEE hỗ trợ tích cực cho thị trường.",
+      "VPB giảm 1,4%, ảnh hưởng tiêu cực đến chỉ số chung.",
+      "Nhà đầu tư nước ngoài mua ròng gần 637 tỷ đồng, mức cao nhất gần một tháng."
+    ],
+    "sentiment": {
+      "label": "pos",
+      "score": 0.75
+    },
+    "score_eff": 0.6722594231962198,
+    "tickers": [
+      "VIC",
+      "VJC",
+      "TCB",
+      "VHM",
+      "GEE",
+      "VPB",
+      "MBB",
+      "VNM",
+      "FPT"
+    ],
+    "category": "company"
+  }
+]
