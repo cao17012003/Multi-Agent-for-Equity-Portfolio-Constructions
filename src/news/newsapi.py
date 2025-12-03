@@ -30,7 +30,9 @@ def fetch_news_from_newsapi(
     language: str = "vi", 
     country: str = None,  # Not used in "everything" endpoint
     page_size: int = 20,
-    sort_by: str = "publishedAt"
+    sort_by: str = "publishedAt",
+    from_date: str = None,
+    to_date: str = None
 ) -> List[Dict]:
     """
     Fetch news from NewsAPI.org
@@ -41,6 +43,8 @@ def fetch_news_from_newsapi(
         country: Country code (NOT USED in "everything" endpoint, only for "top-headlines")
         page_size: Number of articles (max 100 for free tier)
         sort_by: Sort order (publishedAt, popularity, relevance)
+        from_date: Start date (YYYY-MM-DD)
+        to_date: End date (YYYY-MM-DD)
     
     Returns:
         List of news articles with title, description, url, publishedAt, source
@@ -62,6 +66,11 @@ def fetch_news_from_newsapi(
             "pageSize": min(page_size, 100),  # Free tier max 100
             "sortBy": sort_by
         }
+        
+        if from_date:
+            params["from"] = from_date
+        if to_date:
+            params["to"] = to_date
         
         # For US tickers, add "OR" query to include company name
         if language == "en" and _is_us_ticker(query):
@@ -202,7 +211,7 @@ def fetch_top_headlines_from_newsapi(
         logger.error(f"❌ NewsAPI fetch error: {e}")
         return []
 
-def fetch_news_for_ticker(ticker: str, max_articles: int = 10) -> List[Dict]:
+def fetch_news_for_ticker(ticker: str, max_articles: int = 10, days: int = None) -> List[Dict]:
     """
     Fetch news for a specific ticker
     
@@ -213,11 +222,19 @@ def fetch_news_for_ticker(ticker: str, max_articles: int = 10) -> List[Dict]:
     Args:
         ticker: Stock ticker symbol (e.g., "VNM", "VCB", "AAPL", "MSFT")
         max_articles: Maximum number of articles to fetch
+        days: Number of days to look back (default: None = no limit)
     
     Returns:
         List of news articles related to the ticker
     """
     news_items = []
+    
+    # Calculate date range
+    from_date = None
+    to_date = None
+    if days:
+        to_date = datetime.now().strftime("%Y-%m-%d")
+        from_date = (datetime.now() - timedelta(days=days)).strftime("%Y-%m-%d")
     
     # Detect if US ticker
     is_us = _is_us_ticker(ticker)
@@ -225,7 +242,10 @@ def fetch_news_for_ticker(ticker: str, max_articles: int = 10) -> List[Dict]:
     if is_us:
         # For US tickers, use English language and US country
         query = ticker
-        articles = fetch_news_from_newsapi(query, language="en", country="us", page_size=max_articles)
+        articles = fetch_news_from_newsapi(
+            query, language="en", country="us", page_size=max_articles,
+            from_date=from_date, to_date=to_date
+        )
         news_items.extend(articles)
         
         # If not enough, try with company name patterns
@@ -242,18 +262,27 @@ def fetch_news_for_ticker(ticker: str, max_articles: int = 10) -> List[Dict]:
             }
             if ticker.upper() in company_patterns:
                 query = f"{ticker} {company_patterns[ticker.upper()]}"
-                additional = fetch_news_from_newsapi(query, language="en", country="us", page_size=max_articles - len(news_items))
+                additional = fetch_news_from_newsapi(
+                    query, language="en", country="us", page_size=max_articles - len(news_items),
+                    from_date=from_date, to_date=to_date
+                )
                 news_items.extend(additional)
     else:
         # For VN tickers, use Vietnamese language and VN country
         query = ticker
-        articles = fetch_news_from_newsapi(query, page_size=max_articles)
+        articles = fetch_news_from_newsapi(
+            query, page_size=max_articles,
+            from_date=from_date, to_date=to_date
+        )
         news_items.extend(articles)
         
         # If not enough articles, try with "Vietnam" or "chứng khoán"
         if len(news_items) < max_articles:
             query = f"{ticker} Vietnam chứng khoán"
-            additional = fetch_news_from_newsapi(query, page_size=max_articles - len(news_items))
+            additional = fetch_news_from_newsapi(
+                query, page_size=max_articles - len(news_items),
+                from_date=from_date, to_date=to_date
+            )
             news_items.extend(additional)
     
     # Remove duplicates by URL

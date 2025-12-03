@@ -844,9 +844,17 @@ metrics_attach_success_total = Counter(
 
 
 
-def run_once() -> List[dict]:
+def run_once(limit: int = None) -> List[dict]:
     cfg = load_sources(); rss = cfg.get("rss", [])
     items = collect_rss(rss)
+    
+    # Sort by published date (newest first) to prioritize recent news
+    items.sort(key=lambda x: x.get("published_at", ""), reverse=True)
+    
+    # Apply limit if specified
+    if limit and limit > 0:
+        logger.info(f"✂️ Limiting collection to {limit} items (from {len(items)} available)")
+        items = items[:limit]
     
     # Try to fetch additional news from NewsAPI.org if available
     try:

@@ -12,7 +12,7 @@ from typing import Dict
 import psycopg2
 import redis
 import uvicorn
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, BackgroundTasks
 from fastapi import Response as FastAPIResponse
 from prometheus_client import (
     CONTENT_TYPE_LATEST,
@@ -43,7 +43,7 @@ metrics_news_items_by_ticker = Gauge(
 from psycopg2.extras import RealDictCursor
 from pydantic import BaseModel
 
-from ..news.collector import run_once
+from ..news.collector import run_once, make_id
 from ..settings import NEWS_CONFIG
 
 # Setup logging
@@ -198,7 +198,8 @@ async def collect_news(request: CollectRequest):
         try:
             # Run collection (run_once() sẽ tự động ghi JSON files)
             start_time = time.time()
-            results = run_once()
+            # Use max_items from request to limit processing time
+            results = run_once(limit=request.max_items if request.max_items > 0 else None)
             end_time = time.time()
 
             # Update metrics
@@ -447,6 +448,170 @@ async def scheduled_collection():
         except Exception as e:
             logger.error(f"❌ Scheduled collection error: {e}")
             await asyncio.sleep(300)  # Wait 5 minutes on error
+
+
+
+async def save_news_batch(results: list):
+    """Refactored logic to save a batch of news items to database"""
+    if not results:
+        return 0
+        
+    start_time = time.time()
+    items_stored = 0
+    
+    try:
+        # Prepare batch data
+        batch_data = []
+        for item in results:
+            try:
+                # Parse published_at
+                published_at_str = item.get(
+                    "published_at", datetime.now().isoformat()
+                )
+                try:
+                    from dateutil import parser
+                    published_at = parser.parse(published_at_str)
+                except Exception:
+                    published_at = datetime.now()
+
+                published_ts = int(published_at.timestamp())
+
+                # Get tickers (if not present, try to infer or skip)
+                tickers = item.get("tickers", [])
+                
+                # If no tickers but we have a specific ticker in item context (e.g. from historical fetch)
+                if not tickers and item.get("related_ticker"):
+                    tickers = [item.get("related_ticker")]
+                
+                if not tickers or len(tickers) == 0:
+                    continue  # Skip items without tickers
+
+                # Prepare data for each ticker
+                sentiment = item.get("sentiment", {})
+                for ticker in tickers:
+                    news_id = f"{item.get('id', make_id(item))}_{ticker}"
+                    batch_data.append(
+                        (
+                            news_id,
+                            ticker,
+                            published_at,
+                            published_ts,
+                            item.get("source", "Unknown"),
+                            item.get("title", ""),
+                            item.get("url", ""),
+                            item.get("summary", ""),
+                            json.dumps(sentiment)
+                            if isinstance(sentiment, dict)
+                            else sentiment,
+                            item.get("category", "general"),
+                            sentiment.get("score", 0.5)
+                            if isinstance(sentiment, dict)
+                            else 0.5,
+                        )
+                    )
+            except Exception as e:
+                logger.error(
+                    f"Error preparing news item {item.get('id', 'unknown')}: {e}"
+                )
+                continue
+
+        # Batch insert with executemany
+        if batch_data:
+            with db_connection.cursor() as cursor:
+                BATCH_SIZE = 100
+                for i in range(0, len(batch_data), BATCH_SIZE):
+                    batch = batch_data[i : i + BATCH_SIZE]
+                    cursor.executemany(
+                        """
+                        INSERT INTO news_data
+                        (news_id, ticker, published_at, published_ts, source, title, url, summary, sentiment, category, score_eff)
+                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                        ON CONFLICT (news_id) DO UPDATE SET
+                            published_at = EXCLUDED.published_at,
+                            published_ts = EXCLUDED.published_ts,
+                            title = EXCLUDED.title,
+                            summary = EXCLUDED.summary,
+                            sentiment = EXCLUDED.sentiment,
+                            score_eff = EXCLUDED.score_eff,
+                            created_at = CURRENT_TIMESTAMP
+                        """,
+                        batch,
+                    )
+                    items_stored += len(batch)
+
+                db_connection.commit()
+                logger.info(
+                    f"✅ Stored {items_stored} news items to database (batched)"
+                )
+                
+    except Exception as e:
+        logger.error(f"❌ Error storing news to database: {e}")
+        db_connection.rollback()
+        
+    return items_stored
+
+
+class HistoricalCollectRequest(BaseModel):
+    ticker: str
+    days: int = 30
+    max_items: int = 50
+
+
+@app.post("/collect-historical")
+async def collect_historical_news(request: HistoricalCollectRequest, background_tasks: BackgroundTasks):
+    """Collect historical news for a specific ticker using NewsAPI"""
+    try:
+        from ..news.newsapi import fetch_news_for_ticker
+        from ..news.collector import llm_summarize_and_label, make_id
+        
+        logger.info(f"📜 Starting historical news collection for {request.ticker} ({request.days} days)")
+        
+        # 1. Fetch from NewsAPI
+        articles = fetch_news_for_ticker(request.ticker, max_articles=request.max_items, days=request.days)
+        
+        if not articles:
+            return {"message": f"No historical news found for {request.ticker}", "count": 0}
+            
+        # 2. Process articles (Add sentiment & structure)
+        processed_items = []
+        for article in articles:
+            # Analyze sentiment using LLM (or fallback)
+            analysis = llm_summarize_and_label(
+                article.get("content", "") or article.get("summary", ""),
+                article.get("title", ""),
+                article.get("url", "")
+            )
+            
+            item = {
+                "id": make_id(article),
+                "source": article.get("source", "NewsAPI"),
+                "title": article.get("title"),
+                "url": article.get("url"),
+                "published_at": article.get("published_at"),
+                "summary": analysis.get("summary", article.get("summary", "")),
+                "sentiment": analysis.get("sentiment", {"label": "neu", "score": 0.5}),
+                "tickers": [request.ticker],
+                "related_ticker": request.ticker, # Hint for save function
+                "category": "company"
+            }
+            processed_items.append(item)
+            
+        # 3. Save to DB (using background task to avoid timeout)
+        # We use a wrapper to run the async save function
+        async def save_wrapper(items):
+            await save_news_batch(items)
+            
+        background_tasks.add_task(save_wrapper, processed_items)
+        
+        return {
+            "message": f"Queued processing for {len(processed_items)} articles",
+            "count": len(processed_items),
+            "ticker": request.ticker
+        }
+        
+    except Exception as e:
+        logger.error(f"❌ Historical collection error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 if __name__ == "__main__":

@@ -254,7 +254,12 @@ class AgentDebate:
         elif agent.name == "fundamental_agent":
             tool_instruction = f"Use tool `analyze_fundamental('{ticker}')` to fetch financial data"
 
-        task = f"""🎯 ROUND 1 - INDEPENDENT ANALYSIS for {ticker}
+        from src.settings import SECTOR_MAP
+
+        # Determine sector
+        sector = SECTOR_MAP.get(ticker, "Unknown")
+
+        task = f"""🎯 ROUND 1 - INDEPENDENT ANALYSIS for {ticker} (Sector: {sector})
 
 Your task:
 1. {tool_instruction} (MANDATORY STEP)
@@ -523,12 +528,16 @@ Your task:
         previous_opinions: Optional[Dict[str, AgentOpinion]]
     ) -> str:
         """Xây dựng task prompt cho một round."""
+        
+        # Determine sector
+        from src.settings import SECTOR_MAP
+        sector = SECTOR_MAP.get(ticker, "Unknown")
 
         is_first_round = round_num == 1
         is_final_round = round_num >= self.max_debate_rounds
 
         if is_first_round:
-            return f"""🎯 ROUND 1 - INITIAL ANALYSIS cho mã {ticker}
+            return f"""🎯 ROUND 1 - INITIAL ANALYSIS cho mã {ticker} (Sector: {sector})
 
 Mỗi agent hãy:
 1. Gọi tools để lấy dữ liệu thực tế
@@ -558,6 +567,11 @@ Mỗi agent hãy:
 2. CÓ THỂ thay đổi opinion nếu thấy arguments thuyết phục
 3. Đưa ra recommendation JSON (có thể giữ nguyên hoặc update)
 
+QUY TẮC QUAN TRỌNG:
+- Nếu đồng thuận với Consensus thì PHẢI giải thích tại sao chấp nhận thỏa hiệp (ví dụ: "Tôi vẫn thấy tốt, nhưng đồng ý HOLD vì lo ngại rủi ro thị trường mà Valuation đã chỉ ra").
+- KHÔNG ĐƯỢC copy nguyên văn lời của Orchestrator.
+- TOÀN BỘ câu trả lời phải là TIẾNG VIỆT.
+
 debate_orchestrator: PHẢI đưa ra "FINAL_CONSENSUS:" với JSON kết quả cuối cùng.
 """
             else:
@@ -569,6 +583,7 @@ debate_orchestrator: PHẢI đưa ra "FINAL_CONSENSUS:" với JSON kết quả c
 - Hãy BẢO VỆ quan điểm chuyên môn của bạn (Sentiment/Valuation/Fundamental) trừ khi có bằng chứng phản bác cực mạnh.
 - Nếu bạn là Valuation Agent và thấy rủi ro cao, hãy tiếp tục cảnh báo.
 - Nếu bạn là Fundamental Agent và thấy tiềm năng tốt, hãy tiếp tục bảo vệ.
+- TOÀN BỘ câu trả lời phải là TIẾNG VIỆT.
 
 Mỗi agent hãy:
 1. ĐỌC KỸ arguments của các agents khác.

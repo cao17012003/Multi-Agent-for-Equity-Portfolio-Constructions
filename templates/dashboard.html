@@ -752,6 +752,11 @@
           .join("");
 
         document.getElementById("recent-analyses").innerHTML = analysesHtml;
+        
+        // Update fullAnalysisData for modal
+        analyses.forEach(analysis => {
+            fullAnalysisData[analysis.ticker] = analysis;
+        });
       }
 
       // Render lịch sử tranh luận
@@ -797,355 +802,53 @@
       // Hiển thị chi tiết phân tích từng agent
       function showAnalysisDetail(ticker) {
         const analysis = fullAnalysisData[ticker];
-        if (!analysis) {
-          alert("Không tìm thấy dữ liệu phân tích cho " + ticker);
-          return;
-        }
-
-        // Cập nhật tiêu đề modal
+        if (!analysis) return;
+        
         document.getElementById("modal-ticker").textContent = ticker;
-
-        const finalRec = analysis.final_recommendation || {};
-        const agentContribs = analysis.agent_contributions || [];
-
-        // Tìm sentiment và valuation agent
-        const sentimentAgent = agentContribs.find(
-          (a) => a.agent_name === "sentiment_agent"
-        );
-        const valuationAgent = agentContribs.find(
-          (a) => a.agent_name === "valuation_agent"
-        );
-
-        let html = `
-                <!-- Khuyến nghị cuối cùng -->
-                <div class="agent-section" style="background: rgba(33, 150, 243, 0.2); border-left: 4px solid var(--primary-color);">
-                    <div class="agent-header">
-                        <div class="agent-name">
-                            <i class="bi bi-star-fill text-warning"></i> Orchestrator - Khuyến nghị cuối cùng
-                        </div>
-                        <span class="ticker-badge ${
-                          finalRec.action === "BUY"
-                            ? "badge-buy"
-                            : finalRec.action === "SELL"
-                            ? "badge-sell"
-                            : "badge-hold"
-                        }">
-                            ${finalRec.action || "HOLD"}
-                        </span>
-                    </div>
-                    <div class="metric-item">
-                        <span class="metric-label">Độ tin cậy:</span>
-                        <strong>${((finalRec.confidence || 0) * 100).toFixed(
-                          1
-                        )}%</strong>
-                    </div>
-                    <div class="metric-item">
-                        <span class="metric-label">Trọng số đề xuất:</span>
-                        <strong>${((finalRec.target_weight || 0) * 100).toFixed(
-                          1
-                        )}%</strong>
-                    </div>
-                    <div class="metric-item">
-                        <span class="metric-label">Mức rủi ro:</span>
-                        <strong>${finalRec.risk_level || "MEDIUM"}</strong>
-                    </div>
-                    <div class="mt-3">
-                        <strong>Lý do:</strong>
-                        <p class="mb-0 mt-1" style="color: var(--text-secondary);">${
-                          finalRec.reasoning || "Không có lý do"
-                        }</p>
-                    </div>
-                    ${
-                      analysis.debate_summary &&
-                      analysis.debate_summary !== "Không có tóm tắt"
-                        ? `
-                        <div class="mt-3">
-                            <strong>Tóm tắt tranh luận:</strong>
-                            <p class="mb-0 mt-1" style="color: var(--text-secondary);">${analysis.debate_summary}</p>
-                        </div>
-                    `
-                        : ""
-                    }
-                    <div class="metric-item mt-3">
-                        <span class="metric-label">Điểm đồng thuận:</span>
-                        <strong>${(
-                          (analysis.confidence_score || 0) * 100
-                        ).toFixed(1)}%</strong>
-                    </div>
+        
+        // Render nội dung chi tiết
+        let content = "";
+        
+        // 1. Kết quả cuối cùng
+        content += `
+            <div class="agent-section">
+                <div class="agent-header">
+                    <span class="agent-name"><i class="bi bi-star-fill text-warning"></i> Kết quả cuối cùng</span>
+                    <span class="ticker-badge ${analysis.action === 'BUY' ? 'badge-buy' : (analysis.action === 'SELL' ? 'badge-sell' : 'badge-hold')}">${analysis.action}</span>
                 </div>
+                <div class="metric-item">
+                    <span class="metric-label">Độ tin cậy:</span>
+                    <span>${(analysis.confidence * 100).toFixed(1)}%</span>
                 </div>
-                
-                <!-- Debate History -->
-                ${renderDebateHistory(analysis.debate_history)}
-            `;
-
-        // Sentiment Agent
-        if (sentimentAgent) {
-          const rec = sentimentAgent.recommendation || {};
-          const support = sentimentAgent.supporting_data || {};
-          const badgeClass =
-            rec.action === "BUY"
-              ? "badge-buy"
-              : rec.action === "SELL"
-              ? "badge-sell"
-              : "badge-hold";
-          html += `
-                    <div class="agent-section" style="border-left: 4px solid var(--success-color);">
-                        <div class="agent-header">
-                            <div class="agent-name">
-                                <i class="bi bi-chat-dots-fill text-success"></i> Sentiment Agent
-                            </div>
-                            <span class="ticker-badge ${badgeClass}">${
-            rec.action || "HOLD"
-          }</span>
-                        </div>
-                        <div class="metric-item">
-                            <span class="metric-label">Độ tin cậy:</span>
-                            <strong>${((rec.confidence || 0) * 100).toFixed(
-                              1
-                            )}%</strong>
-                        </div>
-                        <div class="metric-item">
-                            <span class="metric-label">Trọng số đề xuất:</span>
-                            <strong>${((rec.target_weight || 0) * 100).toFixed(
-                              1
-                            )}%</strong>
-                        </div>
-                        <div class="metric-item">
-                            <span class="metric-label">Mức rủi ro:</span>
-                            <strong>${rec.risk_level || "MEDIUM"}</strong>
-                        </div>
-                        <div class="mt-3">
-                            <strong>Lý do:</strong>
-                            <p class="mb-0 mt-1" style="color: var(--text-secondary);">${
-                              rec.reasoning || "Không có lý do"
-                            }</p>
-                        </div>
-                        ${
-                          support.news_count !== undefined
-                            ? `
-                            <div class="mt-3">
-                                <strong>Dữ liệu hỗ trợ:</strong>
-                                <div class="metric-item mt-2">
-                                    <span class="metric-label">Số tin tức:</span>
-                                    <strong>${support.news_count || 0}</strong>
-                                </div>
-                                ${
-                                  support.avg_sentiment !== undefined
-                                    ? `
-                                    <div class="metric-item">
-                                        <span class="metric-label">Sentiment trung bình:</span>
-                                        <strong>${(
-                                          support.avg_sentiment || 0
-                                        ).toFixed(3)}</strong>
-                                    </div>
-                                `
-                                    : ""
-                                }
-                                ${
-                                  support.weighted_sentiment !== undefined
-                                    ? `
-                                    <div class="metric-item">
-                                        <span class="metric-label">Sentiment có trọng số:</span>
-                                        <strong>${(
-                                          support.weighted_sentiment || 0
-                                        ).toFixed(3)}</strong>
-                                    </div>
-                                `
-                                    : ""
-                                }
-                                ${
-                                  support.recent_trend
-                                    ? `
-                                    <div class="metric-item">
-                                        <span class="metric-label">Xu hướng gần đây:</span>
-                                        <strong>${support.recent_trend}</strong>
-                                    </div>
-                                `
-                                    : ""
-                                }
-                                ${
-                                  support.data_reliability !== undefined
-                                    ? `
-                                    <div class="metric-item">
-                                        <span class="metric-label">Độ tin cậy dữ liệu:</span>
-                                        <strong>${(
-                                          (support.data_reliability || 0) * 100
-                                        ).toFixed(1)}%</strong>
-                                    </div>
-                                `
-                                    : ""
-                                }
-                            </div>
-                        `
-                            : ""
-                        }
-                    </div>
-                `;
+                <div class="metric-item">
+                    <span class="metric-label">Trọng số:</span>
+                    <span>${(analysis.target_weight * 100).toFixed(1)}%</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Rủi ro:</span>
+                    <span>${analysis.risk_level}</span>
+                </div>
+                <div class="mt-2">
+                    <small class="text-secondary">Lý do:</small>
+                    <p class="mb-0">${analysis.reasoning}</p>
+                </div>
+            </div>
+        `;
+        
+        // 2. Lịch sử tranh luận (Debate History)
+        if (analysis.debate_history && analysis.debate_history.length > 0) {
+            content += renderDebateHistory(analysis.debate_history);
         }
-
-        // Valuation Agent
-        if (valuationAgent) {
-          const rec = valuationAgent.recommendation || {};
-          const support = valuationAgent.supporting_data || {};
-          const badgeClass =
-            rec.action === "BUY"
-              ? "badge-buy"
-              : rec.action === "SELL"
-              ? "badge-sell"
-              : "badge-hold";
-          html += `
-                    <div class="agent-section" style="border-left: 4px solid var(--warning-color);">
-                        <div class="agent-header">
-                            <div class="agent-name">
-                                <i class="bi bi-calculator-fill text-warning"></i> Valuation Agent
-                            </div>
-                            <span class="ticker-badge ${badgeClass}">${
-            rec.action || "HOLD"
-          }</span>
-                        </div>
-                        <div class="metric-item">
-                            <span class="metric-label">Độ tin cậy:</span>
-                            <strong>${((rec.confidence || 0) * 100).toFixed(
-                              1
-                            )}%</strong>
-                        </div>
-                        <div class="metric-item">
-                            <span class="metric-label">Trọng số đề xuất:</span>
-                            <strong>${((rec.target_weight || 0) * 100).toFixed(
-                              1
-                            )}%</strong>
-                        </div>
-                        <div class="metric-item">
-                            <span class="metric-label">Mức rủi ro:</span>
-                            <strong>${rec.risk_level || "MEDIUM"}</strong>
-                        </div>
-                        <div class="mt-3">
-                            <strong>Lý do:</strong>
-                            <p class="mb-0 mt-1" style="color: var(--text-secondary);">${
-                              rec.reasoning || "Không có lý do"
-                            }</p>
-                        </div>
-                        ${
-                          support.ann_return !== undefined ||
-                          support.sharpe !== undefined
-                            ? `
-                            <div class="mt-3">
-                                <strong>Metrics tài chính:</strong>
-                                ${
-                                  support.current_price !== undefined
-                                    ? `
-                                    <div class="metric-item mt-2">
-                                        <span class="metric-label">Giá hiện tại:</span>
-                                        <strong>${(
-                                          support.current_price || 0
-                                        ).toLocaleString("vi-VN")} VND</strong>
-                                    </div>
-                                `
-                                    : ""
-                                }
-                                ${
-                                  support.ann_return !== undefined
-                                    ? `
-                                    <div class="metric-item">
-                                        <span class="metric-label">Lợi suất năm hóa:</span>
-                                        <strong class="${
-                                          (support.ann_return || 0) >= 0
-                                            ? "text-success"
-                                            : "text-danger"
-                                        }">
-                                            ${(
-                                              (support.ann_return || 0) * 100
-                                            ).toFixed(2)}%
-                                        </strong>
-                                    </div>
-                                `
-                                    : ""
-                                }
-                                ${
-                                  support.ann_vol !== undefined
-                                    ? `
-                                    <div class="metric-item">
-                                        <span class="metric-label">Độ biến động năm hóa:</span>
-                                        <strong>${(
-                                          (support.ann_vol || 0) * 100
-                                        ).toFixed(2)}%</strong>
-                                    </div>
-                                `
-                                    : ""
-                                }
-                                ${
-                                  support.sharpe !== undefined
-                                    ? `
-                                    <div class="metric-item">
-                                        <span class="metric-label">Sharpe Ratio:</span>
-                                        <strong class="${
-                                          (support.sharpe || 0) >= 1
-                                            ? "text-success"
-                                            : (support.sharpe || 0) >= 0
-                                            ? "text-warning"
-                                            : "text-danger"
-                                        }">
-                                            ${(support.sharpe || 0).toFixed(3)}
-                                        </strong>
-                                    </div>
-                                `
-                                    : ""
-                                }
-                                ${
-                                  support.max_drawdown !== undefined
-                                    ? `
-                                    <div class="metric-item">
-                                        <span class="metric-label">Max Drawdown:</span>
-                                        <strong class="text-danger">
-                                            ${(
-                                              (support.max_drawdown || 0) * 100
-                                            ).toFixed(2)}%
-                                        </strong>
-                                    </div>
-                                `
-                                    : ""
-                                }
-                                ${
-                                  support.avg_volume !== undefined
-                                    ? `
-                                    <div class="metric-item">
-                                        <span class="metric-label">Khối lượng trung bình:</span>
-                                        <strong>${(
-                                          support.avg_volume || 0
-                                        ).toLocaleString("vi-VN")}</strong>
-                                    </div>
-                                `
-                                    : ""
-                                }
-                                ${
-                                  support.data_reliability !== undefined
-                                    ? `
-                                    <div class="metric-item">
-                                        <span class="metric-label">Độ tin cậy dữ liệu:</span>
-                                        <strong>${(
-                                          (support.data_reliability || 0) * 100
-                                        ).toFixed(1)}%</strong>
-                                    </div>
-                                `
-                                    : ""
-                                }
-                            </div>
-                        `
-                            : ""
-                        }
-                    </div>
-                `;
-        }
-
-        document.getElementById("modal-body-content").innerHTML = html;
-
-        // Hiển thị modal
-        const modal = new bootstrap.Modal(
-          document.getElementById("analysisDetailModal")
-        );
+        
+        document.getElementById("modal-body-content").innerHTML = content;
+        
+        // Show modal
+        const modal = new bootstrap.Modal(document.getElementById("analysisDetailModal"));
         modal.show();
       }
+
+
+
 
       // Refresh all data
       function refreshData() {

@@ -445,6 +445,7 @@ async def get_recent_analyses(limit: int = 10, auto_trigger: bool = False):
                                         "risk_level": final_rec.get(
                                             "risk_level", "MEDIUM"
                                         ),
+                                        "debate_history": item.get("debate_history", []),
                                     }
                                 )
                     elif isinstance(result_data, dict):
@@ -466,6 +467,7 @@ async def get_recent_analyses(limit: int = 10, auto_trigger: bool = False):
                                 "reasoning": final_rec.get(
                                     "reasoning", result_data.get("debate_summary", "")
                                 ),
+                                "debate_history": result_data.get("debate_history", []),
                             }
                         )
 

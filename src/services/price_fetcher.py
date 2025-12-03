@@ -22,7 +22,7 @@ from prometheus_client import (
 )
 from pydantic import BaseModel
 
-from src.datafeed.vn_prices import fetch_vn_prices
+from src.datafeed.vn_prices import fetch_vn_prices, get_adapter_health
 from src.settings import WATCHLIST
 
 
@@ -96,6 +96,74 @@ async def shutdown_event():
 async def health_check():
     """Health check endpoint"""
     return {"status": "healthy", "service": "price-fetcher"}
+
+
+@app.get("/health/adapters")
+async def adapter_health_check():
+    """
+    Health check for data adapters.
+
+    Returns detailed health metrics for all adapters including:
+    - Status (available, unavailable, circuit_open)
+    - Success rate (%)
+    - Average latency (ms)
+    - Total requests
+    - Consecutive failures
+    - Last error (if any)
+
+    Example response:
+    {
+        "price_chain": {
+            "vnstock_quote_VCI": {
+                "status": "available",
+                "success_rate": 95.5,
+                "avg_latency_ms": 234.5,
+                "total_requests": 100,
+                "consecutive_failures": 0,
+                "last_error": null
+            },
+            "vnstock_quote_TCBS": {
+                "status": "available",
+                "success_rate": 90.0,
+                ...
+            }
+        }
+    }
+    """
+    try:
+        health = get_adapter_health()
+
+        # Calculate overall status
+        all_adapters_down = all(
+            metrics.get("status") == "circuit_open"
+            for metrics in health.values()
+        )
+
+        low_success_rate = any(
+            metrics.get("success_rate", 100) < 80
+            for metrics in health.values()
+        )
+
+        if all_adapters_down:
+            overall_status = "critical"
+        elif low_success_rate:
+            overall_status = "degraded"
+        else:
+            overall_status = "healthy"
+
+        return {
+            "status": overall_status,
+            "adapters": health,
+            "timestamp": datetime.now().isoformat()
+        }
+
+    except Exception as e:
+        logger.error(f"Error getting adapter health: {e}")
+        return {
+            "status": "error",
+            "error": str(e),
+            "timestamp": datetime.now().isoformat()
+        }
 
 
 # Prometheus Metrics - Handle duplication on reload

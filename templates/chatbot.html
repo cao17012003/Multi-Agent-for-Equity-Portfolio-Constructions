@@ -344,6 +344,9 @@
                                   (analysis.confidence_score || 0) * 100
                                 ).toFixed(1)}%</strong></span>
                             </div>
+                            
+                            <!-- Debate History -->
+                            ${renderDebateHistory(analysis.debate_history)}
                         </div>
                     </div>
 
@@ -796,48 +799,93 @@
         }
       });
 
+      // Render lịch sử tranh luận
+      function renderDebateHistory(history) {
+        if (!history || history.length === 0) return "";
+
+        let html = '<div class="mt-3 pt-3 border-top"><h6 style="color: var(--text-primary); margin-bottom: 10px;">📜 Diễn biến tranh luận:</h6></div>';
+        
+        history.forEach(round => {
+            html += `
+                <div class="card mb-2" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                    <div class="card-header py-1 px-2 d-flex justify-content-between align-items-center" style="background: rgba(255, 255, 255, 0.05);">
+                        <small class="text-info"><strong>📍 Round ${round.round_number}</strong></small>
+                        ${round.consensus_reached ? '<span class="badge bg-success" style="font-size: 0.6rem;">Đồng thuận</span>' : ''}
+                    </div>
+                    <div class="card-body p-2">
+            `;
+            
+            // Render opinions for this round
+            for (const [agentName, opinion] of Object.entries(round.opinions)) {
+                 const badgeClass = opinion.action === 'BUY' ? 'badge-buy' : (opinion.action === 'SELL' ? 'badge-sell' : 'badge-hold');
+                 const agentIcon = agentName.includes('sentiment') ? 'bi-chat-dots-fill' : (agentName.includes('valuation') ? 'bi-graph-up-arrow' : 'bi-building');
+                 
+                 html += `
+                    <div class="mb-2 ps-2" style="border-left: 2px solid rgba(255,255,255,0.2);">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small>
+                                <i class="bi ${agentIcon} me-1"></i> ${agentName.replace('_agent', '')}
+                            </small>
+                            <span class="badge ${badgeClass}" style="font-size: 0.6rem;">${opinion.action} (${(opinion.confidence * 100).toFixed(0)}%)</span>
+                        </div>
+                        <div class="text-muted small fst-italic" style="font-size: 0.8rem;">${opinion.reasoning}</div>
+                    </div>
+                 `;
+            }
+            
+            html += `</div></div>`;
+        });
+        
+        return html;
+      }
+
       // Load chat history
       async function loadChatHistory() {
         try {
             const response = await fetch(`${apiBase}/api/chat/history?limit=50`);
-            if (response.ok) {
-                const data = await response.json();
-                if (data.history && data.history.length > 0) {
-                    // Remove welcome message if history exists
-                    chatMessages.innerHTML = '';
+            const data = await response.json();
+            
+            if (data.history && data.history.length > 0) {
+                // Clear default welcome message if we have history
+                chatMessages.innerHTML = '';
+                
+                // Add date separator if needed (optional)
+                
+                data.history.forEach(item => {
+                    // Add user message
+                    addUserMessage(item.user_message);
                     
-                    data.history.forEach(item => {
-                        // Add user message
-                        const userMsgDiv = document.createElement("div");
-                        userMsgDiv.className = "message user-message";
-                        userMsgDiv.innerHTML = `
-                            <div class="message-content">
-                                <div class="message-header">
-                                    <strong>Bạn</strong>
-                                    <span class="message-time">${new Date(item.timestamp).toLocaleTimeString("vi-VN")}</span>
-                                </div>
-                                <div class="message-text">${escapeHtml(item.user_message)}</div>
-                            </div>
-                            <div class="message-avatar">
-                                <i class="bi bi-person-fill"></i>
-                            </div>
-                        `;
-                        chatMessages.appendChild(userMsgDiv);
-                        
-                        // Add bot response
-                        addBotMessageWithAgents(item.bot_response);
-                    });
+                    // Add bot response
+                    // Parse bot_response if it's a string, otherwise use as is
+                    let analysis = item.bot_response;
+                    if (typeof analysis === 'string') {
+                        try {
+                            analysis = JSON.parse(analysis);
+                        } catch (e) {
+                            console.error("Error parsing bot response:", e);
+                            return;
+                        }
+                    }
                     
-                    scrollToBottom();
-                }
+                    addBotMessageWithAgents(analysis);
+                });
+                
+                // Add a small separator indicating "History loaded"
+                const separator = document.createElement('div');
+                separator.className = 'text-center text-muted small my-3';
+                separator.innerHTML = '--- Lịch sử trò chuyện đã được tải ---';
+                chatMessages.appendChild(separator);
+                
+                scrollToBottom();
             }
         } catch (error) {
-            console.error("Error loading history:", error);
+            console.error("Error loading chat history:", error);
         }
       }
-
+      
       // Load history on startup
-      document.addEventListener('DOMContentLoaded', loadChatHistory);
+      loadChatHistory();
+
 
       // Auto focus on input
       userInput.focus();

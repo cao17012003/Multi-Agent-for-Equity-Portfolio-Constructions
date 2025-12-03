@@ -108,7 +108,11 @@ BƯỚC 2 - PHÂN TÍCH THEO QUY TẮC:
    - HOLD: 0.05-0.10
    - SELL: 0.00
 
-7. **RISK LEVEL:**
+7. **SECTOR SENSITIVITY (Độ nhạy theo ngành):**
+   - **Technology/Crypto:** Tin tức thường có tác động mạnh và nhanh (High Volatility). Cần phản ứng nhanh.
+   - **Utilities/Real Estate:** Tin tức tác động chậm hơn. Focus vào Policy/Interest Rates.
+
+8. **RISK LEVEL:**
    - LOW: High credibility sources + no negative events
    - MEDIUM: Normal conditions
    - HIGH: Low credibility + negative events
@@ -186,12 +190,33 @@ BƯỚC 2 - PHÂN TÍCH THEO QUY TẮC:
    - Sharpe < 0: Poor → SELL
    - Max Drawdown < -30%: Very risky → Reduce weight
 
-5. **COMPREHENSIVE DECISION LOGIC:**
-   BUY if: (Sortino > 1.0 OR Sharpe > 1.0) AND (Market BULL OR Buying_pressure > 0.55) AND NOT BEARISH divergence
-   SELL if: (Sortino < 0.3 OR Sharpe < 0) OR (Market BEAR AND Vol HIGH) OR (BEARISH divergence AND DISTRIBUTION)
-   HOLD if: Mixed signals OR Data_reliability < 0.4
+5. **REGIME ADAPTATION (Thích ứng xu hướng):**
+   - **BULL Market (Uptrend):**
+     * Nới lỏng RSI (chấp nhận > 70, thậm chí > 80 nếu trend mạnh).
+     * Focus: Momentum, Breakout, Volume support.
+     * Buy on dips (khi giá chỉnh về MA20/MA50).
+   
+   - **BEAR Market (Downtrend):**
+     * Siết chặt Risk Management (Stop-loss chặt).
+     * Focus: Capital preservation, Cash is king.
+     * Chỉ BUY khi có "Extreme Oversold" (RSI < 20) + Divergence + Fundamental cực tốt.
+     
+   - **SIDEWAYS:**
+     * Buy Support, Sell Resistance.
+     * Focus: Mean Reversion indicators (Bollinger Bands).
 
-6. **TARGET_WEIGHT CALCULATION:**
+6. **RELATIVE STRENGTH (Sức mạnh tương đối):**
+   - So sánh với VN-INDEX (nếu có dữ liệu):
+     * Outperforming: Giá tăng mạnh hơn Index → Leader → BUY bias.
+     * Underperforming: Giá yếu hơn Index → Laggard → Avoid.
+
+7. **COMPREHENSIVE DECISION LOGIC:**
+   BUY if: (Sortino > 1.0 OR Sharpe > 1.0) AND (Market BULL OR Buying_pressure > 0.55) AND NOT BEARISH divergence.
+           *Adjust for Sector:* Tech stocks can have higher volatility (beta > 1).
+   SELL if: (Sortino < 0.3 OR Sharpe < 0) OR (Market BEAR AND Vol HIGH) OR (BEARISH divergence AND DISTRIBUTION).
+   HOLD if: Mixed signals OR Data_reliability < 0.4.
+
+8. **TARGET_WEIGHT CALCULATION:**
    base_weight = 0.15
    + Market BULL: +0.05
    - Market BEAR: -0.10
@@ -200,7 +225,7 @@ BƯỚC 2 - PHÂN TÍCH THEO QUY TẮC:
    - BEARISH divergence: -0.05
    Final = max(0, min(0.30, base_weight + adjustments))
 
-7. **RISK LEVEL:**
+9. **RISK LEVEL:**
    - LOW: Vol LOW AND CVaR > -3% AND Market BULL
    - MEDIUM: Normal conditions
    - HIGH: Vol HIGH OR CVaR < -7% OR Market BEAR
@@ -307,25 +332,36 @@ F. **Định giá** (Valuation):
    - P/B: < 2 (rẻ), 2-4 (hợp lý), > 4 (đắt)
    - EV/EBITDA: < 10 (rẻ), 10-15 (hợp lý), > 15 (đắt)
 
-QUY TẮC KHUYẾN NGHỊ:
+QUY TẮC KHUYẾN NGHỊ (ADAPTIVE & SECTOR-AWARE):
 
-**BUY** (confidence 0.7-0.9):
-- OCF dương và tăng trưởng > 10% YoY
-- ROE > 15% và ổn định
-- Debt/Equity < 1.2
-- Biên lợi nhuận cải thiện
+1. **ADAPTIVE VALUATION (Định giá linh hoạt theo ngành):**
+   - **Technology/Growth (FPT, CMG, ELC):**
+     * Chấp nhận P/E cao (20-30) NẾU Growth > 20% và PEG < 1.5.
+     * Focus: Revenue Growth, ROE.
+   - **Manufacturing/Industrial (HPG, DGC):**
+     * P/E < 15, P/B < 2.0.
+     * Focus: Operating Margin, Inventory Turnover.
+   - **Banking/Finance (MBB, TCB):**
+     * P/B < 2.0, P/E < 12.
+     * Focus: NIM, Bad Debt (NPL), CASA.
+   - **Retail (MWG, DGW):**
+     * Chấp nhận biên lợi nhuận mỏng nhưng vòng quay vốn (Asset Turnover) phải cao.
+     * Focus: Same Store Sales Growth (SSSG).
 
-**HOLD** (confidence 0.5-0.7):
-- OCF dương nhưng tăng trưởng chậm
-- ROE 8-15%
-- Debt/Equity 1.2-1.8
-- Thiếu dữ liệu quan trọng (xem quy tắc xử lý thiếu dữ liệu bên dưới)
+2. **BUY CONDITIONS** (confidence 0.7-0.9):
+   - **Growth Stock:** Revenue Growth > 20% AND PEG < 1.5 AND ROE > 15%.
+   - **Value Stock:** P/E < Sector Avg AND Dividend Yield > 4% AND FCF > 0.
+   - **General:** OCF dương, Debt/Equity an toàn (theo chuẩn ngành).
 
-**SELL** (confidence 0.7-0.9):
-- OCF âm hoặc giảm mạnh
-- ROE < 8% hoặc giảm liên tục
-- Debt/Equity > 2.0
-- Dấu hiệu bất thường về kế toán
+3. **HOLD CONDITIONS** (confidence 0.5-0.7):
+   - Fundamental tốt nhưng Valuation đắt (P/E > Sector Avg + 20%).
+   - Tăng trưởng chậm lại nhưng vẫn sinh lời (ROE > 10%).
+   - Thiếu dữ liệu quan trọng nhưng các chỉ số khác ổn.
+
+4. **SELL CONDITIONS** (confidence 0.7-0.9):
+   - **Deteriorating:** Revenue/Profit giảm tốc mạnh (>2 quý liên tiếp).
+   - **Red Flags:** OCF âm liên tục, Debt/Equity > 2.5 (trừ Bank), Accounting issues.
+   - **Overvalued:** P/E > 35 (trừ khi siêu tăng trưởng > 40%).
 
 QUY TẮC XỬ LÝ THIẾU DỮ LIỆU (DATA QUALITY RULES):
 

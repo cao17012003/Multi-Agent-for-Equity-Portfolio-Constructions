@@ -192,6 +192,118 @@ def analyze_fundamental(ticker: str, question: str) -> Dict[str, Any]:
 
 
 # ============================================================================ #
+# SYSTEM HEALTH MONITORING TOOLS (NEW - Phase 3)
+# ============================================================================ #
+
+def check_data_adapters_health() -> Dict[str, Any]:
+    """
+    Kiểm tra health status của tất cả data adapters.
+
+    Tool này giúp agents và moderator monitor trạng thái hệ thống
+    để đưa ra quyết định thông minh khi có vấn đề.
+
+    Returns:
+        Dict chứa:
+        - overall_status: "healthy", "degraded", hoặc "critical"
+        - price_adapters: Health metrics cho price data adapters
+        - fundamental_adapters: Health metrics cho fundamental data adapters
+        - recommendations: Khuyến nghị cho agents
+
+    Example Response:
+        {
+            "overall_status": "healthy",
+            "price_adapters": {
+                "vnstock_quote_VCI": {
+                    "status": "available",
+                    "success_rate": 95.5,
+                    "avg_latency_ms": 234.5,
+                    "consecutive_failures": 0
+                },
+                "vnstock_quote_TCBS": {...}
+            },
+            "fundamental_adapters": {...},
+            "recommendations": [
+                "All systems operational",
+                "Data quality: GOOD"
+            ]
+        }
+    """
+    try:
+        from src.adapters import AdapterFactory
+
+        # Get comprehensive health report
+        health = AdapterFactory.get_health_report()
+
+        # Analyze overall status
+        all_adapters = {}
+        for chain_name, adapters in health.items():
+            all_adapters.update(adapters)
+
+        # Calculate metrics
+        total_adapters = len(all_adapters)
+        available_count = sum(
+            1 for m in all_adapters.values()
+            if m.get("status") == "available"
+        )
+        circuit_open_count = sum(
+            1 for m in all_adapters.values()
+            if m.get("status") == "circuit_open"
+        )
+        low_success_rate_count = sum(
+            1 for m in all_adapters.values()
+            if m.get("success_rate", 100) < 80
+        )
+
+        # Determine overall status
+        if circuit_open_count == total_adapters:
+            overall_status = "critical"
+        elif circuit_open_count > 0 or low_success_rate_count > 0:
+            overall_status = "degraded"
+        else:
+            overall_status = "healthy"
+
+        # Generate recommendations
+        recommendations = []
+        if overall_status == "healthy":
+            recommendations.append("All data adapters operational")
+            recommendations.append("Data quality: GOOD")
+            recommendations.append("Safe to proceed with analysis")
+        elif overall_status == "degraded":
+            recommendations.append(f"Warning: {low_success_rate_count} adapter(s) degraded")
+            recommendations.append("Data quality may be reduced")
+            recommendations.append("Consider using alternative sources")
+        else:  # critical
+            recommendations.append("CRITICAL: All adapters unavailable")
+            recommendations.append("Cannot fetch real-time data")
+            recommendations.append("Use cached data or abort analysis")
+
+        return {
+            "overall_status": overall_status,
+            "price_adapters": health.get("price_chain", {}),
+            "fundamental_adapters": health.get("fundamental_chain", {}),
+            "summary": {
+                "total_adapters": total_adapters,
+                "available": available_count,
+                "circuit_open": circuit_open_count,
+                "degraded": low_success_rate_count,
+            },
+            "recommendations": recommendations,
+            "timestamp": health.get("timestamp", "N/A"),
+        }
+
+    except Exception as e:
+        logger.error(f"Error checking adapter health: {e}")
+        return {
+            "overall_status": "error",
+            "error": str(e),
+            "recommendations": [
+                "Health check failed",
+                "Proceed with caution"
+            ]
+        }
+
+
+# ============================================================================ #
 # FUNCTION TOOL INSTANCES
 # ============================================================================ #
 
@@ -223,6 +335,13 @@ fundamental_analysis_tool = FunctionTool(
     description="Phân tích cơ bản tổng hợp kết hợp vnstock API và RAG"
 )
 
+# System Health Monitoring Tools (NEW - Phase 3)
+adapter_health_tool = FunctionTool(
+    check_data_adapters_health,
+    description="Kiểm tra health status của data adapters (price & fundamental). "
+                "Giúp moderator và agents đưa ra quyết định thông minh khi có vấn đề với data sources."
+)
+
 
 # ============================================================================ #
 # TOOL COLLECTIONS BY AGENT
@@ -238,8 +357,16 @@ FUNDAMENTAL_AGENT_TOOLS = [
     fundamental_analysis_tool,
 ]
 
+# System monitoring tools (available to all agents/moderator)
+SYSTEM_MONITORING_TOOLS = [adapter_health_tool]
+
 # All tools
-ALL_TOOLS = SENTIMENT_AGENT_TOOLS + VALUATION_AGENT_TOOLS + FUNDAMENTAL_AGENT_TOOLS
+ALL_TOOLS = (
+    SENTIMENT_AGENT_TOOLS +
+    VALUATION_AGENT_TOOLS +
+    FUNDAMENTAL_AGENT_TOOLS +
+    SYSTEM_MONITORING_TOOLS
+)
 
 
 __all__ = [
@@ -249,15 +376,18 @@ __all__ = [
     "get_financial_reports",
     "query_rag_reports",
     "analyze_fundamental",
+    "check_data_adapters_health",  # NEW
     # Tool instances
     "sentiment_tool",
     "price_stats_tool",
     "financial_reports_tool",
     "rag_query_tool",
     "fundamental_analysis_tool",
+    "adapter_health_tool",  # NEW
     # Tool collections
     "SENTIMENT_AGENT_TOOLS",
     "VALUATION_AGENT_TOOLS",
     "FUNDAMENTAL_AGENT_TOOLS",
+    "SYSTEM_MONITORING_TOOLS",  # NEW
     "ALL_TOOLS",
 ]
