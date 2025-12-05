@@ -156,6 +156,15 @@ AUTOGEN_CONFIG = {
     },
 }
 
+# Cấu hình Database
+DATABASE_CONFIG = {
+    "host": os.getenv("DB_HOST", "postgres"),
+    "port": int(os.getenv("DB_PORT", "5432")),
+    "database": os.getenv("DB_NAME", "autogen_db"),
+    "user": os.getenv("DB_USER", "autogen_user"),
+    "password": os.getenv("DB_PASSWORD", "autogen_pass"),
+}
+
 # ------------------------------------------------------------------ #
 # Cấu hình Qdrant Vector Database (cho Fundamental Agent RAG)
 # ------------------------------------------------------------------ #

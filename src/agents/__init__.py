@@ -29,7 +29,7 @@ from .debate import (
 
 from .agent_tools import (
     get_sentiment_data,
-    get_price_stats,
+    get_valuation_analysis,
     get_financial_reports,
     query_rag_reports,
     analyze_fundamental,
@@ -56,7 +56,7 @@ __all__ = [
     "ORCHESTRATOR_SYSTEM_MESSAGE",
     # Tool functions
     "get_sentiment_data",
-    "get_price_stats",
+    "get_valuation_analysis",
     "get_financial_reports",
     "query_rag_reports",
     "analyze_fundamental",

@@ -58,39 +58,29 @@ def get_sentiment_data(ticker: str) -> Dict[str, Any]:
 # VALUATION AGENT TOOLS
 # ============================================================================ #
 
-def get_price_stats(ticker: str, lookback_days: int = 252) -> Dict[str, Any]:
+def get_valuation_analysis(ticker: str) -> Dict[str, Any]:
     """
-    Lấy thống kê giá và các chỉ số định giá cho mã cổ phiếu.
-
+    Lấy phân tích định giá TƯƠNG ĐỐI (Relative Valuation) và so sánh với đối thủ (Peers).
+    
+    Bao gồm:
+    1. Target Stats: Giá, Sharpe, Volatility, P/E, P/B.
+    2. Peer Stats: Trung bình ngành (Avg P/E, Avg Sharpe).
+    3. Relative Metrics: Premium/Discount so với ngành.
+    
     Args:
-        ticker: Mã cổ phiếu (VD: FPT, CMG, SAM)
-        lookback_days: Số ngày lookback (mặc định 252 = 1 năm)
-
+        ticker: Mã cổ phiếu (VD: FPT, CMG)
+        
     Returns:
-        Dict chứa thống kê giá và risk metrics
+        Dict chứa phân tích toàn diện
     """
-    from src.agents.tools import compute_price_stats
-
-    result, reliability = compute_price_stats(ticker, lookback_days)
-
-    if result is None:
-        return {
-            "ticker": ticker,
-            "error": "Không có dữ liệu giá",
-            "reliability": 0.0
-        }
-
-    return {
-        "ticker": result.ticker,
-        "current_price": result.current_price,
-        "ann_return": result.ann_return,
-        "ann_vol": result.ann_vol,
-        "sharpe": result.sharpe,
-        "max_drawdown": result.max_drawdown,
-        "avg_volume": result.avg_volume,
-        "last_updated": result.last_updated,
-        "reliability": reliability,
-    }
+    from src.agents.tools import get_valuation_analysis as compute_val_analysis
+    
+    result = compute_val_analysis(ticker)
+    
+    if "error" in result:
+        return result
+        
+    return result
 
 
 # ============================================================================ #
@@ -317,9 +307,9 @@ sentiment_tool = FunctionTool(
 )
 
 # Valuation Agent Tools
-price_stats_tool = FunctionTool(
-    get_price_stats,
-    description="Lấy thống kê giá và risk metrics cho mã cổ phiếu Việt Nam"
+valuation_analysis_tool = FunctionTool(
+    get_valuation_analysis,
+    description="Lấy phân tích định giá tương đối (P/E, P/B vs Peers) và risk metrics"
 )
 
 # Fundamental Agent Tools
@@ -352,7 +342,7 @@ adapter_health_tool = FunctionTool(
 
 SENTIMENT_AGENT_TOOLS = [sentiment_tool]
 
-VALUATION_AGENT_TOOLS = [price_stats_tool]
+VALUATION_AGENT_TOOLS = [valuation_analysis_tool]
 
 FUNDAMENTAL_AGENT_TOOLS = [
     financial_reports_tool,
@@ -375,14 +365,14 @@ ALL_TOOLS = (
 __all__ = [
     # Functions
     "get_sentiment_data",
-    "get_price_stats",
+    "get_valuation_analysis",
     "get_financial_reports",
     "query_rag_reports",
     "analyze_fundamental",
     "check_data_adapters_health",  # NEW
     # Tool instances
     "sentiment_tool",
-    "price_stats_tool",
+    "valuation_analysis_tool",
     "financial_reports_tool",
     "rag_query_tool",
     "fundamental_analysis_tool",

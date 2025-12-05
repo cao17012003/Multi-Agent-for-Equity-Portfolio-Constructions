@@ -40,6 +40,7 @@ from src.settings import (
     WATCHLIST,
 )
 from src.services.metrics_calculator import MetricsCalculator, FinancialMetrics
+from src.rag.rag_pipeline import RAGPipeline
 
 logger = logging.getLogger(__name__)
 
@@ -97,9 +98,11 @@ class FundamentalService:
 
         # Initialize adapter chain (singleton)
         self.fund_chain = AdapterFactory.get_fundamental_chain()
+        self.metrics_calculator = MetricsCalculator()
         logger.info("✅ FundamentalService initialized with AdapterChain")
 
         # RAG Pipeline (lazy init)
+        self.rag_pipeline = RAGPipeline()
         self._rag_collection = None
         self._qdrant_client = None
 
@@ -523,24 +526,31 @@ class FundamentalService:
     def analyze_fundamental(
         self,
         ticker: str,
+        question: str = None,
         years: Optional[List[int]] = None,
+        period: str = "annual",
+        use_rag: bool = True,
     ) -> Dict[str, Any]:
         """
         Phân tích cơ bản tổng hợp cho một mã cổ phiếu.
 
         Args:
             ticker: Mã cổ phiếu
+            question: Câu hỏi từ user (để RAG tìm kiếm)
             years: Danh sách năm cần phân tích (default: 2022-2025)
+            period: "annual" hoặc "quarterly"
+            use_rag: Có sử dụng RAG để đọc báo cáo không
 
         Returns:
             Dict chứa kết quả phân tích đa năm
         """
         ticker = ticker.upper()
         years = years or self.default_years
+        result = {}  # Initialize result dictionary
 
         # Pipeline logging
         logger.info(f"📊 FundamentalAgent analyzing {ticker}")
-        logger.info(f"   Question: '{question[:100]}...' (period={period}, use_rag={use_rag})")
+        logger.info(f"   Question: '{str(question)[:100]}...' (period={period}, use_rag={use_rag})")
 
         # Validate ticker
         if ticker not in self.watchlist:
@@ -552,40 +562,62 @@ class FundamentalService:
             }
 
         try:
+            # 1. Fetch Financial Data (vnstock)
             logger.info(f"🔄 Fetching vnstock data for {ticker}...")
-            result["vnstock_data"] = self.get_financial_reports(
+            vnstock_data = self.get_financial_reports(
                 ticker=ticker,
-                period="annual",
+                period=period,
                 force_refresh=False
             )
-            reports_count = len(result["vnstock_data"].get("reports", []))
+            result["vnstock_data"] = vnstock_data
+            reports_count = len(vnstock_data.get("reports", []))
             logger.info(f"✅ vnstock: {reports_count} reports fetched")
             
+            # 2. Compute Metrics
             logger.info(f"🧮 Computing financial metrics...")
-            result["financial_metrics"] = self.compute_financial_metrics(
+            financial_metrics = self.compute_financial_metrics(
                 ticker=ticker,
                 period=period,
                 force_refresh=False,
             )
-            if "error" in result["financial_metrics"]:
-                logger.error(f"❌ Metrics computation failed: {result['financial_metrics']['error']}")
+            result["financial_metrics"] = financial_metrics
+
+            if "error" in financial_metrics:
+                logger.error(f"❌ Metrics computation failed: {financial_metrics['error']}")
             else:
                 logger.info(f"✅ Metrics computed successfully")
-        except Exception as e:
-            logger.error(f"❌ vnstock error for {ticker}: {e}")
-            result["vnstock_data"] = {"error": str(e)}
-            result["financial_metrics"] = {"error": str(e)}
 
-            if not reports_data.get("reports"):
-                return {
-                    "ticker": ticker,
-                    "error": "No financial reports available",
-                    "analysis": None,
-                }
+            # 3. RAG Analysis (Optional)
+            if use_rag and question:
+                try:
+                    logger.info(f"🔍 Querying RAG for: '{question[:80]}...'")
+                    # Use multi-year query để lấy dữ liệu từ tất cả các năm
+                    rag_result = self.rag_pipeline.query_multi_year(
+                        ticker=ticker,
+                        question=question,  # Pass user question for dynamic expansion
+                        years=years,
+                    )
+                    result["rag_data"] = rag_result
+                    
+                    # Log RAG results
+                    total_found = rag_result.get("total_found", 0)
+                    year_stats = rag_result.get("year_stats", {})
+                    generated_queries = rag_result.get("generated_queries", [])
+                    logger.info(f"✅ RAG found {total_found} chunks")
+                    logger.info(f"   Year distribution: {year_stats}")
+                    if generated_queries:
+                        logger.info(f"   Generated queries: {generated_queries[:3]}...")
+                    
+                except Exception as e:
+                    logger.error(f"❌ RAG error for {ticker}: {e}")
+                    result["rag_data"] = {"error": str(e)}
+            else:
+                result["rag_data"] = {"message": "RAG skipped (no question or use_rag=False)"}
 
-            # Load dataframes
+            # 4. Final Result Assembly
+            # Load dataframes for availability check
             reports_map = {}
-            for report in reports_data.get("reports", []):
+            for report in vnstock_data.get("reports", []):
                 statement = report["statement"]
                 path = Path(report["path"])
 
@@ -593,47 +625,17 @@ class FundamentalService:
                     path = self.storage_dir.parent / path
 
                 if path.exists():
-                    try:
-                        df = pd.read_parquet(path)
-                        reports_map[statement] = df
-                    except Exception as e:
-                        logger.warning(f"Failed to load {statement}: {e}")
+                    reports_map[statement] = str(path)
 
-            # Calculate metrics
-            calculator = MetricsCalculator()
-
-            try:
-                logger.info(f"🔍 Querying RAG for: '{question[:80]}...'")
-                # Use multi-year query để lấy dữ liệu từ tất cả các năm
-                rag_result = self.rag_pipeline.query_multi_year(
-                    ticker=ticker,
-                    question=question,  # Pass user question for dynamic expansion
-                    years=years,
-                )
-                result["rag_data"] = rag_result
-                
-                # Log RAG results
-                total_found = rag_result.get("total_found", 0)
-                year_stats = rag_result.get("year_stats", {})
-                generated_queries = rag_result.get("generated_queries", [])
-                logger.info(f"✅ RAG found {total_found} chunks")
-                logger.info(f"   Year distribution: {year_stats}")
-                if generated_queries:
-                    logger.info(f"   Generated queries: {generated_queries[:3]}...")
-                
-                narrative_chunks = rag_result.get("narrative_chunks", [])
-
-                return {
-                    "ticker": ticker,
-                    "years": years,
-                    "metrics": asdict(metrics) if metrics else None,
-                    "reports_available": list(reports_map.keys()),
-                    "analysis_date": datetime.utcnow().isoformat() + "Z",
-                }
-
-            except Exception as e:
-                logger.error(f"❌ RAG error for {ticker}: {e}")
-                result["rag_data"] = {"error": str(e)}
+            return {
+                "ticker": ticker,
+                "years": years,
+                "vnstock_data": vnstock_data,
+                "financial_metrics": financial_metrics,
+                "rag_data": result.get("rag_data"),
+                "reports_available": list(reports_map.keys()),
+                "analysis_date": datetime.utcnow().isoformat() + "Z",
+            }
 
         except Exception as exc:
             logger.exception(f"Error analyzing {ticker}")

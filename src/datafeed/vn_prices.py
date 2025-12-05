@@ -25,6 +25,7 @@ import pandas as pd
 
 # Import new adapter infrastructure
 from src.adapters import AdapterFactory
+from src.settings import DATABASE_CONFIG
 
 logger = logging.getLogger(__name__)
 
@@ -58,11 +59,11 @@ def _store_in_database(ticker: str, df: pd.DataFrame) -> bool:
 
         try:
             db_conn = psycopg2.connect(
-                host="postgres",
-                port=5432,
-                database="autogen_db",
-                user="autogen_user",
-                password="autogen_pass",
+                host=DATABASE_CONFIG["host"],
+                port=DATABASE_CONFIG["port"],
+                database=DATABASE_CONFIG["database"],
+                user=DATABASE_CONFIG["user"],
+                password=DATABASE_CONFIG["password"],
             )
 
             cursor = db_conn.cursor()

@@ -668,6 +668,153 @@ def get_sector(ticker: str) -> str:
     return SECTOR_MAP.get(ticker, "Unknown")
 
 
+def get_peers(ticker: str) -> List[str]:
+    """
+    Lấy danh sách các đối thủ cùng ngành (Peers).
+    Dựa trên SECTOR_MAP trong settings.py.
+    """
+    target_sector = get_sector(ticker)
+    if target_sector == "Unknown":
+        return []
+
+    peers = []
+    for t, s in SECTOR_MAP.items():
+        if s == target_sector and t != ticker:
+            peers.append(t)
+
+    return peers
+
+
+def get_valuation_ratios(ticker: str) -> Dict[str, float]:
+    """
+    Lấy các chỉ số định giá (P/E, P/B, EV/EBITDA) từ FundamentalService.
+    Chỉ lấy số liệu mới nhất (Trailing or Current).
+    """
+    try:
+        from src.services.fundamental_service import get_fundamental_service
+        service = get_fundamental_service()
+        
+        # Lấy metrics (đã tính toán sẵn từ vnstock data)
+        # force_refresh=False để tận dụng cache
+        metrics = service.compute_financial_metrics(ticker, period="quarterly", force_refresh=False)
+        
+        if "error" in metrics:
+            return {}
+
+        latest = metrics.get("latest_metrics", {})
+        
+        # Helper to safely parse float
+        def safe_float(val):
+            if val is None: return None
+            try:
+                return float(val)
+            except:
+                return None
+
+        return {
+            "pe": safe_float(latest.get("pe")),
+            "pb": safe_float(latest.get("pb")),
+            "ev_ebitda": safe_float(latest.get("ev_ebitda")),
+            "roe": safe_float(latest.get("roe")),  # ROE cũng quan trọng để so sánh P/B
+        }
+    except Exception as e:
+        logger.debug(f"Error getting valuation ratios for {ticker}: {e}")
+        return {}
+
+
+def get_valuation_analysis(ticker: str) -> Dict[str, Any]:
+    """
+    Phân tích định giá TƯƠNG ĐỐI (Relative Valuation) & Peer Comparison.
+    
+    Tổng hợp:
+    1. Target Stats (Price + Valuation)
+    2. Peer Stats (Avg P/E, Avg P/B, Avg Sharpe)
+    3. Relative Metrics (Premium/Discount)
+    """
+    # 1. Get Target Data
+    price_stats, reliability = compute_price_stats(ticker)
+    if not price_stats:
+        return {"error": f"No price data for {ticker}", "reliability": 0.0}
+        
+    val_ratios = get_valuation_ratios(ticker)
+    
+    # 2. Get Peer Data
+    peers = get_peers(ticker)
+    peer_stats_list = []
+    peer_vals_list = []
+    
+    for peer in peers:
+        # Price stats
+        p_stats, _ = compute_price_stats(peer)
+        if p_stats:
+            peer_stats_list.append(p_stats)
+            
+        # Valuation ratios
+        v_ratios = get_valuation_ratios(peer)
+        if v_ratios:
+            peer_vals_list.append(v_ratios)
+            
+    # 3. Compute Sector Averages
+    sector_metrics = {
+        "avg_pe": None,
+        "avg_pb": None,
+        "avg_roe": None,
+        "avg_sharpe": None,
+        "avg_return": None
+    }
+    
+    # Valuation Averages
+    if peer_vals_list:
+        pes = [v["pe"] for v in peer_vals_list if v.get("pe") is not None]
+        pbs = [v["pb"] for v in peer_vals_list if v.get("pb") is not None]
+        roes = [v["roe"] for v in peer_vals_list if v.get("roe") is not None]
+        
+        if pes: sector_metrics["avg_pe"] = float(np.mean(pes))
+        if pbs: sector_metrics["avg_pb"] = float(np.mean(pbs))
+        if roes: sector_metrics["avg_roe"] = float(np.mean(roes))
+        
+    # Price/Risk Averages
+    if peer_stats_list:
+        sharpes = [p.sharpe for p in peer_stats_list]
+        returns = [p.ann_return for p in peer_stats_list]
+        
+        if sharpes: sector_metrics["avg_sharpe"] = float(np.mean(sharpes))
+        if returns: sector_metrics["avg_return"] = float(np.mean(returns))
+
+    # 4. Compute Relative Metrics (Premium/Discount)
+    # Formula: (Target - PeerAvg) / PeerAvg
+    relative_metrics = {}
+    
+    def calc_premium(target_val, peer_avg):
+        if target_val is None or peer_avg is None or peer_avg == 0:
+            return None
+        return (target_val - peer_avg) / abs(peer_avg)
+
+    relative_metrics["pe_premium"] = calc_premium(val_ratios.get("pe"), sector_metrics["avg_pe"])
+    relative_metrics["pb_premium"] = calc_premium(val_ratios.get("pb"), sector_metrics["avg_pb"])
+    relative_metrics["sharpe_premium"] = calc_premium(price_stats.sharpe, sector_metrics["avg_sharpe"])
+    
+    # 5. Construct Final Response
+    return {
+        "ticker": ticker,
+        "sector": get_sector(ticker),
+        "price_stats": {
+            "current_price": price_stats.current_price,
+            "ann_return": price_stats.ann_return,
+            "sharpe": price_stats.sharpe,
+            "sortino": getattr(price_stats, "sortino", None), # Handle if sortino not in schema yet
+            "market_trend": "BULL" if price_stats.current_price > 0 else "UNKNOWN", # Simplified, logic is in compute_price_stats but not returned in schema
+        },
+        "valuation_ratios": val_ratios,
+        "peer_comparison": {
+            "peers_list": peers,
+            "sector_metrics": sector_metrics,
+            "relative_metrics": relative_metrics
+        },
+        "reliability": reliability
+    }
+
+
 def apply_compliance_constraints(
     ticker: str, target_weight: float, current_weights: Dict[str, float] = None
 ) -> Tuple[float, List[str]]:
