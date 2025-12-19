@@ -1,177 +1,366 @@
 Tuyệt—đây là **bản tóm tắt đầy đủ** cho dự án multi-agent quản lý danh mục theo thị trường Việt Nam, gom lại mọi thứ mình đã làm & đề xuất (kỹ thuật, framework, cách triển khai, dữ liệu, vận hành, kiểm thử, mở rộng).
 
-# 1) Mục tiêu & Phạm vi
+<div align="center">
 
-* Hệ thống hỗ trợ **ra quyết định danh mục** từ nhiều góc nhìn (Sentiment, Valuation; về sau có thể bật Fundamental).
-* Thị trường **Việt Nam**: lấy giá (vnstock hoặc feed trả phí), tin tức RSS báo VN, risk VN (rf, thanh khoản, sector caps).
-* Yêu cầu output: **JSON chuẩn** → dễ kiểm thử, backtest, và tích hợp.
+**Hệ thống Multi-Agent AI cho Phân tích & Giao dịch Chứng khoán Việt Nam**
 
-# 2) Kiến trúc tổng quan
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![AutoGen](https://img.shields.io/badge/AutoGen-Multi--Agent-green.svg)](https://github.com/microsoft/autogen)
 
-* **Agents (AutoGen)**
+</div>
 
-  * **Sentiment Agent**: đọc `./data/news/{TICKER}.json`, tổng hợp sentiment có time-decay → đề xuất BUY/HOLD/SELL ngắn-trung hạn.
-  * **Valuation Agent**: tính toán định lượng từ giá (ann. return/vol, Sharpe, drawdown, vol targeting) → đề xuất trọng số.
-  * (Tạm tắt) **Fundamental Agent**: sẽ bật lại khi có RAG filings.
-* **Debate Orchestrator**: cho 2 agent “tranh luận” hạn chế vòng; Valuation synthesize **consensus JSON**.
-* **Compliance & Allocator**: áp ràng buộc (max weight, illiquid cap, sector cap), scale theo target vol/cash buffer.
-* **Data layer**
+## Tổng quan
 
-  * **Prices**: Parquet theo mã.
-  * **News**: JSON theo mã, schema chuẩn + `category`, `published_ts`, `score_eff`.
-  * **Risk**: rf, liquidity (ADV), sector map.
-* **Backtest**: rebalance theo tuần/tháng → tính NAV, Sharpe, Max DD.
+Autogen AlphaAgents là một hệ thống multi-agent intelligence sử dụng AutoGen framework để phân tích thị trường chứng khoán Việt Nam. Hệ thống kết hợp 3 agent chuyên môn (Sentiment, Valuation, Fundamental) tranh luận đa vòng để đưa ra quyết định đầu tư, kèm theo cơ chế quản lý rủi ro và compliance tự động.
 
-# 3) Frameworks & Thư viện
+### Kiến trúc hệ thống
 
-* **Orchestration/LLM**: Microsoft **AutoGen**.
-* **LLM providers**: **OpenAI** (mặc định) hoặc **Gemini** (đã patch collector hỗ trợ 2.5-flash).
-* **Dữ liệu**: `yfinance` (fallback), **vnstock** (VN), `feedparser/bs4` (RSS/HTML), `rapidfuzz` (fuzzy match alias).
-* **Kho vector (RAG)**: stub **ChromaDB** (có thể thay bằng PgVector/Weaviate/OpenSearch).
-* **Khoa học dữ liệu**: `pandas`, `numpy`, `scikit-learn` (nếu cần), `matplotlib` (backtest plot).
-* **I/O**: `pyarrow/fastparquet`.
-* **Lập lịch**: **n8n** (khuyến nghị) hoặc cron/Airflow.
-
-# 4) Dữ liệu & Schema (các yếu tố cần có)
-
-## 4.1 Giá (Ticker)
-
-* Nguồn: `vnstock` (quote.history 1D) hoặc nhà cung cấp trả phí.
-* Lưu: `./data/prices/{TICKER}.parquet` với cột `Open, High, Low, Close, Adj Close, Volume`.
-* Tần suất update: daily (sau khi đóng cửa), có thể intra-day nếu có feed real-time.
-* Tính toán tại `tools.compute_stats()`:
-
-  * **ann_return** (252), **ann_vol**, **Sharpe** (trừ rf/252), **max drawdown**.
-
-## 4.2 News & Sentiment (VN)
-
-* **Thu thập**: RSS chính thống (VnExpress, Tuổi Trẻ, Thanh Niên, VietnamPlus, Báo Đầu Tư; HNX/SSC nếu có feed).
-* **Chuẩn hoá**: strip HTML, normalize Unicode, **remove diacritics** cho matching.
-* **Gán ticker**: so khớp alias (fuzzy ≥ 90) → nếu không khớp alias công ty ⇒ `category = "macro"` và **không gán ticker**.
-* **LLM tóm tắt+sentiment**: 3–5 bullet ≤80 từ; JSON `{summary, sentiment{label,score}}`.
-
-  * Cho phép **skip LLM** khi test: `COLLECTOR_SKIP_LLM=1`.
-  * Parser “lì”: cố gắng bóc JSON dù model trả thêm text/markdown.
-* **Chuẩn hoá thời gian**:
-
-  * `published_at` → **ISO-8601 UTC** (`2025-10-06T10:35:45Z`)
-  * `published_ts` → epoch giây.
-* **Time-decay**: `score_eff = sign(label)*score*0.5^(age_days/half_life)` (nửa đời mặc định 7 ngày).
-* **Lưu**: `./data/news/{TICKER}.json` (mỗi file per ticker).
-* **Chất lượng**: de-dup theo `id` (hash `source|title|published_at`), lọc giữ 60 ngày.
-
-**Schema đề xuất (production-ready):**
-
-```json
-{
-  "id": "hash",
-  "published_at": "2025-10-06T10:35:45Z",
-  "published_ts": 1696598145,
-  "source": "VnExpress Kinh doanh",
-  "title": "...",
-  "url": "https://...",
-  "summary": "...",
-  "sentiment": {"label": "pos|neu|neg", "score": 0.73, "provider": "gemini-2.5-flash"},
-  "tickers": ["FPT"],
-  "category": "company",      // macro | company | sector | policy | earnings | m&a ...
-  "entities": ["..."],        // optional NER
-  "tags": ["..."],            // optional
-  "score_eff": 0.31           // time-decayed score ready for agent
-}
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    API Gateway (Port 8000)                   │
+└───────────────────────┬─────────────────────────────────────┘
+                        │
+        ┌───────────────┼───────────────┬────────────┐
+        │               │               │            │
+┌───────▼──────┐ ┌─────▼──────┐ ┌─────▼─────┐ ┌───▼────┐
+│   Agent      │ │    News    │ │   Price   │ │  Auth  │
+│ Orchestrator │ │ Collector  │ │  Fetcher  │ │Service │
+│  (Port 8001) │ │(Port 8002) │ │(Port 8003)│ │(8008)  │
+└──────┬───────┘ └─────┬──────┘ └─────┬─────┘ └────────┘
+       │               │              │
+       │          ┌────▼────┐    ┌────▼─────┐
+       │          │PostgreSQL│    │  Parquet │
+       │          │   DB    │    │  Storage │
+       │          └─────────┘    └──────────┘
+       │
+┌──────▼────────────────────────────────────┐
+│        Multi-Agent Debate System          │
+│  ┌──────────┐ ┌──────────┐ ┌───────────┐ │
+│  │Sentiment │ │Valuation │ │Fundamental│ │
+│  │  Agent   │ │  Agent   │ │   Agent   │ │
+│  └──────────┘ └──────────┘ └───────────┘ │
+│              ┌──────────┐                 │
+│              │Risk Mgmt │                 │
+│              │& Compliance                │
+│              └──────────┘                 │
+└───────────────────────────────────────────┘
 ```
 
-## 4.3 Risk & Compliance
+## Tính năng chính
 
-* **rf_rate**: cấu hình trước (vd 2%/năm) → về sau lấy **SBV/T-Bill**.
-* **Liquidity**: ước `ADV = EMA(20) (AdjClose * Volume)` → nếu < ngưỡng (vd 5e9 VND) → cap weight (illiquid cap).
-* **Sector map**: `data/sector_map.csv` (ticker, sector) → enforce sector caps.
-* **Restricted list**: theo sàn cảnh báo, UPCoM/ thanh khoản thấp, hoặc danh sách nội bộ.
+### 🤖 Multi-Agent Debate System
 
-# 5) Agents, Prompts & Debate
+- **3 Agent chuyên môn**: Sentiment Analysis, Valuation Analysis, Fundamental Analysis
+- **Tranh luận đa vòng**: Agents thảo luận, phản biện lẫn nhau để đạt consensus
+- **RAG-Powered**: Fundamental Agent tích hợp RAG (Retrieval Augmented Generation) với Qdrant/Chroma
 
-* **System prompt** chung: “chỉ trả JSON đúng schema, không text thừa”.
-* **Sentiment prompt**: vào `news_summaries` (đã chuẩn hóa), hướng dẫn cách kết luận & confidence.
-* **Valuation prompt**: vào `price_slice_info` (ann_return, vol, sharpe, max_dd), `rf_rate`, `constraints`.
-* **Debate** (2-agent): Sentiment → Valuation tổng hợp **consensus JSON** `{final_recommendation, final_confidence, suggested_weight_pct}`.
-* **Compliance**: hàm `apply_compliance()` chặn cap theo per-name & illiquid; có thể thêm sector cap.
+### 📊 Machine Learning Predictions
 
-# 6) Quy trình triển khai (end-to-end)
+- **ThreeLayer V3 Model**: Mô hình 3-layer ensemble (XGBoost + LightGBM + CatBoost)
+- **100-day Forecast**: Dự đoán xu hướng giá 100 ngày tương lai
+- **Multi-ticker Support**: Hỗ trợ đa mã chứng khoán với model riêng biệt
+- **Feature Engineering**: 100+ features kỹ thuật và cơ bản
 
-1. **Khởi tạo dự án & env**
+### 📈 Dữ liệu thị trường
 
-   * Tạo cây thư mục (đã có script), `pip install -r requirements.txt`.
-   * Đặt `.env` (OpenAI hoặc Gemini).
-2. **Giá**: tải Parquet mỗi mã (CLI `scripts/fetch_prices.py` hoặc job n8n/cron).
-3. **News**: chạy `python -m src.news.collector` theo **n8n** mỗi 30–60 phút trong giờ giao dịch.
-4. **Chạy tác vụ**:
+- **Giá realtime**: Tích hợp vnstock3, yfinance, Alpha Vantage
+- **Tin tức**: RSS feeds từ 10+ nguồn tin uy tín
+- **Báo cáo tài chính**: Ingest PDF/Excel BCTC qua RAG pipeline
+- **Time-decay weighting**: Tin tức gần hơn có trọng số cao hơn
 
-   * 1 mã: `python -m src.app --ticker FPT --risk_profile risk_neutral`
-   * Backtest: `python -m src.backtest.run_backtest --universe FPT,VCB,VNM --start 2021-01-01 --end 2025-10-01 --freq W`
-5. **Giám sát**: log collector (số bài, dedup), rate-limit, lỗi JSON LLM, số lần gán ticker.
-6. **Bảo mật**: `.env` vào `.gitignore`, rotate key sau khi test, dùng secrets store khi deploy.
+### ⚙️ Risk Management & Compliance
 
-# 7) Lập lịch với n8n (khuyến nghị)
+- **Position sizing**: Giới hạn tỷ trọng tối đa mỗi mã
+- **Liquidity filtering**: Loại bỏ cổ phiếu thanh khoản thấp
+- **Sector limits**: Giới hạn phân bổ theo ngành
+- **Risk profiles**: Conservative, Moderate, Aggressive
 
-* **Schedule Trigger** (Cron 07:00–20:00 T2–T6) → **RSS Feed Read** (đa nguồn) → **Function Normalize** → **LLM Summarize+Sentiment** → **Tag tickers** → **Fan-out per ticker** → **Read+Merge+Dedup** → **Write JSON**.
-* Tham số hóa qua ENV: `GEMINI_API_KEY`, `GEMINI_MODEL`, `COLLECTOR_MAX_ITEMS`, `COLLECTOR_SKIP_LLM`.
+### 🔄 Backtesting Engine
 
-# 8) Kiểm thử & Đảm bảo chất lượng
+- **Historical simulation**: Backtest trên dữ liệu lịch sử
+- **Multiple frequencies**: Daily, Weekly, Monthly rebalancing
+- **Performance metrics**: Sharpe ratio, Max DD, Win rate, etc.
+- **Portfolio tracking**: Theo dõi danh mục theo thời gian
 
-* **Unit/Spot checks**:
+## Cấu trúc thư mục
 
-  * parse JSON từ LLM bền vững (regex extract, strip markdown, fix dấu phẩy).
-  * alias coverage: tỉ lệ bài có `tickers.length>0` cho top mã (FPT, VNM, VCB, HPG, MWG…).
-* **Data tests** (Great Expectations/lightweight asserts):
+```
+autogen-alphaagents/
+├── src/                          # Source code chính
+│   ├── agents/                   # Multi-agent system
+│   │   ├── sentiment_agent.py    # Phân tích tâm lý thị trường
+│   │   ├── valuation_agent.py    # Định giá cổ phiếu
+│   │   ├── fundamental_agent.py  # Phân tích cơ bản
+│   │   ├── ml_predictor_threelayer_v3_improved.py  # ML prediction
+│   │   └── debate.py             # Debate orchestrator
+│   ├── services/                 # Microservices
+│   │   ├── api_gateway.py        # API Gateway
+│   │   ├── agent_orchestrator.py # Agent coordination
+│   │   ├── news_collector.py     # News aggregation
+│   │   └── price_fetcher.py      # Price data service
+│   ├── datafeed/                 # Data adapters
+│   ├── rag/                      # RAG pipeline
+│   ├── backtest/                 # Backtesting engine
+│   └── app.py                    # CLI interface
+├── scripts/                      # Utility scripts
+│   ├── fetch_prices.py           # Fetch price data
+│   ├── train_ml_models.py        # Train ML models
+│   └── run_real_evaluation.py    # Evaluation scripts
+├── data/                         # Data storage
+│   ├── prices/                   # Price data (Parquet)
+│   ├── ml_models/                # Trained ML models
+│   └── raw_reports/              # Financial reports
+├── docs/                         # Documentation
+├── tests/                        # Unit tests
+└── docker/                       # Docker configs
+```
 
-  * `Adj Close` > 0, `Volume` ≥ 0, không NaN kéo dài.
-  * `published_ts` trong 60 ngày gần nhất cho file news.
-* **Backtest sanity**:
+## Cài đặt & Khởi chạy
 
-  * NAV không NaN; Max DD ∈ [−1, 0]; Sharpe hữu hạn.
-  * Thử “chiến lược ngẫu nhiên” làm baseline.
+### Yêu cầu hệ thống
 
-# 9) Vận hành & Quan trắc
+- Python 3.11+
+- PostgreSQL 13+
+- Redis 6+
+- 8GB RAM (16GB khuyến nghị)
+- 10GB ổ đĩa trống
 
-* **Logging**: collector & agents (số bài, sentiment mean, thời gian LLM).
-* **Metrics**: coverage theo mã/ngày, tỉ lệ macro vs company, số lần JSON parse fallback.
-* **Alert**: nguồn RSS im lìm > N giờ, lỗi LLM > X lần liên tiếp, không có file mới > N giờ.
-* **Hiệu năng & chi phí**:
+### Bước 1: Clone repository
 
-  * Tóm tắt trước khi vào agent để **giảm token**.
-  * Có chế độ **skip LLM** (neutral) cho test/ngoài giờ.
+```bash
+git clone https://github.com/yourusername/autogen-alphaagents.git
+cd autogen-alphaagents
+```
 
-# 10) Lộ trình mở rộng
+### Bước 2: Cài đặt dependencies
 
-* **Bật Fundamental Agent**:
+```bash
+# Tạo virtual environment
+python -m venv venv
+source venv/bin/activate  # Linux/Mac
+# hoặc
+venv\Scripts\activate  # Windows
 
-  * Thu PDF BCTC/CBTT (HOSE/HNX/IR), OCR nếu cần → chunk & embed (Chroma) → RAG context vào prompt.
-  * Bộ KPI: biên gộp, tăng trưởng doanh thu/lợi nhuận, đòn bẩy, vòng quay tiền.
-* **Enrichment News**: NER (company/event), rules cho earnings/M&A/dividend; phân loại `category` chi tiết.
-* **Risk nâng cao**:
+# Cài đặt packages
+pip install -r requirements.txt
+```
 
-  * rf động (SBV T-bill), ước beta (rolling OLS vs VNIndex), factor SMB/HML nội địa hóa.
-  * Compliance theo **free-float**, **ownership limits** nếu có.
-* **Portfolio**:
+### Bước 3: Cấu hình môi trường
 
-  * Tối ưu hóa đa ràng buộc (cvxpy/OSQP) khi danh mục lớn.
-  * Transaction cost & slippage.
-* **Triển khai**: Docker + cron/n8n; giám sát Prometheus/Grafana; Secret Manager cho keys.
+```bash
+# Copy file cấu hình mẫu
+cp .env.example .env
 
-# 11) Checklist nhanh
+# Chỉnh sửa .env với editor
+nano .env
+```
 
-* [ ] `.env` (chọn **Gemini 2.5 Flash** hoặc OpenAI)
-* [ ] `pip install -r requirements.txt` (+ `google-generativeai`)
-* [ ] `data/prices/{TICKER}.parquet` được cập nhật
-* [ ] `src/news/collector.py`: parser JSON robust + **siết alias** + ISO time
-* [ ] `data/news/{TICKER}.json` có `category`, `published_ts`, `score_eff`
-* [ ] Run `src.app` cho 1 mã → ra **consensus JSON** hợp lệ
-* [ ] Backtest chạy, in Sharpe & Max DD
-* [ ] n8n workflow hoạt động theo giờ giao dịch
+Các biến môi trường quan trọng:
+
+```env
+# LLM Provider (openai hoặc gemini)
+LLM_PROVIDER=openai
+OPENAI_API_KEY=sk-...
+OPENAI_MODEL=gpt-4o
+
+# Database
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=alphaagents
+DB_USER=postgres
+DB_PASSWORD=your_password
+
+# Redis
+REDIS_HOST=localhost
+REDIS_PORT=6379
+
+# Vector DB (Qdrant)
+QDRANT_URL=http://localhost:6333
+QDRANT_COLLECTION=financial_reports
+
+# Security
+AUTH_SECRET_KEY=your-secret-key-here
+```
+
+### Bước 4: Khởi động services
+
+**Option 1: Docker Compose (khuyến nghị)**
+
+```bash
+docker-compose up -d
+```
+
+**Option 2: Manual**
+
+```bash
+# Terminal 1: API Gateway
+uvicorn src.services.api_gateway:app --host 0.0.0.0 --port 8000
+
+# Terminal 2: Agent Orchestrator
+uvicorn src.services.agent_orchestrator:app --host 0.0.0.0 --port 8001
+
+# Terminal 3: News Collector
+uvicorn src.services.news_collector:app --host 0.0.0.0 --port 8002
+
+# Terminal 4: Price Fetcher
+uvicorn src.services.price_fetcher:app --host 0.0.0.0 --port 8003
+```
+
+## Sử dụng
+
+### CLI - Phân tích nhanh
+
+**Phân tích 1 mã cổ phiếu:**
+
+```bash
+python -m src.app --ticker FPT --risk-profile moderate
+```
+
+**Phân tích watchlist:**
+
+```bash
+python -m src.app --watchlist
+```
+
+**Lưu kết quả ra JSON:**
+
+```bash
+python -m src.app --ticker VNM --output analysis.json
+```
+
+### API - Tích hợp hệ thống
+
+**Analyze endpoint:**
+
+```bash
+curl -X POST http://localhost:8000/api/v1/analyze \
+  -H "Content-Type: application/json" \
+  -d '{
+    "ticker": "FPT",
+    "risk_profile": "moderate"
+  }'
+```
+
+**Multi-agent debate:**
+
+```bash
+curl -X POST http://localhost:8000/api/v1/debate \
+  -H "Content-Type: application/json" \
+  -d '{
+    "tickers": ["FPT", "VNM", "VCB"],
+    "max_rounds": 3
+  }'
+```
+
+### Backtesting
+
+```bash
+python -m src.backtest.run_backtest \
+  --universe FPT,VCB,VNM,HPG,VIC \
+  --start 2023-01-01 \
+  --end 2024-12-31 \
+  --freq W \
+  --output backtest_result.json
+```
+
+### Training ML Models
+
+```bash
+# Train model cho 1 mã cụ thể
+python scripts/train_ml_models.py --ticker FPT
+
+# Train cho tất cả tickers trong watchlist
+python scripts/train_ml_models.py --all
+```
+
+## Cập nhật dữ liệu
+
+### Fetch giá
+
+```bash
+# Fetch 1 năm dữ liệu cho FPT
+python scripts/fetch_prices.py --ticker FPT --days 365
+
+# Fetch cho tất cả watchlist
+python scripts/fetch_prices.py --watchlist
+```
+
+### Fetch tin tức
+
+```bash
+# Thu thập 200 tin mới nhất
+python -m src.news.collector --limit 200
+
+# Continuous mode (chạy liên tục)
+python -m src.news.collector --continuous
+```
+
+### Import báo cáo tài chính (RAG)
+
+```bash
+# Đặt PDF/Excel vào data/raw_reports/TICKER/
+# Sau đó ingest:
+python -m src.rag.ingest --ticker FPT
+```
+
+## Testing
+
+```bash
+# Run all tests
+pytest tests/
+
+# Run specific test suite
+pytest tests/test_agents.py
+
+# Run with coverage
+pytest --cov=src tests/
+```
+
+## Monitoring & Logging
+
+### Prometheus Metrics
+
+- Agent Orchestrator: `http://localhost:8001/metrics`
+- News Collector: `http://localhost:8002/metrics`
+
+### Application Logs
+
+Logs được lưu trong `logs/` directory:
+
+- `logs/app.log`: Application logs
+- `logs/rag/`: RAG pipeline logs
+- `logs/backtest/`: Backtest results
+
+## Đóng góp
+
+Chúng tôi hoan nghênh mọi đóng góp! Vui lòng xem [CONTRIBUTING.md](CONTRIBUTING.md) để biết thêm chi tiết.
+
+## Tài liệu
+
+- [Architecture Documentation](docs/ARCHITECTURE.md)
+- [API Reference](docs/API.md)
+- [ML Model Documentation](docs/ML_MODELS.md)
+- [Deployment Guide](docs/DEPLOYMENT.md)
+
+## License
+
+Dự án này được phân phối dưới giấy phép MIT. Xem file [LICENSE](LICENSE) để biết thêm chi tiết.
+
+## Liên hệ
+
+- GitHub Issues: [https://github.com/yourusername/autogen-alphaagents/issues](https://github.com/yourusername/autogen-alphaagents/issues)
+- Email: your.email@example.com
+
+## Acknowledgments
+
+- [Microsoft AutoGen](https://github.com/microsoft/autogen) - Multi-agent framework
+- [vnstock3](https://github.com/thinh-vu/vnstock) - Vietnam stock data
+- [Qdrant](https://qdrant.tech/) - Vector database
+- [FastAPI](https://fastapi.tiangolo.com/) - Modern web framework
 
 ---
 
-Nếu bạn muốn, mình có thể:
-
-* áp **patch alias chặt tay + ISO time + score_eff** trực tiếp vào `collector.py`,
-* thêm **`COLLECTOR_SKIP_LLM`** chuẩn chỉ (ENV),
-* và ghép sẵn **n8n workflow JSON** import-ready cho các nguồn RSS bạn đã chọn.
+<div align="center">
+Made with ❤️ in Vietnam
+</div>
