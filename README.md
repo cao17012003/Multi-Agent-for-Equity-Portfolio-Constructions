@@ -1,4 +1,4 @@
-Tuyệt—đây là **bản tóm tắt đầy đủ** cho dự án multi-agent quản lý danh mục theo thị trường Việt Nam, gom lại mọi thứ mình đã làm & đề xuất (kỹ thuật, framework, cách triển khai, dữ liệu, vận hành, kiểm thử, mở rộng).
+# AlphaAgents
 
 <div align="center">
 
