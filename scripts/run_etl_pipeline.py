@@ -26,25 +26,28 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Cấu hình Đường dẫn
-DATA_ROOT = r"D:\data"            # Thư mục gốc chứa các folder công ty (FPT, CMG...)
-DEBUG_DIR = r"D:\data\debug_chunks" # Nơi lưu file debug để kiểm tra
+DATA_ROOT = os.getenv("ETL_DATA_ROOT", r"D:\data")  # Thư mục gốc chứa các folder công ty
+DEBUG_DIR = os.getenv("ETL_DEBUG_DIR", r"D:\data\debug_chunks")  # Nơi lưu file debug
 
-# Cấu hình API Keys
-# LƯU Ý: Hãy thay bằng Key thật của bạn
-os.environ["LLAMA_CLOUD_API_KEY"] = "llx-b5D6ZYd3lmc0nuRb0qPz37DsebTjQG2kawLYkurmHoXAyIte" 
-OPENAI_API_KEY = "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"
+# Cấu hình API Keys (từ biến môi trường .env)
+# LƯU Ý: Đảm bảo đã cấu hình trong file .env
+LLAMA_CLOUD_API_KEY = os.getenv("LLAMA_CLOUD_API_KEY")
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+
+if LLAMA_CLOUD_API_KEY:
+    os.environ["LLAMA_CLOUD_API_KEY"] = LLAMA_CLOUD_API_KEY
 
 # Cấu hình Qdrant
-QDRANT_URL = "http://localhost:6333"
-COLLECTION_NAME = "rag_bctc"
-VECTOR_SIZE = 1536 # Kích thước vector của text-embedding-3-small
+QDRANT_URL = os.getenv("QDRANT_URL", "http://localhost:6333")
+COLLECTION_NAME = os.getenv("QDRANT_COLLECTION", "rag_bctc")
+VECTOR_SIZE = 1536  # Kích thước vector của text-embedding-3-small
 
 # Fix lỗi asyncio cho LlamaParse
 nest_asyncio.apply()
 
 # Khởi tạo Clients
-if OPENAI_API_KEY == "sk-...":
-    print("⚠️ CẢNH BÁO: Bạn chưa điền API Key!")
+if not OPENAI_API_KEY:
+    print("⚠️ CẢNH BÁO: Bạn chưa điền OPENAI_API_KEY trong file .env!")
 
 openai_client = OpenAI(api_key=OPENAI_API_KEY)
 qdrant_client = QdrantClient(url=QDRANT_URL)
